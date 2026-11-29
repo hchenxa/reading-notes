@@ -1,0 +1,267 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ClusterWorkflowTemplate
+metadata:
+  name: argocd-validate-v1
+spec:
+  entrypoint: validate
+  arguments:
+    parameters:
+      - name: repo-url
+      - name: revision
+        value: HEAD
+      - name: path
+        value: "."
+      - name: renderer
+        value: kustomize
+      - name: helm-values
+        value: ""
+      - name: kube-version
+        value: "1.36.0"
+      - name: argocd-app
+        value: none
+      - name: argocd-server
+        value: none
+      - name: argocd-insecure
+        value: "true"
+  templates:
+    - name: validate
+      inputs:
+        parameters:
+          - name: repo-url
+          - name: revision
+            value: HEAD
+          - name: path
+            value: "."
+          - name: renderer
+            value: kustomize
+          - name: helm-values
+            value: ""
+          - name: kube-version
+            value: "1.36.0"
+          - name: argocd-app
+            value: none
+          - name: argocd-server
+            value: none
+          - name: argocd-insecure
+            value: "true"
+      dag:
+        tasks:
+          - name: checkout
+            template: checkout
+            arguments:
+              parameters:
+                - name: repo-url
+                  value: "{{inputs.parameters.repo-url}}"
+                - name: revision
+                  value: "{{inputs.parameters.revision}}"
+          - name: render
+            depends: checkout
+            template: render
+            arguments:
+              parameters:
+                - name: path
+                  value: "{{inputs.parameters.path}}"
+                - name: renderer
+                  value: "{{inputs.parameters.renderer}}"
+                - name: helm-values
+                  value: "{{inputs.parameters.helm-values}}"
+              artifacts:
+                - name: source
+                  from: "{{tasks.checkout.outputs.artifacts.source}}"
+          - name: schema-validate
+            depends: render
+            template: schema-validate
+            arguments:
+              parameters:
+                - name: kube-version
+                  value: "{{inputs.parameters.kube-version}}"
+              artifacts:
+                - name: manifests
+                  from: "{{tasks.render.outputs.artifacts.manifests}}"
+          - name: argocd-diff
+            depends: render
+            template: argocd-diff
+            when: "'{{inputs.parameters.argocd-app}}' != 'none' && '{{inputs.parameters.argocd-server}}' != 'none'"
+            arguments:
+              parameters:
+                - name: argocd-app
+                  value: "{{inputs.parameters.argocd-app}}"
+                - name: argocd-server
+                  value: "{{inputs.parameters.argocd-server}}"
+                - name: argocd-insecure
+                  value: "{{inputs.parameters.argocd-insecure}}"
+              artifacts:
+                - name: manifests
+                  from: "{{tasks.render.outputs.artifacts.manifests}}"
+    - name: checkout
+      inputs:
+        parameters:
+          - name: repo-url
+          - name: revision
+      volumes:
+        - name: git-creds
+          secret:
+            secretName: git-creds
+            optional: true
+        - name: git-ssh
+          secret:
+            secretName: git-ssh
+            optional: true
+        - name: workdir
+          emptyDir: {}
+      container:
+        image: quay.io/argoproj/argocd:v3.5.6
+        command: [sh, -c]
+        args:
+          - |
+            set -euo pipefail
+            git config --global --add safe.directory /workspace
+
+            # HTTPS token(可选):挂载 git-creds secret,key 为 token
+            if [ -s /etc/git-creds/token ]; then
+              TOKEN="$(cat /etc/git-creds/token)"
+              git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+            fi
+
+            # SSH deploy key(可选):挂载 git-ssh secret,key 为 id_ed25519 或 id_rsa
+            KEY=""
+            if [ -s /etc/git-ssh/id_ed25519 ]; then
+              KEY=/etc/git-ssh/id_ed25519
+            elif [ -s /etc/git-ssh/id_rsa ]; then
+              KEY=/etc/git-ssh/id_rsa
+            fi
+            if [ -n "$KEY" ]; then
+              # secret 卷是只读的,ssh 要求私钥权限 600,先复制到可写目录
+              cp "$KEY" /tmp/git-ssh-key
+              chmod 600 /tmp/git-ssh-key
+              KEY=/tmp/git-ssh-key
+              KNOWN=/etc/git-ssh/known_hosts
+              if [ ! -s "$KNOWN" ]; then
+                HOST="$(printf '%s' "{{inputs.parameters.repo-url}}" | sed -E 's#^[^@]+@([^:]+):.*#\1#; s#^ssh://[^@]+@([^:/]+).*#\1#')"
+                if [ -n "$HOST" ]; then
+                  ssh-keyscan -H "$HOST" > /tmp/known_hosts 2>/dev/null || true
+                  KNOWN=/tmp/known_hosts
+                fi
+              fi
+              export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+              [ -s "$KNOWN" ] && export GIT_SSH_COMMAND="$GIT_SSH_COMMAND -o UserKnownHostsFile=$KNOWN"
+            fi
+
+            git init -q /workspace
+            git -C /workspace remote add origin "{{inputs.parameters.repo-url}}"
+            git -C /workspace fetch --depth 1 origin "{{inputs.parameters.revision}}"
+            git -C /workspace checkout -q --detach FETCH_HEAD
+            git -C /workspace rev-parse HEAD
+        volumeMounts:
+          - name: git-creds
+            mountPath: /etc/git-creds
+            readOnly: true
+          - name: git-ssh
+            mountPath: /etc/git-ssh
+            readOnly: true
+          - name: workdir
+            mountPath: /workspace
+      outputs:
+        artifacts:
+          - name: source
+            path: /workspace
+      retryStrategy:
+        limit: 2
+        backoff:
+          duration: 10s
+          factor: 2
+    - name: render
+      inputs:
+        parameters:
+          - name: path
+          - name: renderer
+          - name: helm-values
+        artifacts:
+          - name: source
+            path: /workspace
+      container:
+        image: quay.io/argoproj/argocd:v3.5.6
+        command: [sh, -c]
+        args:
+          - |
+            set -euo pipefail
+            cd /workspace
+            case "{{inputs.parameters.renderer}}" in
+              kustomize)
+                kustomize build "{{inputs.parameters.path}}" > /tmp/manifests.yaml
+                ;;
+              helm)
+                set --
+                IFS=','
+                for v in "{{inputs.parameters.helm-values}}"; do
+                  [ -n "$v" ] && set -- "$@" -f "$v"
+                done
+                unset IFS
+                helm template argocd-validate "{{inputs.parameters.path}}" "$@" > /tmp/manifests.yaml
+                ;;
+              raw)
+                find "{{inputs.parameters.path}}" -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 \
+                  | sort -z | xargs -0 awk 'FNR==1{print "---"} {print}' > /tmp/manifests.yaml
+                ;;
+              *)
+                echo "unsupported renderer: {{inputs.parameters.renderer}}" >&2
+                exit 2
+                ;;
+            esac
+            test -s /tmp/manifests.yaml
+            wc -l /tmp/manifests.yaml
+      outputs:
+        artifacts:
+          - name: manifests
+            path: /tmp/manifests.yaml
+    - name: schema-validate
+      inputs:
+        parameters:
+          - name: kube-version
+        artifacts:
+          - name: manifests
+            path: /tmp/manifests.yaml
+      container:
+        image: ghcr.io/yannh/kubeconform:v0.8.0
+        command: [/kubeconform]
+        args:
+          - "-strict"
+          - "-summary"
+          - "-ignore-missing-schemas"
+          - "-kubernetes-version"
+          - "{{inputs.parameters.kube-version}}"
+          - "/tmp/manifests.yaml"
+    - name: argocd-diff
+      inputs:
+        parameters:
+          - name: argocd-app
+          - name: argocd-server
+          - name: argocd-insecure
+        artifacts:
+          - name: manifests
+            path: /tmp/manifests.yaml
+      volumes:
+        - name: argocd-token
+          secret:
+            secretName: argocd-ci-token
+            optional: true
+      container:
+        image: quay.io/argoproj/argocd:v3.5.6
+        command: [sh, -c]
+        args:
+          - |
+            set -euo pipefail
+            if [ -s /etc/argocd/token ]; then
+              export ARGOCD_AUTH_TOKEN="$(cat /etc/argocd/token)"
+            fi
+            mkdir -p /tmp/local
+            cp /tmp/manifests.yaml /tmp/local/manifests.yaml
+            ARGS="app diff {{inputs.parameters.argocd-app}} --local /tmp/local --local-repo-root / --server {{inputs.parameters.argocd-server}} --exit-code"
+            if [ "{{inputs.parameters.argocd-insecure}}" = "true" ]; then
+              ARGS="$ARGS --insecure"
+            fi
+            argocd $ARGS
+        volumeMounts:
+          - name: argocd-token
+            mountPath: /etc/argocd
+            readOnly: true

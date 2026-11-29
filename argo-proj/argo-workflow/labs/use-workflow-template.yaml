@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: use-ns-template-
+  namespace: argo
+spec:
+  entrypoint: main
+  templates:
+    - name: main
+      steps:
+        - - name: hello
+            templateRef:
+              name: ns-hello
+              template: hello
+            arguments:
+              parameters:
+                - name: message
+                  value: hello from WorkflowTemplate

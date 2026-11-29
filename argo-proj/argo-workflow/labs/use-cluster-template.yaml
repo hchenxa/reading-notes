@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: use-cluster-template-
+spec:
+  entrypoint: main
+  templates:
+    - name: main
+      steps:
+        - - name: hello
+            templateRef:
+              name: cluster-hello
+              template: hello
+              clusterScope: true
+            arguments:
+              parameters:
+                - name: message
+                  value: hello from ClusterWorkflowTemplate

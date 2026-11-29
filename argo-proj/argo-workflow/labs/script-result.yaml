@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: script-result-
+spec:
+  entrypoint: main
+  templates:
+    - name: main
+      steps:
+        - - name: gen
+            template: gen
+        - - name: use
+            template: use
+            arguments:
+              parameters:
+                - name: msg
+                  value: "{{steps.gen.outputs.result}}"
+    - name: gen
+      script:
+        image: busybox:1.36
+        command: [sh]
+        source: |
+          echo -n hello-result
+    - name: use
+      inputs:
+        parameters:
+          - name: msg
+      container:
+        image: busybox:1.36
+        command: [sh, -c]
+        args: ["echo got: {{inputs.parameters.msg}}"]

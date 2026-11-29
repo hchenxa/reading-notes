@@ -7,7 +7,7 @@
 > - 不配 `orgs`,任何 GitHub 用户都能登录
 > - 所有 SSO 用户默认只读,只有你的 GitHub login 是 admin
 >
-> 生产环境的 `orgs` / `teams` 配置见 `ArgoCD/07-SSO与Dex.md`。
+> 生产环境的 `orgs` / `teams` 配置见 `argo-proj/argocd/07-SSO与Dex.md`。
 
 ---
 

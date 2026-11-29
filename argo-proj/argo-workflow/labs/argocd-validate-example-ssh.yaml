@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: argocd-validate-ssh-
+  namespace: argo
+spec:
+  entrypoint: validate
+  templates:
+    - name: validate
+      steps:
+        - - name: validate
+            templateRef:
+              name: argocd-validate-v1
+              template: validate
+              clusterScope: true
+            arguments:
+              parameters:
+                - name: repo-url
+                  value: git@github.com:<org>/<repo>.git
+                - name: revision
+                  value: main
+                - name: path
+                  value: clusters/prod
+                - name: renderer
+                  value: kustomize
+                - name: argocd-app
+                  value: none
+                - name: argocd-server
+                  value: none

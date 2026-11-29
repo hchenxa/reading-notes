@@ -94,7 +94,8 @@ Dependabot 是 GitHub 托管服务,无法原样自托管。推荐 **Renovate**:
 - PR 再触发 4.1 的 CI,形成闭环;
 - Renovate 需要 GitHub token 或 GitHub App,权限只给目标仓库的读写。
 
-Argo Workflows 在这里只提供“定时 + 运行 + 日志”,不提供依赖图分析。
+Argo Workflows 在这里只提供“定时 + 运行 + 日志”,不提供依赖图分析。具体模板和用法见
+[08-依赖更新Renovate模板](08-依赖更新Renovate模板.md)。
 
 ### 4.3 merge 后的 post hook
 

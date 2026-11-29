@@ -5,8 +5,8 @@
 >
 > - 版本基线:**Argo Workflows v4.1.7**(2026-11-25 发布)
 > - 环境基线:macOS + colima(4 vCPU / 6 GiB)+ kind,集群 `kind-argocd`,Kubernetes v1.36.1
-> - 已实测:01 的安装与 hello-world、02 的 DAG/script、03 的参数与制品传递、04 的失败态排障、05 的两种 templateRef、07 的静态渲染与 kubeconform 校验
-> - 未逐条实测:02 中 resource/suspend/http 等模板只做字段说明;04 的生产化清单基于官方文档整理;05 的 GitHub/OCI 集成只做方案说明;07 的 SSH clone 端到端和 `argocd app diff` 凭据注入未实测
+> - 已实测:01 的安装与 hello-world、02 的 DAG/script、03 的参数与制品传递、04 的失败态排障、05 的两种 templateRef、07 的静态渲染与 kubeconform 校验、08 的模板/CronWorkflow dry-run
+> - 未逐条实测:02 中 resource/suspend/http 等模板只做字段说明;04 的生产化清单基于官方文档整理;05 的 GitHub/OCI 集成只做方案说明;07 的 SSH clone 端到端和 `argocd app diff` 凭据注入未实测;08 未用真实 GitHub token 开 PR
 
 ## 一、文件索引
 
@@ -20,9 +20,10 @@
 | [05-模板复用与跨仓库引用](05-模板复用与跨仓库引用.md) | WorkflowTemplate vs ClusterWorkflowTemplate、templateRef、GitHub/OCI 模板分发 | 部分实测(templateRef 已实测) |
 | [06-CI与ArgoCD集成设计](06-CI与ArgoCD集成设计.md) | 用 Argo 体系做 CI、依赖更新、merge 后动作和 Argo CD 预检查的整体方案 | 设计稿 |
 | [07-ArgoCD预检查WorkflowTemplate](07-ArgoCD预检查WorkflowTemplate.md) | `argocd-validate-v1` 的安装、HTTP/SSH 凭据、参数、diff 与排错 | 部分实测(静态校验已实测) |
+| [08-依赖更新Renovate模板](08-依赖更新Renovate模板.md) | 用 Argo Workflows 定时跑 Renovate,做依赖更新 PR | 部分实测(模板/CronWorkflow dry-run 已验证) |
 
-**推荐顺序:00 → 01 → 02 → 03 → 04;05/06/07 按需查阅。** 如果只想先跑起来,直接看 01;
-00 解释为什么每个任务会变成一个 Pod,02 是字段速查,03/04 按任务查阅,05 讲模板复用,06/07 讲 CI 与 Argo CD 预检查。
+**推荐顺序:00 → 01 → 02 → 03 → 04;05-08 按需查阅。** 如果只想先跑起来,直接看 01;
+00 解释为什么每个任务会变成一个 Pod,02 是字段速查,03/04 按任务查阅,05 讲模板复用,06-08 讲 CI、Argo CD 预检查和依赖更新。
 
 ## 二、当前实验环境
 

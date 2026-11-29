@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: renovate
+  namespace: argo
+spec:
+  schedules:
+    - "17 2 * * *"
+  timezone: "Asia/Shanghai"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  workflowSpec:
+    entrypoint: renovate
+    templates:
+      - name: renovate
+        steps:
+          - - name: renovate
+              templateRef:
+                name: renovate-v1
+                template: renovate
+                clusterScope: true
+              arguments:
+                parameters:
+                  - name: repositories
+                    value: "org/repo1,org/repo2"
+                  - name: autodiscover
+                    value: "false"
+                  - name: dry-run
+                    value: "false"
+                  - name: log-level
+                    value: "info"

@@ -12,7 +12,7 @@
 - **适用**:仓库里是 Kustomize / Helm / 纯 YAML 的 Kubernetes 或 Argo CD 资源,希望在 PR 阶段发现渲染错误、字段错误和与 live 集群的差异。
 - **不适用**:需要实际部署到 preview 集群(要配合 ApplicationSet PR Generator);需要对自定义 CRD 做完整 schema 校验(要提供 schema)。
 
-模板文件:[labs/argocd-validate-workflowtemplate.yaml](labs/argocd-validate-workflowtemplate.yaml)。
+模板文件:[labs/07-argocd-validation/argocd-validate-workflowtemplate.yaml](labs/07-argocd-validation/argocd-validate-workflowtemplate.yaml)。
 
 ## 二、前置条件
 
@@ -33,7 +33,7 @@
 模板是 `ClusterWorkflowTemplate`,安装一次,所有 namespace 都能引用:
 
 ```bash
-kubectl apply -f argo-proj/argo-workflow/labs/argocd-validate-workflowtemplate.yaml
+kubectl apply -f argo-proj/argo-workflow/labs/07-argocd-validation/argocd-validate-workflowtemplate.yaml
 kubectl get clusterworkflowtemplate argocd-validate-v1
 ```
 
@@ -207,7 +207,7 @@ SSH 版本只需把 `repo-url` 换成 `git@github.com:<org>/<repo>.git`,并确�
 ## 六、运行与查看
 
 ```bash
-argo submit -n argo argo-proj/argo-workflow/labs/argocd-validate-example.yaml
+argo submit -n argo argo-proj/argo-workflow/labs/07-argocd-validation/argocd-validate-example.yaml
 argo wait -n argo @latest
 argo get -n argo @latest
 argo logs -n argo @latest
@@ -301,9 +301,9 @@ argo delete -n argo <workflow-name>
 
 ## 十一、参考
 
-- [Argo CD 预检查模板](labs/argocd-validate-workflowtemplate.yaml)
-- [示例 Workflow](labs/argocd-validate-example.yaml)
-- [SSH 示例](labs/argocd-validate-example-ssh.yaml)
+- [Argo CD 预检查模板](labs/07-argocd-validation/argocd-validate-workflowtemplate.yaml)
+- [示例 Workflow](labs/07-argocd-validation/argocd-validate-example.yaml)
+- [SSH 示例](labs/07-argocd-validation/argocd-validate-example-ssh.yaml)
 - [Argo CD RBAC](https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/)(v3.5.6)
 - [kubeconform](https://github.com/yannh/kubeconform)
 - [06-CI与ArgoCD集成设计](06-CI与ArgoCD集成设计.md) —— 四种需求的整体方案

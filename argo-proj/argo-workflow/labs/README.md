@@ -1,48 +1,84 @@
 # Argo Workflows labs
 
-本目录是可复现的实验清单和脚本,配套正文在上一级目录。所有命令都假设当前目录是
-`argo-proj/argo-workflow`,集群是 `kind-argocd` 的 `argo` 命名空间。
+本目录按正文编号分组,目录前缀对应 `argo-workflow/` 下的文档编号;
+00 和 06 没有 lab(06 是设计文档)。
 
-## 一、文件索引
+## 一、文档与目录对照
 
-| 文件 | 内容 | 验证状态 |
-|------|------|---------|
-| [hello-world.yaml](hello-world.yaml) | 最小 container 模板,输出 `hello world` | 已实测 |
-| [dag-diamond.yaml](dag-diamond.yaml) | DAG 菱形依赖 `A → B/C → D` | 已实测 |
-| [script-result.yaml](script-result.yaml) | `script` 模板,用 `outputs.result` 传值 | 已实测 |
-| [params-artifacts.yaml](params-artifacts.yaml) | 四步流水线:参数传递 + 制品传递 | 已实测 |
-| [failing.yaml](failing.yaml) | 故意返回 1,用于观察 `Failed` 状态和日志 | 已实测 |
-| [workflow-template.yaml](workflow-template.yaml) | namespace 级 `WorkflowTemplate` | 已实测 |
-| [use-workflow-template.yaml](use-workflow-template.yaml) | 引用同 namespace 的 `WorkflowTemplate` | 已实测 |
-| [cluster-workflow-template.yaml](cluster-workflow-template.yaml) | 集群级 `ClusterWorkflowTemplate` | 已实测 |
-| [use-cluster-template.yaml](use-cluster-template.yaml) | 用 `clusterScope: true` 引用集群级模板 | 已实测 |
-| [argocd-validate-workflowtemplate.yaml](argocd-validate-workflowtemplate.yaml) | Argo CD 预检查 `ClusterWorkflowTemplate`(checkout/render/kubeconform/可选 diff) | 静态校验已实测 |
-| [argocd-validate-example.yaml](argocd-validate-example.yaml) | 引用 `argocd-validate-v1` 的 HTTPS 示例 | 需替换 repo 占位符 |
-| [argocd-validate-example-ssh.yaml](argocd-validate-example-ssh.yaml) | 引用 `argocd-validate-v1` 的 SSH 示例 | 需 deploy key |
-| [argocd-validate-git-server.yaml](argocd-validate-git-server.yaml) | 本地测试用 git daemon + 示例仓库,绕过外网 | 已实测 |
-| [renovate-workflowtemplate.yaml](renovate-workflowtemplate.yaml) | 依赖更新 `ClusterWorkflowTemplate`(Renovate 45.4.0) | Gitea 端到端已验证 |
-| [renovate-configmap.yaml](renovate-configmap.yaml) | Renovate `config.js` 示例 | 已验证 |
-| [renovate-cronworkflow.yaml](renovate-cronworkflow.yaml) | 每天定时跑 Renovate 的 CronWorkflow | server dry-run 已验证 |
-| [renovate-once.yaml](renovate-once.yaml) | 手动跑一次(默认 `dry-run: lookup`) | server dry-run 已验证 |
-| [preload-images.sh](preload-images.sh) | 把 quick-start 和示例镜像导入 kind 节点 | 已实测 |
+| 文档 | 目录 | 内容 | 状态 |
+|------|------|------|------|
+| [01-环境搭建与首个工作流](../01-环境搭建与首个工作流.md) | [01-install/](01-install/) | `preload-images.sh`、`hello-world.yaml` | 已实测 |
+| [02-模板与执行模型](../02-模板与执行模型.md) | [02-templates/](02-templates/) | `dag-diamond.yaml`、`script-result.yaml` | 已实测 |
+| [03-参数与制品传递](../03-参数与制品传递.md) | [03-data-passing/](03-data-passing/) | `params-artifacts.yaml` | 已实测 |
+| [04-排障与生产化](../04-排障与生产化.md) | [04-troubleshooting/](04-troubleshooting/) | `failing.yaml` | 已实测 |
+| [05-模板复用与跨仓库引用](../05-模板复用与跨仓库引用.md) | [05-template-reuse/](05-template-reuse/) | `workflow-template.yaml`、`use-workflow-template.yaml`、`cluster-workflow-template.yaml`、`use-cluster-template.yaml` | 已实测 |
+| [06-CI与ArgoCD集成设计](../06-CI与ArgoCD集成设计.md) | — | 设计文档,无 lab | — |
+| [07-ArgoCD预检查WorkflowTemplate](../07-ArgoCD预检查WorkflowTemplate.md) | [07-argocd-validation/](07-argocd-validation/) | `argocd-validate-workflowtemplate.yaml` 及示例、测试 git server | 静态校验已实测 |
+| [08-依赖更新Renovate模板](../08-依赖更新Renovate模板.md) | [08-renovate/](08-renovate/) | `renovate-workflowtemplate.yaml`、`renovate-configmap.yaml`、`renovate-cronworkflow.yaml`、`renovate-once.yaml` | Gitea 端到端已实测 |
 
-## 二、使用方式
+## 二、按文档使用
+
+以下命令默认当前目录是 `argo-proj/argo-workflow`。
+
+### 2.1 01 安装与 hello-world
 
 ```bash
-cd argo-proj/argo-workflow
-
-# 首次运行前(节点代理失效或 Docker Hub 限流时)
-bash labs/preload-images.sh
-
-# 提交任意示例
-argo submit -n argo labs/hello-world.yaml
-argo wait -n argo @latest
-argo get -n argo @latest
+bash labs/01-install/preload-images.sh
+argo submit -n argo labs/01-install/hello-world.yaml
 ```
 
-## 三、注意
+### 2.2 02 模板与执行模型
 
-- 镜像固定为 `busybox:1.36`;不要改成 `busybox:latest`,否则默认拉取策略是 `Always`,受限网络里容易失败。
-- `preload-images.sh` 默认使用 colima 的 docker socket,可用 `COLIMA_DOCKER_HOST` 覆盖;
+```bash
+argo submit -n argo labs/02-templates/script-result.yaml
+argo submit -n argo labs/02-templates/dag-diamond.yaml
+```
+
+### 2.3 03 参数与制品
+
+```bash
+argo submit -n argo labs/03-data-passing/params-artifacts.yaml
+```
+
+### 2.4 04 排障
+
+```bash
+argo submit -n argo labs/04-troubleshooting/failing.yaml
+```
+
+### 2.5 05 模板复用
+
+```bash
+kubectl apply -f labs/05-template-reuse/workflow-template.yaml
+argo submit -n argo labs/05-template-reuse/use-workflow-template.yaml
+
+kubectl apply -f labs/05-template-reuse/cluster-workflow-template.yaml
+argo submit -n argo labs/05-template-reuse/use-cluster-template.yaml
+```
+
+### 2.6 07 Argo CD 预检查
+
+```bash
+kubectl apply -f labs/07-argocd-validation/argocd-validate-workflowtemplate.yaml
+# 示例里的 repo-url 是占位符,先替换再提交
+argo submit -n argo labs/07-argocd-validation/argocd-validate-example.yaml
+```
+
+`argocd-validate-git-server.yaml` 仅用于本地无外网/GitHub 网络不稳定时造测试 Git 源,不是生产配置。
+
+### 2.7 08 Renovate 依赖更新
+
+```bash
+kubectl apply -f labs/08-renovate/renovate-configmap.yaml
+kubectl apply -f labs/08-renovate/renovate-workflowtemplate.yaml
+# 先创建 renovate-token Secret,再把里面的 org/repo1 换成你的仓库
+argo submit -n argo labs/08-renovate/renovate-once.yaml
+```
+
+## 三、说明
+
+- 镜像固定为 `busybox:1.36`;不要改成 `busybox:latest`,受限网络里容易拉取失败。
+- `01-install/preload-images.sh` 默认使用 colima 的 docker socket,可用 `COLIMA_DOCKER_HOST` 覆盖;
   节点名默认 `argocd-control-plane`,可用 `KIND_NODE` 覆盖。
+- 07 的示例需要替换 repo 占位符;08 需要先创建 `renovate-token` Secret。
 - 这些清单只用于本地 kind 实验,没有配置生产所需的资源限制、RBAC 和外部制品仓库。

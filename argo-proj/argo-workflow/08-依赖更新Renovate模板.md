@@ -36,7 +36,7 @@ docker save ghcr.io/renovatebot/renovate:45.4.0 \
 ### 3.1 创建 Renovate 配置
 
 ```bash
-kubectl apply -f argo-proj/argo-workflow/labs/renovate-configmap.yaml
+kubectl apply -f argo-proj/argo-workflow/labs/08-renovate/renovate-configmap.yaml
 ```
 
 `renovate-config` ConfigMap 里的 `config.js`:
@@ -75,7 +75,7 @@ kubectl -n argo create secret generic renovate-token \
 ### 3.3 安装 WorkflowTemplate
 
 ```bash
-kubectl apply -f argo-proj/argo-workflow/labs/renovate-workflowtemplate.yaml
+kubectl apply -f argo-proj/argo-workflow/labs/08-renovate/renovate-workflowtemplate.yaml
 kubectl get clusterworkflowtemplate renovate-v1
 ```
 
@@ -95,7 +95,7 @@ kubectl get clusterworkflowtemplate renovate-v1
 ### 3.4 创建 CronWorkflow
 
 ```bash
-kubectl apply -f argo-proj/argo-workflow/labs/renovate-cronworkflow.yaml
+kubectl apply -f argo-proj/argo-workflow/labs/08-renovate/renovate-cronworkflow.yaml
 ```
 
 示例每天 02:17(Asia/Shanghai)运行,且 `concurrencyPolicy: Forbid` 防止重叠:
@@ -127,10 +127,10 @@ spec:
 
 ## 四、先 dry-run 一次
 
-把 `labs/renovate-once.yaml` 里的 `org/repo1` 换成你的仓库,保持 `dry-run: lookup`:
+把 `labs/08-renovate/renovate-once.yaml` 里的 `org/repo1` 换成你的仓库,保持 `dry-run: lookup`:
 
 ```bash
-argo submit -n argo argo-proj/argo-workflow/labs/renovate-once.yaml
+argo submit -n argo argo-proj/argo-workflow/labs/08-renovate/renovate-once.yaml
 argo wait -n argo @latest
 argo logs -n argo @latest
 ```

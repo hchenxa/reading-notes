@@ -1,0 +1,12 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: failing-
+spec:
+  entrypoint: fail
+  templates:
+    - name: fail
+      container:
+        image: busybox:1.36
+        command: [sh, -c]
+        args: ["echo this will fail; exit 1"]

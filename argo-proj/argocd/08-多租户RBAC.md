@@ -87,7 +87,7 @@ p, proj:team-a:developer, applications, sync, team-a/*, allow
 ### 4.1 创建 team-b 项目和应用
 
 ```bash
-cd ArgoCD/labs/multitenancy
+cd argo-proj/argocd/labs/multitenancy
 kubectl -n argocd apply -f team-b-project.yaml
 kubectl -n argocd apply -f guestbook-team-b-dev.yaml
 ```

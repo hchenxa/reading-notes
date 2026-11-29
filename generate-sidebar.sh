@@ -63,6 +63,17 @@ for dir in $(find "$ROOT" -maxdepth 1 -type d | sort); do
         sub_title="$subdirname"
       fi
       echo "  * [$sub_title](/$dirname/$subdirname/)" >> "$SIDEBAR"
+
+      # 二级主题(如 argo-proj/argocd/00-xxx.md)也要展开,否则迁移到
+      # 分组目录后的章节不会出现在侧边栏。
+      for md in $(find "$subdir" -maxdepth 1 -name "*.md" ! -name "README.md" | sort); do
+        fname=$(basename "$md" .md)
+        sub_page_title=$(grep -m1 '^# ' "$md" | sed 's/^# //')
+        if [ -z "$sub_page_title" ]; then
+          sub_page_title="$fname"
+        fi
+        echo "    * [$sub_page_title](/$dirname/$subdirname/$fname)" >> "$SIDEBAR"
+      done
     fi
   done
 done

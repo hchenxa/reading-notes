@@ -1,0 +1,79 @@
+# 仅用于本地无外网或 GitHub 网络不稳定时测试 argocd-validate-v1。
+# 应用后把 Workflow 的 repo-url 设为 git://git-server.argo.svc/repo。
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: git-server
+  namespace: argo
+  labels:
+    app: git-server
+spec:
+  containers:
+    - name: git
+      image: quay.io/argoproj/argocd:v3.5.6
+      command: [sh, -c]
+      args:
+        - |
+          set -e
+          rm -rf /tmp/srv
+          mkdir -p /tmp/srv/repo
+          cd /tmp/srv/repo
+          git init -q
+          git config user.email ci@example.com
+          git config user.name ci
+          cat > kustomization.yaml <<'YAML'
+          resources:
+            - deployment.yaml
+            - service.yaml
+          YAML
+          cat > deployment.yaml <<'YAML'
+          apiVersion: apps/v1
+          kind: Deployment
+          metadata:
+            name: demo
+          spec:
+            replicas: 1
+            selector:
+              matchLabels:
+                app: demo
+            template:
+              metadata:
+                labels:
+                  app: demo
+              spec:
+                containers:
+                  - name: demo
+                    image: nginx:1.27-alpine
+                    ports:
+                      - containerPort: 80
+          YAML
+          cat > service.yaml <<'YAML'
+          apiVersion: v1
+          kind: Service
+          metadata:
+            name: demo
+          spec:
+            selector:
+              app: demo
+            ports:
+              - port: 80
+                targetPort: 80
+          YAML
+          git add .
+          git commit -qm init
+          git daemon --reuseaddr --base-path=/tmp/srv --export-all --port=9418 --listen=0.0.0.0
+      ports:
+        - containerPort: 9418
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: git-server
+  namespace: argo
+spec:
+  selector:
+    app: git-server
+  ports:
+    - port: 9418
+      targetPort: 9418

@@ -1,5 +1,6 @@
 # Argo CD 学习笔记
 
+> 本目录是 [argo-proj](../README.md) 下的 Argo CD 子项目。
 > 一套按序号读的 Argo CD 笔记:**00 讲概念与架构,01 讲环境、资源、YAML 和验证**,
 > 02-05 再按同步机制、清单来源、多租户、生产化展开。
 >
@@ -66,7 +67,7 @@
 
 **这周不深入**:
 
-- Argo Rollouts(渐进式发布)、Argo Workflows / Events;
+- Argo Rollouts(渐进式发布)、Argo Events;Argo Workflows 已单独成篇,见 [../argo-workflow/](../argo-workflow/);
 - 自定义 CMP 插件开发、Source Hydrator / Impersonation(3.5 的 beta 特性;CMP 原理和最小实验见 [06](06-源类型全解与扩展.md));
 - 上万 Application 的规模调优、Argo CD Agent 的拉模式。
 
@@ -76,6 +77,7 @@
 - `team-a` AppProject + `repo-team-a` Repository Secret + `guestbook-envs` ApplicationSet。
 - 生成 `guestbook-dev` / `guestbook-prod`,分别部署到 `team-a-dev` / `team-a-prod`,均 `Synced + Healthy`。
 - 详细安装、资源清单、YAML 和验证输出见 [01](01-环境搭建与首个应用.md)。
+- 2026-11-29 起,同一集群的 `argo` 命名空间运行 Argo Workflows v4.1.7,见 [../argo-workflow/](../argo-workflow/)。
 
 ## 五、官方文档地图
 
@@ -109,9 +111,11 @@
 
 ## 六、相关
 
+- [Argo 学习笔记总览](../README.md) —— Argo CD / Workflows / Rollouts / Events 的统一入口
+- [Argo Workflows 学习笔记](../argo-workflow/) —— 同一个 kind 集群上的工作流实验
 - [00-概念与架构](00-概念与架构.md)
 - [01-环境搭建与首个应用](01-环境搭建与首个应用.md)
-- [文档写作规范](../docs/STYLE_GUIDE.md) —— 所有笔记的类型、元信息与章节格式
-- [kubernetes/kind](../kubernetes/kind/) —— kind 集群配置与节点代理修复
-- [Knative](../Knative/) —— 同样在本机 kind 上踩过资源 / 代理 / inotify 的坑
-- [Istio](../Istio/) —— 多集群、Gateway 相关笔记
+- [文档写作规范](../../docs/STYLE_GUIDE.md) —— 所有笔记的类型、元信息与章节格式
+- [kubernetes/kind](../../kubernetes/kind/) —— kind 集群配置与节点代理修复
+- [Knative](../../Knative/) —— 同样在本机 kind 上踩过资源 / 代理 / inotify 的坑
+- [Istio](../../Istio/) —— 多集群、Gateway 相关笔记

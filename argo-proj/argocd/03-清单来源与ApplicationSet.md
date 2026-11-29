@@ -83,7 +83,7 @@ Kustomize 类型支持 `path`、`images`、`replicas`、`commonAnnotations` 等�
 Application 字段**,只能配在 `argocd-cm` 的全局配置里,改完要重启 repo-server。
 版本要固定,避免本地 `kustomize build` 和 repo-server 渲染结果不一致。
 
-01 里的 `ArgoCD/labs/guestbook` 就是 Kustomize:Argo CD 看到 `kustomization.yaml`,
+01 里的 `argo-proj/argocd/labs/guestbook` 就是 Kustomize:Argo CD 看到 `kustomization.yaml`,
 就会把 `deployment.yaml`、`service.yaml`、`configmap.yaml` 渲染成一个清单。
 
 ## 五、ApplicationSet:把重复的 Application 模板化
@@ -114,7 +114,7 @@ spec:
       source:
         repoURL: https://github.com/hchenxa/reading-notes.git
         targetRevision: main
-        path: ArgoCD/labs/guestbook
+        path: argo-proj/argocd/labs/guestbook
       destination:
         server: https://kubernetes.default.svc
         namespace: '{{.namespace}}'

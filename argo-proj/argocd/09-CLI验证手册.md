@@ -256,7 +256,7 @@ argocd app create guestbook-cross-tenant-cli \
   --project team-a \
   --repo https://github.com/hchenxa/reading-notes.git \
   --revision main \
-  --path ArgoCD/labs/guestbook \
+  --path argo-proj/argocd/labs/guestbook \
   --dest-name in-cluster \
   --dest-namespace team-b-dev \
   --sync-policy manual
@@ -289,7 +289,7 @@ export TENANT_A_VIEWER_PASSWORD='<password>'
 export TENANT_B_VIEWER_PASSWORD='<password>'
 export TENANT_A_DEVELOPER_PASSWORD='<password>'
 
-./ArgoCD/labs/multitenancy/verify.sh
+./argo-proj/argocd/labs/multitenancy/verify.sh
 ```
 
 它会登录三个账号,执行 8 条断言:

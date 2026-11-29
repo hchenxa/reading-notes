@@ -235,7 +235,7 @@
 
 ```bash
 # 检查指定文件
-python3 scripts/check_docs.py ArgoCD/07-SSO与Dex.md
+python3 scripts/check_docs.py argo-proj/argocd/07-SSO与Dex.md
 
 # 检查全仓库(输出 warning,不阻塞)
 python3 scripts/check_docs.py

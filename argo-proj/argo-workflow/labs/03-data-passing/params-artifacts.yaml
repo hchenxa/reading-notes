@@ -1,0 +1,61 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: params-artifacts-
+spec:
+  entrypoint: main
+  templates:
+    - name: main
+      steps:
+        - - name: gen-param
+            template: gen-param
+        - - name: use-param
+            template: use-param
+            arguments:
+              parameters:
+                - name: message
+                  value: "{{steps.gen-param.outputs.parameters.result}}"
+        - - name: gen-artifact
+            template: gen-artifact
+        - - name: use-artifact
+            template: use-artifact
+            arguments:
+              artifacts:
+                - name: message
+                  from: "{{steps.gen-artifact.outputs.artifacts.message}}"
+    - name: gen-param
+      container:
+        image: busybox:1.36
+        command: [sh, -c]
+        args: ["echo -n hello-param > /tmp/value"]
+      outputs:
+        parameters:
+          - name: result
+            valueFrom:
+              path: /tmp/value
+    - name: use-param
+      inputs:
+        parameters:
+          - name: message
+      container:
+        image: busybox:1.36
+        command: [sh, -c]
+        args: ["echo got parameter: {{inputs.parameters.message}}"]
+    - name: gen-artifact
+      container:
+        image: busybox:1.36
+        command: [sh, -c]
+        args: ["echo hello-artifact > /tmp/message.txt"]
+      outputs:
+        artifacts:
+          - name: message
+            path: /tmp/message.txt
+    - name: use-artifact
+      inputs:
+        artifacts:
+          - name: message
+            path: /tmp/message.txt
+      container:
+        image: busybox:1.36
+        command: [sh, -c]
+        args: ["cat /tmp/message.txt"]

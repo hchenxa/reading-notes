@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: renovate-once-
+  namespace: argo
+spec:
+  entrypoint: renovate
+  templates:
+    - name: renovate
+      steps:
+        - - name: renovate
+            templateRef:
+              name: renovate-v1
+              template: renovate
+              clusterScope: true
+            arguments:
+              parameters:
+                - name: repositories
+                  value: "org/repo1"
+                - name: autodiscover
+                  value: "false"
+                - name: dry-run
+                  value: "lookup"
+                - name: log-level
+                  value: "info"

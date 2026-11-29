@@ -1,0 +1,86 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ClusterWorkflowTemplate
+metadata:
+  name: renovate-v1
+spec:
+  entrypoint: renovate
+  activeDeadlineSeconds: 3600
+  arguments:
+    parameters:
+      - name: repositories
+        value: ""
+      - name: autodiscover
+        value: "false"
+      - name: dry-run
+        value: "false"
+      - name: log-level
+        value: "info"
+      - name: endpoint
+        value: "https://api.github.com/"
+      - name: platform
+        value: "github"
+  templates:
+    - name: renovate
+      inputs:
+        parameters:
+          - name: repositories
+            value: ""
+          - name: autodiscover
+            value: "false"
+          - name: dry-run
+            value: "false"
+          - name: log-level
+            value: "info"
+          - name: endpoint
+            value: "https://api.github.com/"
+          - name: platform
+            value: "github"
+      volumes:
+        - name: renovate-config
+          configMap:
+            name: renovate-config
+      container:
+        image: ghcr.io/renovatebot/renovate:45.4.0
+        env:
+          - name: RENOVATE_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: renovate-token
+                key: token
+          - name: RENOVATE_PLATFORM
+            value: "{{inputs.parameters.platform}}"
+          - name: RENOVATE_ENDPOINT
+            value: "{{inputs.parameters.endpoint}}"
+          - name: RENOVATE_REPOSITORIES
+            value: "{{inputs.parameters.repositories}}"
+          - name: RENOVATE_AUTODISCOVER
+            value: "{{inputs.parameters.autodiscover}}"
+          - name: RENOVATE_DRY_RUN
+            value: "{{inputs.parameters.dry-run}}"
+          - name: RENOVATE_CONFIG_FILE
+            value: /etc/renovate/config.js
+          - name: LOG_LEVEL
+            value: "{{inputs.parameters.log-level}}"
+        volumeMounts:
+          - name: renovate-config
+            mountPath: /etc/renovate
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: "1"
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+      retryStrategy:
+        limit: 1
+        backoff:
+          duration: 30s
+          factor: 2

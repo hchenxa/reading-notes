@@ -9,7 +9,7 @@
 ## 一、目标与适用场景
 
 - **目标**:让 Argo Workflows 定时运行 Renovate,Renovate 负责发现依赖、修改文件、开 PR;Argo 负责调度、执行、重试和日志。
-- **适用**:GitHub / GitLab 仓库;需要批量管理多个仓库的依赖更新;GitHub Actions / Dependabot 不可用。
+- **适用**:GitHub / GitLab / Gitea 仓库;需要批量管理多个仓库的依赖更新;GitHub Actions / Dependabot 不可用。
 - **不适用**:希望 Argo Workflows 自己解析依赖图。它不是依赖机器人,真正的依赖分析和 PR 由 Renovate 完成。
 
 一句话:**Renovate 做 bot 的工作,Argo Workflows 做“定时器 + 运行器 + 观测面”。**
@@ -43,7 +43,6 @@ kubectl apply -f argo-proj/argo-workflow/labs/renovate-configmap.yaml
 
 ```js
 module.exports = {
-  platform: 'github',
   onboarding: false,
   requireConfig: 'optional',
   dependencyDashboard: true,
@@ -68,7 +67,7 @@ packageRules: [
 
 ```bash
 kubectl -n argo create secret generic renovate-token \
-  --from-literal=token='<github-token>'
+  --from-literal=token='<platform-token>'
 ```
 
 不要把 token 写进 YAML 或 Git。模板通过 `secretKeyRef` 注入 `RENOVATE_TOKEN`。
@@ -88,7 +87,8 @@ kubectl get clusterworkflowtemplate renovate-v1
 | `autodiscover` | `false` | `true` 时让 Renovate 扫描 token 可见的仓库 |
 | `dry-run` | `false` | `false` / `lookup` / `full`;第一次建议 `lookup` |
 | `log-level` | `info` | `debug` 可看详细请求 |
-| `endpoint` | `https://api.github.com/` | GitHub Enterprise 改这里 |
+| `endpoint` | `https://api.github.com/` | GitHub Enterprise / Gitea / GitLab 的 API 地址 |
+| `platform` | `github` | `github` / `gitea` / `gitlab` |
 
 模板固定使用 `renovate-config` ConfigMap 和 `renovate-token` Secret;它们必须在 Workflow 所在的 namespace。
 
@@ -137,8 +137,11 @@ argo logs -n argo @latest
 
 `lookup` 只查询可更新的依赖,不会改文件、不会开 PR。确认日志里没有认证错误、clone 错误,再改成 `dry-run: false`。
 
-> **实测说明**:本机用 `docker run` + dummy token 验证了 Renovate 45.4.0 的镜像启动、`config.js` 解析和
-> GitHub API 的 401 行为;没有用真实 token 开 PR。WorkflowTemplate 和 CronWorkflow 通过了 server dry-run。
+> **实测说明**:本机用 `docker run` + dummy token 验证了 Renovate 45.4.0 的镜像启动和 `config.js` 解析;
+> 另外用集群内的临时 Gitea 做了端到端验证:`platform=gitea`、`dry-run=lookup` 成功识别 npm 依赖,
+> 再 `dry-run=false` 创建了分支 `renovate/lodash-4.x` 和 PR #1
+> `Update dependency lodash to v4.18.1`,PR 分支里的 `package.json` 已从 `4.17.20` 更新到 `4.18.1`。
+> GitHub 真实 token 开 PR 仍未实测。
 
 也可以手动触发 CronWorkflow(需要先创建它):
 
@@ -174,6 +177,14 @@ argo logs -n argo @latest
 - Metadata: Read;
 - Workflows: Read and write(仅当更新 `.github/workflows`)。
 
+**Gitea**:
+
+Renovate 访问 Gitea API 需要这些 scope(本机实测缺一个就会 403):
+
+```text
+read:organization, read:issue, write:issue, write:repository, write:user, read:user
+```
+
 **建议**:
 
 - 用专用 bot 账号的 token,不要用个人 token;
@@ -196,10 +207,11 @@ argo logs -n argo @latest
 
 ```bash
 kubectl -n argo delete cronworkflow renovate --ignore-not-found
-kubectl -n argo delete clusterworkflowtemplate renovate-v1 --ignore-not-found
+kubectl delete clusterworkflowtemplate renovate-v1 --ignore-not-found
 kubectl -n argo delete cm renovate-config --ignore-not-found
 kubectl -n argo delete secret renovate-token --ignore-not-found
-argo delete -n argo -l workflows.argoproj.io/workflow-template=renovate-v1
+argo list -n argo
+argo delete -n argo <workflow-name>
 ```
 
 > **注意**:删除 CronWorkflow 不会删除已经创建的 PR;需要到 GitHub 手动关闭或让 Renovate 的 dependency dashboard 处理。
@@ -211,6 +223,7 @@ argo delete -n argo -l workflows.argoproj.io/workflow-template=renovate-v1
 | `CreateContainerConfigError` | `renovate-token` Secret 不存在或 key 不是 `token` | 检查 Secret 名称和 key |
 | `401 Unauthorized` | token 无效/过期/权限不足 | 重新生成 token;检查 repo 权限 |
 | `403 Forbidden` | 组织 SSO 未授权、rate limit、分支保护 | 授权 token;看响应头;检查分支保护 |
+| Gitea 报 `token does not have ... scope(s)` | token scope 不足 | 补 `read:organization` / `read:issue` / `write:issue` 等 |
 | `config.js` 解析失败 | `RENOVATE_CONFIG_FILE` 指向的文件不存在或语法错误 | 检查 ConfigMap mount 和 JS 语法 |
 | `No repositories found` | `repositories` 为空且 `autodiscover=false` | 填 `repositories` 或开 `autodiscover` |
 | `unknown field "spec.schedule"` | v4 用 `schedules` | 改成 `schedules: ["..."]` |

@@ -20,7 +20,7 @@
 | [argocd-validate-example.yaml](argocd-validate-example.yaml) | 引用 `argocd-validate-v1` 的 HTTPS 示例 | 需替换 repo 占位符 |
 | [argocd-validate-example-ssh.yaml](argocd-validate-example-ssh.yaml) | 引用 `argocd-validate-v1` 的 SSH 示例 | 需 deploy key |
 | [argocd-validate-git-server.yaml](argocd-validate-git-server.yaml) | 本地测试用 git daemon + 示例仓库,绕过外网 | 已实测 |
-| [renovate-workflowtemplate.yaml](renovate-workflowtemplate.yaml) | 依赖更新 `ClusterWorkflowTemplate`(Renovate 45.4.0) | 模板/dry-run 已验证 |
+| [renovate-workflowtemplate.yaml](renovate-workflowtemplate.yaml) | 依赖更新 `ClusterWorkflowTemplate`(Renovate 45.4.0) | Gitea 端到端已验证 |
 | [renovate-configmap.yaml](renovate-configmap.yaml) | Renovate `config.js` 示例 | 已验证 |
 | [renovate-cronworkflow.yaml](renovate-cronworkflow.yaml) | 每天定时跑 Renovate 的 CronWorkflow | server dry-run 已验证 |
 | [renovate-once.yaml](renovate-once.yaml) | 手动跑一次(默认 `dry-run: lookup`) | server dry-run 已验证 |

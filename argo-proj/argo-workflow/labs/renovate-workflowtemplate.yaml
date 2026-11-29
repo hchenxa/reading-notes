@@ -17,6 +17,8 @@ spec:
         value: "info"
       - name: endpoint
         value: "https://api.github.com/"
+      - name: platform
+        value: "github"
   templates:
     - name: renovate
       inputs:
@@ -31,6 +33,8 @@ spec:
             value: "info"
           - name: endpoint
             value: "https://api.github.com/"
+          - name: platform
+            value: "github"
       volumes:
         - name: renovate-config
           configMap:
@@ -44,7 +48,7 @@ spec:
                 name: renovate-token
                 key: token
           - name: RENOVATE_PLATFORM
-            value: github
+            value: "{{inputs.parameters.platform}}"
           - name: RENOVATE_ENDPOINT
             value: "{{inputs.parameters.endpoint}}"
           - name: RENOVATE_REPOSITORIES

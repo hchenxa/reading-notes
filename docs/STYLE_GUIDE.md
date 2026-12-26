@@ -134,6 +134,7 @@
 
 - 主题目录下的正文用 `NN-Title.md`,编号连续;README 作为主题入口。
 - 面向公众号的文章源稿放在主题目录的 `articles/` 子目录,按公众号文章风格写作,不套用本规范的类型模板与元信息块;排版后的 HTML 按主题输出到仓库根目录的 `公众号文章/<类别>/`,例如 Argo CD 专题放 `公众号文章/argocd/`,TLS 专题放 `公众号文章/tls/`。
+- 公众号排版 HTML 需避开微信编辑器的两类检测:文字/卡片背景不要使用 `linear-gradient`/`radial-gradient`(`darkmode-no-gradient`,参考微信规范 #4.1.2);避免固定宽度、`<table>`、横向滚动等特殊布局(`width`,参考 #1.4)。表格用卡片式块,目录用纵向卡片;确需固定宽度时使用 `data-ignore-width` 并人工确认。
 - 实验清单放 `labs/` 子目录,不要和正文混在一起。
 - 新增文档后更新该主题的 `README.md` 文件索引。
 - **不要手改 `_sidebar.md`**,它由 `generate-sidebar.sh` 在构建时生成。

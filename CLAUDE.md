@@ -64,5 +64,6 @@
 ## 其他
 
 - 不要主动提交 Git,除非用户明确要求。
+- 提交 commit message 和 PR 描述时,不要添加 `Co-Authored-By` 或其他 AI 署名。
 - 修改 Kubernetes / Argo CD 实验配置前,先确认当前 context 和集群状态。
 - 代理、kind、colima 的注意事项见用户记忆和相关笔记,不要假设 Pod 自动继承宿主代理。

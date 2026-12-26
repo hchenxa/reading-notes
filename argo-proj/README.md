@@ -7,7 +7,7 @@ Argo 不是一个单独的工具,而是一组围绕 Kubernetes 的交付工具�
 
 | 子项目 | 内容 | 状态 |
 |--------|------|------|
-| [Argo CD](argocd/) | GitOps 持续交付:概念与架构、同步机制、ApplicationSet、多集群与多租户、生产化与排障 | 已有 00-14 共 15 篇 |
+| [Argo CD](argocd/) | GitOps 持续交付:概念与架构、同步机制、ApplicationSet、多集群与多租户、RBAC 与本地用户、生产化与排障 | 已有 00-15 共 16 篇 |
 | [Argo Workflows](argo-workflow/) | Kubernetes 原生工作流:对象模型、kind 安装、模板与执行模型、参数/制品传递、模板复用、CI 集成、Argo CD 预检查、依赖更新、排障 | 00-08 共 9 篇 |
 | Argo Rollouts | 渐进式发布:Canary、BlueGreen、AnalysisRun | 规划中 |
 | Argo Events | 事件驱动:EventSource、Sensor、Trigger | 规划中 |

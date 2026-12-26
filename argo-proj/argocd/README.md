@@ -8,7 +8,7 @@
 > - 版本基线:**Argo CD v3.5.6**(2026-10 当前 stable;v3.6 还在 RC,这周不跟)
 > - 环境基线:macOS + colima(4 vCPU / 6 GiB)+ kind
 > - 已实测:01 的安装与 `team-a` + ApplicationSet 验证、07 的 GitHub org/team SSO、08 的本地多租户 RBAC 与 LDAP SSO viewer 验证
-> - 部分实测:02 的同步实验、03 的 Helm / 多源、04 的多集群与 AppProject、05 的监控与导出、06 的 CMP / OCI / Helm 仓库 / tofu-controller、07 / 08 / 09、10 的仓库拆分演练、11、12 的排障路径、13 的 ApplicationSet 实验、14 的通知与同步窗口
+> - 部分实测:02 的同步实验、03 的 Helm / 多源、04 的多集群与 AppProject、05 的监控与导出、06 的 CMP / OCI / Helm 仓库 / tofu-controller、07 / 08 / 09、10 的仓库拆分演练、11、12 的排障路径、13 的 ApplicationSet 实验、14 的通知与同步窗口、15 的 RBAC 规则与本地账号生命周期
 > - 未实测:00
 
 ## 一、文件索引
@@ -30,10 +30,11 @@
 | [12-排障手册](12-排障手册.md) | 排障顺序、故障速查表、验证清单(从 05 拆出) | 部分实测(2026-12-26;4 条路径已实测) |
 | [13-ApplicationSet生成器与渐进同步](13-ApplicationSet生成器与渐进同步.md) | Generator 参数速查、Git directories / Matrix、RollingSync 渐进同步 | 部分实测(2026-12-26) |
 | [14-通知同步窗口与生产巡检](14-通知同步窗口与生产巡检.md) | 通知 webhook、AppProject 同步窗口、生产巡检清单 | 部分实测(2026-12-26) |
+| [15-RBAC配置与本地用户](15-RBAC配置与本地用户.md) | 全局 RBAC 语法、资源/动作矩阵、本地账号声明与 CLI/token 生命周期、权限测试结论 | 部分实测(2026-12-26) |
 
-**推荐顺序:00 → 01 → 02 → 03 → 04 → 05;排障查 12;06-11、13、14 按需查阅。** 06 是源类型扩展篇,07 是 SSO 专题,
+**推荐顺序:00 → 01 → 02 → 03 → 04 → 05;排障查 12;06-11、13-15 按需查阅。** 06 是源类型扩展篇,07 是 SSO 专题,
 08 是多租户 RBAC 实验,09 是 CLI 验证手册,10 是生产仓库布局,11 是 ApplicationSet 跨仓库删除排障,
-13 是 ApplicationSet 生成器与渐进同步,14 是通知与同步窗口,按需查阅。
+13 是 ApplicationSet 生成器与渐进同步,14 是通知与同步窗口,15 是 RBAC 配置与本地用户,按需查阅。
 
 如果只有一天:先读 00 的第一至五节,再跑 01。概念没建立起来之前,不要急着做实验;
 否则 `Synced / OutOfSync`、`Healthy / Degraded`、`prune / selfHeal` 很容易混。
@@ -63,6 +64,7 @@
 | 12 | ApplicationSet 跨仓库删除排障 | [11](11-ApplicationSet跨仓库删除排障.md) | Case study | 部分实测 |
 | 13 | ApplicationSet 生成器与渐进同步 | [13](13-ApplicationSet生成器与渐进同步.md) | Reference | 部分实测 |
 | 14 | 通知、同步窗口与生产巡检 | [14](14-通知同步窗口与生产巡检.md) | How-to | 部分实测 |
+| 15 | RBAC 配置与本地用户 | [15](15-RBAC配置与本地用户.md) | Reference | 部分实测 |
 
 > **编号说明**:排障手册从 05 拆出后编号为 12;原计划的 ApplicationSet 生成器与通知专题顺延为 13、14,
 > 现 13、14 均已完成。推进顺序是"先笔记、后文章":先把笔记按规范补实并完成实测,再从已实测笔记改编公众号文章。
@@ -194,6 +196,10 @@
   多源、ORAS 推送通用 OCI 制品、tofu-controller 最小 Terraform CR + Lua health check(清单在
   `labs/source-types/`);12 验证了 4 条排障路径(清单在 `labs/troubleshoot/`)。实验后恢复 Argo CD
   配置并清理临时 namespace、Application、Flux/tofu 组件与 OCI 仓库 Secret。
+- 2026-12-26 RBAC 专项实测:新增 15 与 `labs/rbac/`,验证 `p`/`g` 语法、`policy.default`、glob/regex、
+  `policy.<name>.csv`、资源/动作矩阵和本地账号 `apiKey`/`login`、改密、禁用、删除、Token 生命周期;
+  实测发现 `u` 规则不合法、`api` 不是 `apiKey`、`argocd app get` 需要 `projects get` 等结论;
+  实验后恢复 `argocd-cm`/`argocd-rbac-cm` 并清理临时账号 Secret key。
 
 ## 七、官方文档地图
 

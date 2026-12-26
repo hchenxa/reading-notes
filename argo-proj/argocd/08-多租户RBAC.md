@@ -169,11 +169,13 @@ kubectl -n argocd patch secret argocd-secret \
 
 ```yaml
 data:
-  accounts.tenant-a-viewer: "api, login"
+  accounts.tenant-a-viewer: "apiKey, login"
 ```
 
-不要写成 `accounts.<name>.capabilities`;这个键不会生效,登录会报
-`Account ... does not have login capability`。
+能力名是 `apiKey` 和 `login`;写成 `api` 时实测只得到 `login` 能力,`generate-token` 会报
+`does not have apiKey capability`(2026-12-26 补测)。不要写成 `accounts.<name>.capabilities`;
+这个键不会生效,登录会报 `Account ... does not have login capability`。完整的 RBAC 规则和
+本地账号创建/Token 生命周期见 [15-RBAC配置与本地用户](15-RBAC配置与本地用户.md)。
 
 ---
 
@@ -279,7 +281,7 @@ Groups: argo-viewer
 
 | 现象 | 原因 | 处理 |
 |------|------|------|
-| `Account ... does not have login capability` | 用了 `accounts.<name>.capabilities` | 改成 `accounts.<name>: "api, login"` |
+| `Account ... does not have login capability` | 用了 `accounts.<name>.capabilities` | 改成 `accounts.<name>: "apiKey, login"` |
 | 登录成功但看不到任何应用 | `policy.default` 是 no-access,且用户没有匹配角色 | 检查 `g` 绑定和 group 名 |
 | viewer 能看到所有项目 | `policy.default` 还是 `role:readonly` | 改成 `role:no-access` |
 | project role 不生效 | 绑定写成了 `role:...`,或 project role 名不存在 | 写成 `proj:<project>:<role>` |

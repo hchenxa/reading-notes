@@ -1,0 +1,18 @@
+# 作为额外 key 合并进 argocd-rbac-cm；Argo CD 会把它拼接到 policy.csv 后面。
+# 同时验证 policy.<name>.csv 组合能力。
+data:
+  policy.lab.csv: |
+    p, role:rbac-app-reader, applications, get, team-a/*, allow
+    p, role:rbac-appset-reader, applicationsets, get, team-a/*, allow
+    p, role:rbac-proj-reader, projects, get, team-a, allow
+    p, role:rbac-app-syncer, applications, sync, team-a/*, allow
+    p, role:rbac-acct-reader, accounts, get, *, allow
+    p, rbac-direct, applications, get, team-a/guestbook-dev, allow
+    g, rbac-viewer, role:rbac-app-reader
+    g, rbac-viewer, role:rbac-appset-reader
+    g, rbac-viewer, role:rbac-proj-reader
+    g, rbac-syncer, role:rbac-app-syncer
+    g, rbac-syncer, role:rbac-app-reader
+    g, rbac-acct, role:rbac-acct-reader
+    g, rbac-api, role:rbac-app-reader
+    g, rbac-disabled, role:rbac-app-reader

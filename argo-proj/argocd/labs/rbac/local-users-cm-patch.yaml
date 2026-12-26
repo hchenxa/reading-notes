@@ -1,0 +1,11 @@
+# 追加到 argocd-cm 的本地账号声明（merge patch）。
+# 能力名必须是 apiKey 和 login；写成 api 只会有 login 能力，
+# 调用 argocd account generate-token 会失败。
+data:
+  accounts.rbac-viewer: "apiKey, login"
+  accounts.rbac-syncer: "apiKey, login"
+  accounts.rbac-acct: "apiKey, login"
+  accounts.rbac-direct: "apiKey, login"
+  accounts.rbac-disabled: "apiKey, login"
+  # 用于对比：api 不是 apiKey，不能生成 token
+  accounts.rbac-api: "api, login"

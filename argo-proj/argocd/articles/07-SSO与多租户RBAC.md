@@ -208,7 +208,7 @@ argocd admin settings rbac can hchenxa-org:argo-viewer get applications team-b/g
 | 登录成功但看不到任何应用 | `policy.default` 是 no-access 且用户没有匹配角色 | 检查 `g` 绑定和 group 名 |
 | viewer 能看到所有项目 | `policy.default` 还是 `role:readonly` | 改成 `role:no-access` |
 | project role 不生效 | 绑定写成了 `role:...` 或角色名不存在 | 写成 `proj:<project>:<role>` |
-| `Account ... does not have login capability` | 用了 `accounts.<name>.capabilities` | 改成 `accounts.<name>: "api, login"` |
+| `Account ... does not have login capability` | 用了 `accounts.<name>.capabilities` | 改成 `accounts.<name>: "apiKey, login"` |
 | 跨租户 Application 报 `InvalidSpecError` | project 的 destinations 不允许目标 namespace | 预期结果，不要扩大 project destinations |
 
 生产清单：

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09-仓库组织与生产布局_排版_摸鱼绿(moyu-green) · 公众号排版预览</title>
+<style>
+  body{margin:0;background:#eef0f2;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;-webkit-text-size-adjust:100%;}
+  .gzh-toolbar{position:fixed;top:0;left:0;right:0;height:54px;background:#ffffff;box-shadow:0 1px 10px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:99;}
+  .gzh-hint{font-size:13px;color:#6b7280;line-height:1.4;}
+  .gzh-hint b{color:#111827;}
+  .gzh-copy{background:#059669;color:#fff;border:0;border-radius:9px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(5,150,105,.28);white-space:nowrap;transition:transform .08s,background .15s;}
+  .gzh-copy:hover{background:#047857;}
+  .gzh-copy:active{transform:translateY(1px);}
+  .gzh-toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:100;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:88vw;text-align:center;}
+  .gzh-toast.show{opacity:1;}
+  .gzh-stage{max-width:700px;margin:78px auto 64px;padding:0 8px;}
+  @media(max-width:520px){.gzh-hint{max-width:150px;}}
+</style>
+</head>
+<body>
+<div class="gzh-toolbar">
+  <span class="gzh-hint">👇 下方是排版效果 · 点右侧 <b>复制</b> 直接粘到公众号</span>
+  <button class="gzh-copy" id="gzhCopyBtn" onclick="gzhCopy()">📋 复制到公众号</button>
+</div>
+<div class="gzh-toast" id="gzhToast"></div>
+<div class="gzh-stage">
+  <div id="gzh-content">
+<section style="max-width:677px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#374151;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
+
+  <!-- ============ 封面 ============ -->
+  <section style="margin:0 0 32px;background:#fff;border:1.5px solid rgba(5,150,105,0.15);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);width:100%;">
+    <section style="padding:32px 28px 28px;">
+      <section style="display:flex;align-items:center;gap:8px;margin-bottom:28px;">
+        <span style="width:6px;height:6px;background:#059669;border-radius:50%;"><span leaf=""><br></span></span>
+        <span style="font-size:11px;font-weight:700;letter-spacing:3px;color:#059669;"><span leaf="">ARGO CD 专题 · 09</span></span>
+        <section style="flex:1;height:1px;overflow:hidden;background:linear-gradient(to right,rgba(5,150,105,0.12),transparent);"><span leaf=""><br></span></section>
+        <span style="font-size:10px;color:#D1D5DB;font-weight:600;"><span leaf="">2026.12</span></span>
+      </section>
+      <section>
+        <p style="font-size:15px;color:#D1D5DB;margin:0 0 6px;text-decoration:line-through;letter-spacing:0.5px;">
+          <span leaf="">源码和 values 放一个仓库就行？</span>
+        </p>
+        <p style="font-size:24px;font-weight:900;color:#111827;margin:0;line-height:1.05;letter-spacing:-2px;">
+          <span leaf="">两个仓库</span>
+          <span style="color:#059669;"><span leaf="">一条晋级路径</span></span>
+        </p>
+        <p style="font-size:24px;font-weight:900;color:#059669;margin:0 0 16px;line-height:1.05;letter-spacing:-2px;">
+          <span leaf="">仓库布局与回滚实战</span>
+        </p>
+        <section style="width:48px;height:3px;background:linear-gradient(to right,#059669,#34D399);border-radius:2px;margin-bottom:12px;">
+          <span leaf=""><br></span>
+        </section>
+        <p style="font-size:13px;color:#9CA3AF;margin:0;line-height:1.7;letter-spacing:0.5px;">
+          <span leaf="">应用仓 · 配置仓 · chart tag · envs</span>
+        </p>
+      </section>
+    </section>
+    <section style="background:linear-gradient(135deg,#059669,#10B981);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;">
+      <p style="font-size:12px;color:rgba(255,255,255,0.9);margin:0;font-weight:600;letter-spacing:0.5px;">
+        <span leaf="">Argo CD 系列 · 09</span>
+      </p>
+      <section style="display:flex;gap:4px;">
+        <span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:3px;font-size:8px;color:#fff;font-weight:600;"><span leaf="">REPO</span></span>
+        <span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:3px;font-size:8px;color:#fff;font-weight:600;"><span leaf="">GITOPS</span></span>
+      </section>
+    </section>
+  </section>
+
+  <!-- ============ 目录 ============ -->
+  <section style="margin:0 20px 32px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;text-transform:uppercase;letter-spacing:2px;font-weight:600;">
+        <span leaf="">📦 7 Parts + Conclusion</span>
+      </p>
+      <p style="font-size:10px;color:#9CA3AF;margin:0;">
+        <span leaf="">👉 滑动</span>
+      </p>
+    </section>
+    <section style="overflow-x:scroll;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:8px;">
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:linear-gradient(135deg,#059669,#10B981);border-radius:12px;padding:12px;margin-right:8px;">
+        <p style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART 04</span></p>
+        <p style="font-size:13px;font-weight:800;color:#fff;margin:0 0 3px;"><span leaf="">配置仓布局</span></p>
+        <p style="font-size:10px;color:rgba(255,255,255,0.7);margin:0;"><span leaf="">root app + envs</span></p>
+      </section>
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;margin-right:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+        <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART 05</span></p>
+        <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;"><span leaf="">晋级与回滚</span></p>
+        <p style="font-size:10px;color:#9CA3AF;margin:0;"><span leaf="">两仓布局实测</span></p>
+      </section>
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+        <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART ///</span></p>
+        <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;"><span leaf="">写在最后</span></p>
+        <p style="font-size:10px;color:#9CA3AF;margin:0;"><span leaf="">拆仓的时机</span></p>
+      </section>
+
+    </section>
+  </section>
+
+  <section style="margin:0 20px 24px;">
+    <p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">能部署、能同步之后，真正决定一个团队用起来顺不顺手的，往往是仓库怎么组织：源码和配置放一起还是分开？values 放在哪里？环境晋级是改分支还是改目录？这一篇用两个 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> 仓库亲手搭一次生产布局，把晋级、回滚和边界都跑一遍。</span></p>
+  </section>
+  <section style="margin:0 20px 24px;">
+    <section style="background:#FFF;border:1px dashed #BBF7D0;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
+      <p style="font-size:12px;color:#9CA3AF;margin:0 0 6px;line-height:1.5;"><span leaf="">本篇目标</span></p>
+      <p style="margin:0;line-height:1.6;">
+        <span style="font-size:15px;color:#059669;font-weight:bold;border-bottom:3px solid #FDE68A;padding-bottom:2px;"><span leaf="">用两个 Git 仓库搭一次生产布局，把晋级、回滚和边界都跑一遍</span></span>
+      </p>
+    </section>
+  </section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">01</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">先看结论：至少两个仓库</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">THE RULE · 至少两个仓库</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">先给结论</span></span><span leaf="">，一共五条：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">生产至少两个仓库</span></strong><span leaf="">：应用仓放源码和 chart；</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Ops 配置仓放 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> / ApplicationSet 和每个环境的 values。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Application 定义和 values 放同一个配置仓</span></strong><span leaf="">。一次 PR 同时改 chart 版本和参数，评审、回滚都是一个 commit。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">chart 作为版本化制品发布</span></strong><span leaf="">，</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 用 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">targetRevision</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 固定精确版本</span></span><span leaf="">；不要让多个环境直接跟应用仓的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">main</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">环境用目录区分</span></strong><span leaf="">，例如 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">envs/dev</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">envs/staging</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">envs/prod</span></span><span leaf="">；不要用长期环境分支，晋级靠 PR。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">规模上来再拆</span></strong><span leaf="">：配置仓可以按团队或环境拆，生产配置可以单独一个仓库；一开始不要拆成十几个仓库。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Argo CD 官方最佳实践</span></span><span leaf="">把“配置文件与源码分离”列为强烈推荐，理由包括：审计日志干净、访问权限分离、避免应用仓 CI 反过来修改部署配置形成循环触发。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">这套布局适合多环境、多人协作</span></span><span leaf="">、需要区分研发与运维权限的场景。个人单环境项目直接单仓也能工作，权衡放在后面讲。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">02</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">两仓起步：应用仓与配置仓</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">TWO REPOS · 应用仓与配置仓</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">这两个仓库各自负责什么</span></span><span leaf="">，一张表说清楚：</span></p>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">仓库</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">放什么</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">谁维护</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">变更频率</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">应用仓</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">源码、Dockerfile、chart 源码</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">研发</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">跟应用版本走</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">GitOps 配置仓</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">Application / ApplicationSet、AppProject、各环境 values</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">平台或 SRE，研发提 PR</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">跟发布和参数调整走</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">调用关系可以想成一条线</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">应用仓（源码 + Chart副本） ──CI 发布──&gt; OCI / Helm 仓库</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">GitOps 配置仓（Application + values） ──引用固定版本──&gt; OCI / Helm 仓库</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">GitOps 配置仓 ──Argo CD 渲染 + apply──&gt; Kubernetes 集群</span></p>
+  </section>
+</section>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">03</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">应用仓：chart 作为制品</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">APP REPO · chart 作为制品</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">应用仓的结构大致是</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">myapp/</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　src/</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　Dockerfile</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　charts/myapp/</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　Chart.yaml</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　values.yaml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# chart 默认值</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　templates/</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">CI 在应用发布时打包并推送</span></span><span leaf=""> chart：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">bash</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">helm lint charts/myapp</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">helm package charts/myapp --version 1.2.3 --app-version 1.2.3</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">helm push myapp-1.2.3.tgz oci://registry.example.com/charts</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">如果 chart 被多个应用</span></span><span leaf="">复用，就放独立的 charts 仓库，不要复制到每个应用仓。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">关键提醒</span></span><span leaf="">：</span><strong style="color:#059669;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">targetRevision</span></span><span leaf=""> 写精确版本，不要写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">latest</span></span><span leaf=""> 或版本范围</span></strong><span leaf="">；否则生产环境可能在配置没有变化时被新 chart 改变。</span></p>
+<section style="background:#F9FAFB;border:1px dashed #D1D5DB;border-radius:8px;padding:12px 16px;margin-bottom:24px;text-align:justify;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.6;"><span leaf="">说明：本轮实验没有搭建 OCI / Helm 仓库，而是用 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> tag（</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">v1.0.0</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">v1.0.1</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">）来模拟版本化制品</span></span><span leaf="">；</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">helm push</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 到 OCI registry</span></span><span leaf=""> 这部分没有实测。</span></p>
+</section>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">04</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">配置仓：root app、ApplicationSet 与 envs</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">CONFIG REPO · 配置仓结构</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">配置仓的目录结构</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">gitops-config/</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　bootstrap/</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　root-app.yaml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# app-of-apps 根 Application</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　projects/</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　gitops-demo.yaml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; # AppProject</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　apps/</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　myapp.yaml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; # ApplicationSet，按环境生成 Application</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　envs/</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　dev/myapp/values.yaml</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　staging/myapp/values.yaml</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　prod/myapp/values.yaml</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">入口是一个 root </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf="">，它管理 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">apps/</span></span><span leaf=""> 目录下的 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf="">。</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf=""> 再把 chart 版本和 values 拼起来：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　goTemplate: true</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　generators:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　- list:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　elements:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　- env: dev</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　- env: staging</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　- env: prod</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　template:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　metadata:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　name: 'myapp-{{.env}}'</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　project: gitops-demo</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　sources:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- repoURL: https://github.com/example/myapp.git</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　targetRevision: v1.0.0</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　path: charts/myapp</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　helm:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　releaseName: myapp</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　valueFiles:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　　- $values/envs/{{.env}}/myapp/values.yaml</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- repoURL: https://github.com/example/gitops-config.git</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　targetRevision: main</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　ref: values</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　destination:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　name: in-cluster</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　namespace: 'myapp-{{.env}}'</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">$values</span></span><span leaf=""> 从第二个源的仓库根目录解析；chart 用精确版本。</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf=""> 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">sourceRepos</span></span><span leaf=""> 必须同时包含 chart 仓库和配置仓库，否则多源 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 会被 project 拒绝。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">还有个容易踩的细节</span></span><span leaf="">：</span><strong style="color:#059669;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">envs/</span></span><span leaf=""> 里只放覆盖项，不要复制 chart 的完整 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">values.yaml</span></span></strong><span leaf="">；否则 chart 默认值更新之后，配置仓里的旧值会一直覆盖新默认值，形成漂移。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">05</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">实测：两仓布局、晋级与回滚</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">LAB · 晋级与回滚实测</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">我用 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">ea 里的两个仓库 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">renovate/myapp</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">（chart</span></span><span leaf="">，打 tag </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">v1.0.0</span></span><span leaf="">）和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">renovate/gitops-config</span></span><span leaf="">（</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf="">、root app、</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf="">、三套 env values）搭了一遍。</span></p>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">初始部署</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">gitops-root</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 同步 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">apps/</span></span><span leaf=""> 创建 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf=""> </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp</span></span><span leaf="">，生成 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp-dev</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp-staging</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp-prod</span></span><span leaf=""> 三个 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf="">，全部 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Synced + Healthy</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">dev 渲染 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">replicas: 1</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">greeting: hello dev</span></span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">staging 渲染 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">replicas: 2</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">greeting: hello staging</span></span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">prod 渲染 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">replicas: 3</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">greeting: hello prod</span></span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp-dev</span></span><span leaf=""> 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Sync Status</span></span><span leaf=""> 是 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Synced to v1.0.0</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">status.sync.revisions</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 是两个元素的数组</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">["65210c2d8df1ff36fea368ca492ce238f4647f84","ca80104c8162c13fe8a746369a6919c27f540975"]</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">一个是应用仓 tag 指向的</span></span><span leaf=""> commit，一个是配置仓 main 的 commit——看到数组就知道两个仓库都读对了。</span></p>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">发布 chart 1.0.1</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">在应用仓发布 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">v1.0.1</span></span><span leaf="">（</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Chart.yaml</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 与默认 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">chartVersion</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 改为 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">1.0.1</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">）并打 tag</span></span><span leaf="">，然后配置仓只改一个字段：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">targetRevision: v1.0.1</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">gitops-root</span></span><span leaf=""> 自动同步 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf=""> 之后，三个环境都渲染出 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">chartVersion: 1.0.1</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp-dev</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 的 revisions 变成</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">["ac0f0d587372bcaaa58e59454bf24a90b212b1e1","15559e0e0fee921bd46f4ca7ce9d88c17e7099bf"]</span></p>
+  </section>
+</section>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">晋级 prod values</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">接着只改 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">envs/prod/myapp/values.yaml</span></span><span leaf="">，把 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">replicaCount</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 改成 4、</span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">greeting</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 改成 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">hello prod v2</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 并推送</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">replicaCount: 4</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">config:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　greeting: "hello prod v2"</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp-prod</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 自动同步到 4 副本和新的 </span></span><span leaf="">greeting，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp-dev</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">myapp-staging</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 完全没变</span></span><span leaf="">。这就是“目录区分环境”的价值：晋级就是改目标环境的目录，走 PR，不需要长期分支。</span></p>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">回滚 chart 版本</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">把配置仓的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">targetRevision</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 改回 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">v1.0.0</span></span><span leaf=""> 并推送后，root app 同步 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf="">，三个环境回到 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">chartVersion: 1.0.0</span></span><span leaf="">；而 prod 的 values 变更（4 副本 / hello prod v2）保留了下来，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app diff</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 也没有差异</span></span><span leaf="">。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">这就是 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Ops 回滚的好处：一次 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">git revert</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 或一次字段修改</span></span><span leaf="">，就能精确回到想要的状态。</span></p>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">白名单也会挡住越界</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">在 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">gitops-demo</span></span><span leaf=""> project 下创建一个指向未授权仓库的 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf="">，直接报：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">InvalidSpecError: application repo https://github.com/hchenxa/reading-notes.git is not permitted in project 'gitops-demo'</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">本地 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">helm template</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 也跑通了（渲染出 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">replicaCount: 4</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">chartVersion: 1.0.1</span></span><span leaf="">），不过这台机器没有装 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kubeconform</span></span><span leaf="">，schema 校验与 OCI 渲染没有实测。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">06</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">验证清单与常见错误</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">VERIFY & PITFALLS · 验证与常见错误</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">验证清单</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[x] 多源 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">status.sync.revisions</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 包含两个仓库的 revisi</span></span><span leaf="">on。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[x] </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app manifests</span></span><span leaf=""> 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">replicas</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">greeting</span></span><span leaf=""> 与 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">envs/&lt;env&gt;/myapp/values.yaml</span></span><span leaf=""> 一致。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">[x] 同步后 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app diff</span></span><span leaf=""> 为空。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[x] 未授权仓库被 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf=""> 拒绝，返回 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">InvalidSpecError</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">[ ] 配置仓 CI 的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">helm template</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kubeconform</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> schema 校验通过（</span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kubeconform</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 未安装）</span></span><span leaf="">。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">常见错误</span></span><span leaf="">：</span></p>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">现象</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">原因</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">解决</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">values file ... not found</span></span><span leaf=""> 或 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">$values</span></span><span leaf=""> 路径解析失败</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ref</span></span><span leaf=""> 名称拼错、文件不在配置仓、或路径写成了相对 chart 目录</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">核对 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ref: values</span></span><span leaf="">，从配置仓根目录写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">$values/envs/...</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">application repo ... is not permitted in project</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">chart 仓库或配置仓库不在 AppProject 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">sourceRepos</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">两个来源都加入白名单</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">配置仓已合并，应用没有变化</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">repo-server 缓存、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">$values</span></span><span leaf=""> 指向错误环境、或 ApplicationSet 仍固定旧版本</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app get &lt;app&gt; --hard-refresh</span></span><span leaf=""> 后再看渲染结果</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">手工 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app set</span></span><span leaf=""> 后又被改回</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">Application 由 Git 管理且开启 selfHeal</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">改配置仓，不要改 live Application</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">应用仓 CI 改配置导致循环触发</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">配置和源码没有分离</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">拆仓，或在 CI 里用 path filter 限制触发范围</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">研发能直接改生产 values</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">权限没有按环境隔离</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">生产配置独立仓库，或分支保护加 CODEOWNERS 和必需评审</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">07</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">边界与取舍：什么时候该拆仓</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">TRADEOFFS · 边界与取舍</span>
+      </p>
+    </section>
+  </section>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">拓扑</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">适合</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">代价</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">单仓（源码 + chart + values + Application）</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">个人项目、单环境、1–2 人</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">权限无法按环境隔离；chart 与配置耦合；CI 容易互相触发</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">应用仓 + 配置仓（推荐）</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">大多数生产，单团队到中等规模</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">跨仓 PR 需要协调；Argo CD 要配两个仓库凭据</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">配置仓再按团队或环境拆多个</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">多团队、强合规、生产需要独立审批</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">全局视图和批量变更成本高；需要 ApplicationSet 跨仓聚合</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">单仓不是错误</span></span><span leaf="">。如果只有一个人维护、只有一个环境，单仓加 path filter 也能工作。真正触发拆仓的条件通常是两个：</span><strong style="color:#059669;"><span leaf="">研发能直接改生产 values</span></strong><span leaf="">，或者</span><strong style="color:#059669;"><span leaf="">应用仓 CI 会修改部署配置</span></strong><span leaf="">。仓库数量本身不是目标。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">///</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">LAST</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">收个尾</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">WRAP UP · 收尾</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">仓库布局这件事</span></span><span leaf="">，核心就是让“应用发布”和“配置变更”各自清晰、可审计、可回滚：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">应用仓管源码和 chart</span></span><span leaf="">，chart 版本化发布；</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">配置仓管 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf="">、</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf=""> 和 values，按环境分目录；</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">环境晋级改目录、走 PR</span></span><span leaf="">，回滚用 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">git revert</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 或改回 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">targetRevision</span></span><span leaf="">；</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">拆不拆仓看权限和职责边界</span></span><span leaf="">，不要为拆而拆。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">下一篇，我们回到 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf="">，把生成器参数和 RollingSync 渐进同步再往深里讲一层。</span></p>
+</section>
+
+  <!-- ============ 签名 + 三连 ============ -->
+  <section style="margin:0 20px 24px;">
+    <p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;">
+      <span leaf="">我是 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">{{作者名}}</span></span><span leaf="">，{{一句话简介}}。如果你觉得今天这篇有收获，欢迎</span><strong style="color:#059669;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span>
+    </p>
+  </section>
+  <section style="margin:0 20px 24px;">
+    <section style="background:radial-gradient(circle at center,#F9FAFB 0%,#FFFFFF 100%);border:1px solid #E5E7EB;border-radius:16px;padding:32px 20px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.03);margin:0 0 24px;">
+      <p style="font-size:13px;font-weight:bold;color:#111827;margin-bottom:20px;line-height:1.6;">
+        <span leaf="">既然看到这里了，如果觉得有用，随手点个赞、在看、转发三连吧。</span>
+      </p>
+      <section style="display:flex;justify-content:center;gap:24px;margin-bottom:16px;">
+        <section style="text-align:center;cursor:pointer;color:#4B5563;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">点赞</span></span>
+        </section>
+        <section style="text-align:center;cursor:pointer;color:#4B5563;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">在看</span></span>
+        </section>
+        <section style="text-align:center;cursor:pointer;color:#059669;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#ECFDF5;border-radius:12px;box-shadow:0 2px 4px rgba(5,150,105,0.15);border:1px solid #A7F3D0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-4a8 8 0 0 1 8-8h8"></path><polyline points="16 2 20 6 16 10"></polyline></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">转发</span></span>
+        </section>
+      </section>
+      <p style="font-size:10px;color:#9CA3AF;letter-spacing:1px;margin:0;">
+        <span leaf="">THANKS FOR READING</span>
+      </p>
+    </section>
+  </section>
+</section>
+  </div>
+</div>
+<script>
+  function gzhShowToast(msg){
+    var t=document.getElementById('gzhToast');
+    t.textContent=msg;t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer=setTimeout(function(){t.classList.remove('show');},2800);
+  }
+  function gzhCopy(){
+    var el=document.getElementById('gzh-content');
+    // 选中渲染后的富文本节点并复制（等价于手动 Ctrl+A / Ctrl+C，保留全部样式）
+    var range=document.createRange();
+    range.selectNodeContents(el);
+    var sel=window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    sel.removeAllRanges();
+    var btn=document.getElementById('gzhCopyBtn');
+    if(ok){
+      gzhShowToast('✅ 已复制！去公众号编辑器按 Ctrl/⌘+V 粘贴即可');
+      var old=btn.textContent;btn.textContent='✅ 已复制';
+      setTimeout(function(){btn.textContent=old;},2200);
+    }else{
+      gzhShowToast('⚠ 自动复制失败，请手动全选(Ctrl/⌘+A)再复制(Ctrl/⌘+C)');
+    }
+  }
+</script>
+</body>
+</html>

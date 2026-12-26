@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06-生产化与排障_排版_摸鱼绿(moyu-green) · 公众号排版预览</title>
+<style>
+  body{margin:0;background:#eef0f2;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;-webkit-text-size-adjust:100%;}
+  .gzh-toolbar{position:fixed;top:0;left:0;right:0;height:54px;background:#ffffff;box-shadow:0 1px 10px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:99;}
+  .gzh-hint{font-size:13px;color:#6b7280;line-height:1.4;}
+  .gzh-hint b{color:#111827;}
+  .gzh-copy{background:#059669;color:#fff;border:0;border-radius:9px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(5,150,105,.28);white-space:nowrap;transition:transform .08s,background .15s;}
+  .gzh-copy:hover{background:#047857;}
+  .gzh-copy:active{transform:translateY(1px);}
+  .gzh-toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:100;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:88vw;text-align:center;}
+  .gzh-toast.show{opacity:1;}
+  .gzh-stage{max-width:700px;margin:78px auto 64px;padding:0 8px;}
+  @media(max-width:520px){.gzh-hint{max-width:150px;}}
+</style>
+</head>
+<body>
+<div class="gzh-toolbar">
+  <span class="gzh-hint">👇 下方是排版效果 · 点右侧 <b>复制</b> 直接粘到公众号</span>
+  <button class="gzh-copy" id="gzhCopyBtn" onclick="gzhCopy()">📋 复制到公众号</button>
+</div>
+<div class="gzh-toast" id="gzhToast"></div>
+<div class="gzh-stage">
+  <div id="gzh-content">
+<section style="max-width:677px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#374151;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
+
+  <!-- ============ 封面 ============ -->
+  <section style="margin:0 0 32px;background:#fff;border:1.5px solid rgba(5,150,105,0.15);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);width:100%;">
+    <section style="padding:32px 28px 28px;">
+      <section style="display:flex;align-items:center;gap:8px;margin-bottom:28px;">
+        <span style="width:6px;height:6px;background:#059669;border-radius:50%;"><span leaf=""><br></span></span>
+        <span style="font-size:11px;font-weight:700;letter-spacing:3px;color:#059669;"><span leaf="">ARGO CD 实战 · 06</span></span>
+        <section style="flex:1;height:1px;overflow:hidden;background:linear-gradient(to right,rgba(5,150,105,0.12),transparent);"><span leaf=""><br></span></section>
+        <span style="font-size:10px;color:#D1D5DB;font-weight:600;"><span leaf="">2026.12</span></span>
+      </section>
+      <section>
+        <p style="font-size:15px;color:#D1D5DB;margin:0 0 6px;text-decoration:line-through;letter-spacing:0.5px;">
+          <span leaf="">本地能跑就算上线？</span>
+        </p>
+        <p style="font-size:24px;font-weight:900;color:#111827;margin:0;line-height:1.05;letter-spacing:-2px;">
+          <span leaf="">上线前六件事</span>
+          <span style="color:#059669;"><span leaf="">一份排障顺序</span></span>
+        </p>
+        <p style="font-size:24px;font-weight:900;color:#059669;margin:0 0 16px;line-height:1.05;letter-spacing:-2px;">
+          <span leaf="">生产化与排障实战</span>
+        </p>
+        <section style="width:48px;height:3px;background:linear-gradient(to right,#059669,#34D399);border-radius:2px;margin-bottom:12px;">
+          <span leaf=""><br></span>
+        </section>
+        <p style="font-size:13px;color:#9CA3AF;margin:0;line-height:1.7;letter-spacing:0.5px;">
+          <span leaf="">HA · Notify · SyncWindow · Metrics · Debug</span>
+        </p>
+      </section>
+    </section>
+    <section style="background:linear-gradient(135deg,#059669,#10B981);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;">
+      <p style="font-size:12px;color:rgba(255,255,255,0.9);margin:0;font-weight:600;letter-spacing:0.5px;">
+        <span leaf="">Argo CD 系列 · 06</span>
+      </p>
+      <section style="display:flex;gap:4px;">
+        <span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:3px;font-size:8px;color:#fff;font-weight:600;"><span leaf="">PROD</span></span>
+        <span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:3px;font-size:8px;color:#fff;font-weight:600;"><span leaf="">DEBUG</span></span>
+      </section>
+    </section>
+  </section>
+
+  <!-- ============ 目录 ============ -->
+  <section style="margin:0 20px 32px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;text-transform:uppercase;letter-spacing:2px;font-weight:600;">
+        <span leaf="">📦 8 Parts + Conclusion</span>
+      </p>
+      <p style="font-size:10px;color:#9CA3AF;margin:0;">
+        <span leaf="">👉 滑动</span>
+      </p>
+    </section>
+    <section style="overflow-x:scroll;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:8px;">
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:linear-gradient(135deg,#059669,#10B981);border-radius:12px;padding:12px;margin-right:8px;">
+        <p style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART 04</span></p>
+        <p style="font-size:13px;font-weight:800;color:#fff;margin:0 0 3px;"><span leaf="">同步窗口</span></p>
+        <p style="font-size:10px;color:rgba(255,255,255,0.7);margin:0;"><span leaf="">deny 与 manualSync</span></p>
+      </section>
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;margin-right:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+        <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART 07</span></p>
+        <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;"><span leaf="">排障顺序</span></p>
+        <p style="font-size:10px;color:#9CA3AF;margin:0;"><span leaf="">从状态字段出发</span></p>
+      </section>
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+        <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART ///</span></p>
+        <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;"><span leaf="">写在最后</span></p>
+        <p style="font-size:10px;color:#9CA3AF;margin:0;"><span leaf="">四可原则</span></p>
+      </section>
+
+    </section>
+  </section>
+
+  <section style="margin:0 20px 24px;">
+    <p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">开发环境能跑起来</span></span><span leaf="">，只说明第一步走通了。真正上线前，还要回答一串问题：HA 怎么部署？同步失败怎么通知？监控看什么指标？配置丢了怎么恢复？出问题从哪查？这一篇把生产化清单和排障顺序整理成一份可以直接照着走的实战手册。</span></p>
+  </section>
+  <section style="margin:0 20px 24px;">
+    <section style="background:#FFF;border:1px dashed #BBF7D0;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
+      <p style="font-size:12px;color:#9CA3AF;margin:0 0 6px;line-height:1.5;"><span leaf="">本篇目标</span></p>
+      <p style="margin:0;line-height:1.6;">
+        <span style="font-size:15px;color:#059669;font-weight:bold;border-bottom:3px solid #FDE68A;padding-bottom:2px;"><span leaf="">把上线前六件事和排障顺序整理成一份能照着走的实战手册</span></span>
+      </p>
+    </section>
+  </section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">01</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">先看结论：上线前六件事</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">OVERVIEW · 上线前六件事</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">如果只记一张清单</span></span><span leaf="">，那就记这六项：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">HA 部署</span></strong><span leaf="">：评估副本数、controller 分片、Redis HA 与 PDB。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">通知</span></strong><span leaf="">：配置 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-notifications-cm</span></span><span leaf="">，至少覆盖同步失败与健康退化。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">监控</span></strong><span leaf="">：采集 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd_app_info</span></span><span leaf=""> 等指标，配置 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">OutOfSync</span></span><span leaf=""> / </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Degraded</span></span><span leaf=""> / sync 失败告警。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">备份</span></strong><span leaf="">：</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> / </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf=""> / ApplicationSet 声明式放 Git；仓库与集群凭据、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-cm</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-rbac-cm</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 单独备份</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">升级</span></strong><span leaf="">：读对应版本 upgrade notes，先升 CRD 再 apply 新 manifest，准备回滚。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">安全</span></strong><span leaf="">：禁用或保护本地 admin，开启 SSO + RBAC，按团队划 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf="">，Secret 不落明文。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">下面按“可观测、可控、可恢复</span></span><span leaf="">、可排查”四个角度展开。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">02</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">HA：单机版和 HA 版差在哪</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">HIGH AVAILABILITY · HA 架构</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">HA 清单是 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">manifests/ha/install.yaml</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/manifests/ha/install.yaml</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">和单机版的区别主要在四点</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-server</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-repo-server</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 多副本</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-application-controller</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 是 StatefulSet</span></span><span leaf="">，按 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ARGOCD_CONTROLLER_REPLICAS</span></span><span leaf=""> 分片。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Redis 用 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">redis-ha</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">（Sentinel）</span></span><span leaf="">，不再是单 Pod。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">需要 PodDisrupti</span></span><span leaf="">onBudget、反亲和、资源 request / limit。</span></p>
+
+<section style="background:#F9FAFB;border:1px dashed #D1D5DB;border-radius:8px;padding:12px 16px;margin-bottom:24px;text-align:justify;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.6;"><span leaf="">说明：6 GiB 的 kind 跑 HA 会很吃力，这次只在文档里读清单、画拓扑，没有在本地真正拉起 HA 集群；真要在本地跑，至少给 colima 8–12 GiB。</span></p>
+</section>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">03</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">通知：把同步事件发出去</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">NOTIFICATIONS · 通知</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-notifications-cm</span></span><span leaf=""> 里定义 trigger / template，</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 上用 annotation 订阅：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">metadata:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　annotations:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　notifications.argoproj.io/subscribe.on-sync-failed.slack: team-a</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">常见触发点有 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">on-sync-succeeded</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">on-sync-failed</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">on-health-degraded</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">on-deployed</span></span><span leaf="">。没有 Slack 也能做实验，用本地 HTTP 服务接 webhook 就行。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">我实测了一组最简配置</span></span><span leaf="">：service 指向集群里的 httpbin，template 组装一条 JSON，trigger 在同步 operation 为 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Succeeded</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 时触发</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">data:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　service.webhook.local: |</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　url: http://httpbin.argo.svc:9100/post</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　headers:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　- name: Content-Type</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　value: application/json</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　template.app-sync-succeeded: |</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　webhook:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　local:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　method: POST</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　body: |</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　{"app":"{{.app.metadata.name}}","status":"{{.app.status.sync.status}}","phase":"{{.app.status.operationState.phase}}"}</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　trigger.on-sync-succeeded: |</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　- when: app.status.operationState.phase in ['Succeeded']</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　send: [app-sync-succeeded]</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">给 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 加上订阅 annotation 后同步成功，notifications-controller 的日志出现：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">Trigger 'on-sync-succeeded' TRIGGERED | revision:&nbsp;&nbsp;| templates: [app-sync-succeeded]</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">Notification about condition 'on-sync-succeeded.[0].zxM90Et6k4Elb1-fHdjtDJq0xR0' already sent to '{local ops}' using the configuration in namespace argocd</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">接收端 httpbin 也记</span></span><span leaf="">录到了请求：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">time=2026-12-26T03:42:15.985Z level=INFO msg="200 POST /post 1.3ms" status=200 method=POST uri=/post size_bytes=593 user_agent=Go-http-client/1.1 client_ip=10.244.0.14:54000</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">如果同步成功但接收端没有日志</span></span><span leaf="">，优先检查三件事：cm 里三个 key 是否齐全、订阅 annotation 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">&lt;trigger&gt;.&lt;service&gt;</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 是否拼对、controlle</span></span><span leaf="">rs 日志里有没有发送错误。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">04</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">同步窗口：让变更可控</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">SYNC WINDOWS · 同步窗口</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf=""> 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">syncWindows</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 可以控制哪些时间允许或禁止同</span></span><span leaf="">步。实验中我设置了一个一直生效的 deny 窗口：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　syncWindows:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　- kind: deny</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　schedule: "* * * * *"</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　duration: 1h</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　applications:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- '*'</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　manualSync: false</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">应用后执行 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app get window-lab --refresh</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">SyncWindow</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 一行显示</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">SyncWindow:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sync Denied</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">此时手动同步被直接拒绝</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">{"level":"fatal","msg":"rpc error: code = PermissionDenied desc = cannot sync: blocked by sync window",...}</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">把 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">manualSync</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 改成 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">true</span></span><span leaf=""> 后，状态变成 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Manual Allowed</span></span><span leaf="">，手动 sync 可以成功。按官方语义，deny 窗口内的自动同步仍会被拦截，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">manualSync: true</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 只放行手动操作</span></span><span leaf="">。</span></p>
+<section style="background:#F9FAFB;border:1px dashed #D1D5DB;border-radius:8px;padding:12px 16px;margin-bottom:24px;text-align:justify;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.6;"><span leaf="">注意：</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">schedule: "* * * * *"</span></span><span leaf=""> + </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">duration: 1h</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 是为了让实验窗口一直生效</span></span><span leaf="">；生产环境要换成真实的维护时间窗。</span></p>
+</section>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">05</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">监控：看哪些指标</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">METRICS · 监控</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">关键指标有这些</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd_app_info</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">（v3 用 label 带 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">sync_status</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">health_status</span></span><span leaf="">；v3.0 删掉了旧的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd_app_sync_status</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 等指标）</span></span><span leaf=""></span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd_app_sync_total</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd_app_reconcile</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd_app_k8s_request_total</span></span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> 的 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> / 渲染耗时和错误</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">application-controller</span></span><span leaf=""> 的队列深度、</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">reconcile</span></span><span leaf=""> 耗时</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">要设的告警</span></span><span leaf="">：长时间 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">OutOfSync</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Degraded</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">、sync 连续失败、</span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ComparisonError</span></span><span leaf="">、</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> 错误率、controller 队列积压。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">我实测过通过 Kuberne</span></span><span leaf="">tes API 代理直接查 controller 指标，不需要额外 port-forward：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">bash</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kubectl get --raw "/api/v1/namespaces/argocd/services/argocd-metrics:8082/proxy/metrics" \</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　| grep '^argocd_app_info'</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">返回的一条 series 长</span></span><span leaf="">这样：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">argocd_app_info{autosync_enabled="true",dest_namespace="team-a-dev",dest_server="https://kubernetes.default.svc",health_status="Healthy",name="guestbook-dev",namespace="argocd",operation="",project="team-a",repo="https://github.com/hchenxa/reading-notes",sync_status="Synced"} 1</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">同时还能看到 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd_app_reconcile_bucket</span></span><span leaf=""> 等 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">reconcile</span></span><span leaf=""> 直方图指标。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">06</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">备份与升级</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">BACKUP & UPGRADE · 备份与升级</span>
+      </p>
+    </section>
+  </section>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">备份：Git 重建优先，导出做快照</span></span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> / </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf=""> / ApplicationSet 本身就是 Kubernetes CR，应该用 Git 声明式管理（app-of-apps 或 bootstrap 仓库）。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">仓库凭据、集群凭据、SSO </span></span><span leaf="">配置、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-cm</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-rbac-cm</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 也要有备份</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd admin export</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">import</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 可以做整体导出导入</span></span><span leaf="">，但</span><strong style="color:#059669;"><span leaf="">首选方案是“Git 重建 + Secret 备份”</span></strong><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">定期演练：删掉 Argo CD namespace，从 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> + Secret 备份恢复，计时。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">实测 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd admin export -n argocd</span></span><span leaf=""> 成功导出约 45 KB YAML，包含 4 个 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf="">、1 个 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf="">、3 个 AppProject、4 个 ConfigMap 和 2 个 Secret。注意：</span><strong style="color:#059669;"><span leaf="">导出文件包含 Secret</span></strong><span leaf="">，需要按敏感数据保管，更适合做定期快照，不要提交进 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">。</span></p>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">升级：先读 notes，再动 CRD</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">升级前必读对应版本的 upg</span></span><span leaf="">rade notes，尤其是 v2 → v3 的默认行为变化。流程是：</span></p>
+<section style="margin-bottom:24px;">
+  <section style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#059669;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">1</span></span>
+    <p style="font-size:14px;color:#374151;margin:0;line-height:1.9;flex:1;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">备份 CR、ConfigMa</span></span><span leaf="">p、Secret。</span></p>
+  </section>
+  <section style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#059669;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">2</span></span>
+    <p style="font-size:14px;color:#374151;margin:0;line-height:1.9;flex:1;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">读 upgrade note</span></span><span leaf="">s，确认 breaking changes。</span></p>
+  </section>
+  <section style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#059669;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">3</span></span>
+    <p style="font-size:14px;color:#374151;margin:0;line-height:1.9;flex:1;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">先升 CRD</span></span><span leaf="">，再 apply 新版本 manifest。</span></p>
+  </section>
+  <section style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#059669;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">4</span></span>
+    <p style="font-size:14px;color:#374151;margin:0;line-height:1.9;flex:1;"><span leaf="">观察 controller / </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> 日志和指标。</span></p>
+  </section>
+  <section style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#059669;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">5</span></span>
+    <p style="font-size:14px;color:#374151;margin:0;line-height:1.9;flex:1;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">准备回滚方案（旧 manif</span></span><span leaf="">est + 备份）。</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">v3.5 值得知道的变化：</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> 内部 mTLS（可选，创建 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-repo-server-mtls</span></span><span leaf=""> Secret 开启）、source integrity（取代旧的 GPG 校验）、</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf=""> UI、Helm 4 支持、并发控制。</span></p>
+<section style="background:#F9FAFB;border:1px dashed #D1D5DB;border-radius:8px;padding:12px 16px;margin-bottom:24px;text-align:justify;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.6;"><span leaf="">说明：这次没有做真正的版本升级实验，升级步骤来自官方文档整理。</span></p>
+</section>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">07</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">排障顺序：从 Application 状态出发</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">TROUBLESHOOTING · 排障顺序</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">出问题时不要上来就翻所有日志</span></span><span leaf="">，按状态字段分层定位最快：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">Application 状态异常</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　→ 看 status.conditions</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　├─ ComparisonError → repo-server 日志（clone / render / 认证）</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　├─ SyncError / InvalidSpecError → project 限制 / 资源冲突 / CRD</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　└─ 无 condition → 看 operationState.message</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　　　　　　　　→ application-controller 日志</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　　　　　　　　→ 目标资源 events / Pod 日志</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　→ 配合 argocd app manifests / diff 看渲染结果</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">故障速查表</span></span><span leaf="">：</span></p>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">现象</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">常见原因</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">先看什么</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">OutOfSync</span></span><span leaf=""> 但 diff 为空</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">默认字段、status、webhook 注入、CRD schema</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app diff</span></span><span leaf="">，考虑 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ignoreDifferences</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ComparisonError</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">repo 认证失败、路径不存在、Helm 渲染错误、CRD 未发现</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">repo-server 日志，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app manifests</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">Sync 一直 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Progressing</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">hook Job 不结束、CRD 未就绪、finalizer 卡住</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kubectl get jobs,pods</span></span><span leaf="">，hook 日志</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">InvalidSpecError</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">project 不允许 source / destination</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kubectl get appproject -n argocd -o yaml</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Degraded</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">镜像拉不到、CrashLoop、探针失败</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kubectl describe pod</span></span><span leaf="">，容器日志</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">集群 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Unknown</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">token 过期、网络不通、API 地址错</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd cluster get</span></span><span leaf="">，Cluster Secret</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">prune 不删</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">prune 没开、资源没被追踪、共享资源</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">Application spec，tracking 标记</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">权限被拒</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">RBAC 或 project role 不够</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd account can-i</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">policy.csv</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">CRD not found</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">CR 和 CRD 同批 apply，顺序不对</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">sync-wave</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">SkipDryRunOnMissingResource</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">删 Application 资源还在</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">没有 finalizer</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">加 finalizer 或 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">--cascade</span></span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">修复后按下面几项确认</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[ ] </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app get &lt;application&gt;</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 不再有 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ComparisonError</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">SyncError</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">InvalidSpecError</span></span><span leaf=""> condition。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[ ] </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">status.sync.status</span></span><span leaf=""> 与 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">status.health.status</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 回到预期值（如 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Synced</span></span><span leaf=""> + </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Healthy</span></span><span leaf="">）。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[ ] </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">status.operationState.phase</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 不是 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Failed</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Error</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">[ ] 目标 namespa</span></span><span leaf="">ce 的资源存在且健康。</span></p>
+
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">08</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">安全与巡检清单</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">SECURITY & CHECKLIST · 安全与巡检</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">安全清单（来自官方文档与生产</span></span><span leaf="">实践，本次未逐条演练）：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">[ ] 禁用本地 admin</span></span><span leaf=""> 或至少改密码 + 限制访问。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">[ ] SSO + 组映射 </span></span><span leaf="">RBAC，最小权限。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[ ] 每个团队一个 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf="">，限制 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">sourceRepos</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">destinations</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[ ] </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> 不暴露到集群外，NetworkPolicy 限制。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">[ ] </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> 里的 Secret 用 SOPS / Sealed Secrets / External Secrets，不存明文。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">[ ] 生产分支保护 + 签</span></span><span leaf="">名提交（v3.5 source integrity 可以强制）。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">[ ] 镜像来源可信</span></span><span leaf="">，配合准入控制。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">上线前的巡检顺序可以按这张表</span></span><span leaf="">走：</span></p>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">检查项</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">状态</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">说明</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">同步失败 / 健康退化有通知出口</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">已实测 webhook</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">Slack / 邮件渠道未实测</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">掌握 auto-sync 与 sync window 的拦截行为</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">已实测</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">见第 04 节</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">能看到每个 Application 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd_app_info</span></span><span leaf=""> 指标</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">已实测</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">见第 05 节</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">备份包含 Secret，按敏感数据保管</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">已实测</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">见第 06 节</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">HA、备份恢复演练、升级计划</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">未实测</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">按第 02、06 节清单执行</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">安全清单逐项确认</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">未实测</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">按本节清单执行</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">///</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">LAST</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">收个尾</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">WRAP UP · 收尾</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">走到这里</span></span><span leaf="">，Argo CD 主线的六篇就完整了：从对象模型、安装、同步机制、清单来源，到多集群多租户，再到生产化与排障。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">最后用一句话收尾</span></span><span leaf="">：</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><strong style="color:#059669;"><span leaf="">生产化不是把 Argo CD 装得更大，而是让每一次同步都可观测、可控、可恢复、可排查。</span></strong></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">后续还有几个专题可以继续深入：SSO 与 Dex、多租户 RBAC、源类型与 CMP 扩展、仓库组织与生产布局、跨仓库 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">ApplicationSet</span></span><span leaf=""> 删除排障，以及通知与同步窗口。按需继续。</span></p>
+</section>
+
+  <!-- ============ 签名 + 三连 ============ -->
+  <section style="margin:0 20px 24px;">
+    <p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;">
+      <span leaf="">我是 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">{{作者名}}</span></span><span leaf="">，{{一句话简介}}。如果你觉得今天这篇有收获，欢迎</span><strong style="color:#059669;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span>
+    </p>
+  </section>
+  <section style="margin:0 20px 24px;">
+    <section style="background:radial-gradient(circle at center,#F9FAFB 0%,#FFFFFF 100%);border:1px solid #E5E7EB;border-radius:16px;padding:32px 20px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.03);margin:0 0 24px;">
+      <p style="font-size:13px;font-weight:bold;color:#111827;margin-bottom:20px;line-height:1.6;">
+        <span leaf="">既然看到这里了，如果觉得有用，随手点个赞、在看、转发三连吧。</span>
+      </p>
+      <section style="display:flex;justify-content:center;gap:24px;margin-bottom:16px;">
+        <section style="text-align:center;cursor:pointer;color:#4B5563;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">点赞</span></span>
+        </section>
+        <section style="text-align:center;cursor:pointer;color:#4B5563;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">在看</span></span>
+        </section>
+        <section style="text-align:center;cursor:pointer;color:#059669;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#ECFDF5;border-radius:12px;box-shadow:0 2px 4px rgba(5,150,105,0.15);border:1px solid #A7F3D0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-4a8 8 0 0 1 8-8h8"></path><polyline points="16 2 20 6 16 10"></polyline></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">转发</span></span>
+        </section>
+      </section>
+      <p style="font-size:10px;color:#9CA3AF;letter-spacing:1px;margin:0;">
+        <span leaf="">THANKS FOR READING</span>
+      </p>
+    </section>
+  </section>
+</section>
+  </div>
+</div>
+<script>
+  function gzhShowToast(msg){
+    var t=document.getElementById('gzhToast');
+    t.textContent=msg;t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer=setTimeout(function(){t.classList.remove('show');},2800);
+  }
+  function gzhCopy(){
+    var el=document.getElementById('gzh-content');
+    // 选中渲染后的富文本节点并复制（等价于手动 Ctrl+A / Ctrl+C，保留全部样式）
+    var range=document.createRange();
+    range.selectNodeContents(el);
+    var sel=window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    sel.removeAllRanges();
+    var btn=document.getElementById('gzhCopyBtn');
+    if(ok){
+      gzhShowToast('✅ 已复制！去公众号编辑器按 Ctrl/⌘+V 粘贴即可');
+      var old=btn.textContent;btn.textContent='✅ 已复制';
+      setTimeout(function(){btn.textContent=old;},2200);
+    }else{
+      gzhShowToast('⚠ 自动复制失败，请手动全选(Ctrl/⌘+A)再复制(Ctrl/⌘+C)');
+    }
+  }
+</script>
+</body>
+</html>

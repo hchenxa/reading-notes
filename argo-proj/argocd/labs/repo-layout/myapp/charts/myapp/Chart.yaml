@@ -1,0 +1,6 @@
+apiVersion: v2
+name: myapp
+description: Minimal Helm chart for Argo CD repo layout lab
+type: application
+version: 1.0.1
+appVersion: "1.0.1"

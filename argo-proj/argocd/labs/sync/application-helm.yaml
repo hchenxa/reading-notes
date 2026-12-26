@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook-helm-lab
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+    targetRevision: main
+    path: charts/myapp
+    helm:
+      releaseName: myapp
+      valueFiles:
+        - values-prod.yaml
+      parameters:
+        - name: replicaCount
+          value: "3"
+  destination:
+    name: in-cluster
+    namespace: helm-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

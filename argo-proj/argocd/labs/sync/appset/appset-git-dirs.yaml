@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: git-dirs-lab
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - git:
+        repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+        revision: main
+        directories:
+          - path: generators/git-dirs/apps/*
+  template:
+    metadata:
+      name: 'gitgen-{{.path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        name: in-cluster
+        namespace: 'gitgen-{{.path.basename}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true

@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook-waves-lab
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+    targetRevision: main
+    path: waves
+  destination:
+    name: in-cluster
+    namespace: waves-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

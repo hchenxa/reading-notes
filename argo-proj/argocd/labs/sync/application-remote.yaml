@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook-remote
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+    targetRevision: main
+    path: guestbook
+  destination:
+    name: argocd-2
+    namespace: remote-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

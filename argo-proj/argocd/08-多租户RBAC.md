@@ -65,6 +65,12 @@ project role 的 policy 前缀是 `proj:<project>:<role>`,例如:
 p, proj:team-a:developer, applications, sync, team-a/*, allow
 ```
 
+v3 注意:
+
+- **`update` / `delete` 权限不再自动继承到 Application 管理的子资源**,需要显式加
+  `update/*` / `delete/*`。
+- 日志权限默认被 RBAC 管,没权限看不了 Pod 日志。
+
 ---
 
 ## 三、前置条件

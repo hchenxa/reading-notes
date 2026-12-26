@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cross-repo-lab
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - matrix:
+        generators:
+          - git:
+              repoURL: http://gitea.argo.svc:3000/renovate/bootstrap.git
+              revision: main
+              pathParamPrefix: project
+              directories:
+                - path: clusters/*
+          - git:
+              repoURL: 'http://gitea.argo.svc:3000/renovate/cluster-{{.project.path.basename}}.git'
+              revision: main
+              pathParamPrefix: cluster
+              files:
+                - path: clusters/*/istio/values.yaml
+  template:
+    metadata:
+      name: '{{.project.path.basename}}-{{index .cluster.path.segments 1}}'
+    spec:
+      project: default
+      source:
+        repoURL: 'http://gitea.argo.svc:3000/renovate/cluster-{{.project.path.basename}}.git'
+        targetRevision: main
+        path: manifests
+      destination:
+        name: in-cluster
+        namespace: cross-repo-lab

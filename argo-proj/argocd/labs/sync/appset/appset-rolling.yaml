@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: rolling-lab
+  namespace: argocd
+spec:
+  goTemplate: true
+  strategy:
+    type: RollingSync
+    rollingSync:
+      steps:
+        - matchExpressions:
+            - key: env
+              operator: In
+              values: [dev]
+        - matchExpressions:
+            - key: env
+              operator: In
+              values: [prod]
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: prod
+  template:
+    metadata:
+      name: 'rolling-{{.env}}'
+      labels:
+        env: '{{.env}}'
+    spec:
+      project: default
+      source:
+        repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+        targetRevision: main
+        path: 'rolling/{{.env}}'
+      destination:
+        name: in-cluster
+        namespace: 'rolling-{{.env}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true

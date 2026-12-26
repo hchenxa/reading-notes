@@ -100,7 +100,9 @@ kubectl -n argocd set env deployment/argocd-dex-server \
 
 本地实验里为了让任何 GitHub 用户都能登录，`dex.config` 没有配 `orgs`，RBAC 默认只读，只把自己的 GitHub login 映射成 admin。生产环境一定要加上 `orgs` / `teams` 限制。
 
-LDAP 连接器这次没有实测（GitHub org/team 已实测），LDAP 的完整字段和排错留在技术笔记里。
+LDAP 连接器也补上了实测：用 GLAUTH 在集群里起了一个最小 LDAP 服务，配置 `bindDN`、`userSearch`、`groupSearch` 后，`alice`（组 `argo-admin`）和 `bob`（组 `argo-viewer`）都能通过 Dex 登录。密码错误时 Dex 日志会报 `invalid password for user`，表单返回 401。
+
+这里有一个容易踩的细节：GLAUTH 的用户和组都在 `ou=users` 下，组使用 `posixGroup` + `memberUid`，不是标准 OpenLDAP 的 `groupOfNames` + `member`；写 `groupSearch` 时 `userAttr` 要配 `uid`、`groupAttr` 配 `memberUid`。
 
 ## 04 两层授权模型：AppProject 与 RBAC
 
@@ -193,7 +195,7 @@ argocd admin settings rbac can hchenxa-org:argo-viewer get applications team-b/g
 # No
 ```
 
-真实第二个账号的 SSO 登录没有实测。
+第二个 SSO 账号后来用 GLAUTH LDAP 补测了：`bob` 属于 `argo-viewer`，映射到 `role:tenant-a-viewer`。登录后 `argocd account get-user-info` 显示 `Groups: argo-viewer`，`app list` 只返回 team-a 的 `guestbook-dev` 和 `guestbook-prod`；执行 `app sync guestbook-dev --dry-run` 和访问 team-b 应用都返回 `PermissionDenied`。GitHub 的第二个真实账号仍未测，但 SSO group → RBAC 的链路已经验证。
 
 ## 06 排错与生产清单
 

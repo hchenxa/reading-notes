@@ -32,6 +32,8 @@
 
 > 注意：目录里如果同时存在 `Chart.yaml` 和 `kustomization.yaml`，容易出现类型判定冲突；只留一种，或者在 Application 里显式指定类型。
 
+Helm 仓库源也做了本机实测：用 nginx 托管一个公开 HTTP Helm 仓库，`valuesObject` 和 `parameters` 同时出现时后者覆盖前者；chart 在 Helm 仓库、values 在 Git 仓库的多源组合也能正常渲染，`status.sync.revisions` 的第一位是 chart 版本 `0.1.0`，第二位是 Git commit。
+
 ## 03 OCI 制品：把任何清单打成镜像
 
 OCI 制品源从 Argo CD 2.13 起支持，3.5 仍在。它不是一个独立的渲染类型：**解包后按普通目录规则探测**（Kustomize / `Chart.yaml` / 纯清单 / CMP）。
@@ -51,7 +53,25 @@ spec:
 - 打包工具推荐 ORAS：`oras push registry.example.com/guestbook:v1 .`
 - 私有仓库用 `argocd repo add oci://... --type oci --username u --password p` 添加凭据。
 
-> 说明：OCI 这部分是按官方文档与 ORAS 用法整理的，本机实验没有安装 ORAS，也没有实际部署 `oci://` 源；其余源类型的实测状态见笔记。
+这部分后来在本机跑通了：用 ORAS 1.5.0 把 `labs/guestbook` 打成单层 tar.gz 制品推到本地 `registry:2`，Application 用 `oci://oci-registry.oci-lab.svc:5000/guestbook`、`targetRevision: v1`、`path: .`，同步后创建了 ConfigMap、Service 和 Deployment，状态为 `Synced + Healthy`，`status.sync.revision` 是 OCI manifest 的 digest。
+
+有一个和 HTTPS 有关的坑值得单独记一下：Argo CD 默认用 HTTPS 访问 OCI registry，本地 HTTP registry 会直接报 `http: server gave HTTP response to HTTPS client`。需要声明一个类型为 `oci` 的 Repository Secret，并打开 `insecureOCIForceHttp`：
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: oci-lab-repo
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: repository
+stringData:
+  url: oci://oci-registry.oci-lab.svc:5000/guestbook
+  type: oci
+  insecureOCIForceHttp: "true"
+```
+
+这个开关只建议用于本地实验和测试环境，生产还是用 HTTPS registry。
 
 OCI 制品适合 CI 产出不可变制品、air-gapped 环境、多集群分发同一份清单等场景。
 
@@ -221,7 +241,9 @@ argocd-cmp-server v3.5.6 serving on /home/argocd/cmp-server/plugins/simple-subst
          └─ 都不是 → 有现成 CMP 就用，没有就自己写 CMP sidecar
 ```
 
-> 说明：本轮只实测了 `simple-subst` 的 CMP；OCI、Helm 仓库源、tofu-controller 等 IaC 路线没有实际部署验证。
+这条路线也做了最小验证：在集群里装了 Flux `source-controller` 和 `tofu-controller`，由 Argo CD 同步 `GitRepository` 和 `Terraform` 两个 CR；tofu-controller 起 runner Pod 完成 plan/apply，用内置的 `terraform_data` 资源把 output 写入 Secret `iac-lab-outputs`。加上第 06 节那段 Lua health check 后，Argo CD 里 Terraform 资源的 HEALTH 从空白变成 `Healthy`。注意 apply 过程中 `Ready` condition 可能短暂是 `Unknown`，apply 完成后才变成 `True`。
+
+这次没有碰真实云 provider 和远程 state，也没有验证 Crossplane、Pulumi Operator 等其他控制器；真实云场景需要额外处理 state 后端、provider 凭据和 runner 网络。
 
 ## 07 常见坑速查
 

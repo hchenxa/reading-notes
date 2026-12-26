@@ -18,6 +18,7 @@
 | 10 | [从 List 到 Matrix，再到 RollingSync：ApplicationSet 进阶实战](10-ApplicationSet生成器与渐进同步.md) | [13](../13-ApplicationSet生成器与渐进同步.md) | 已排版(摸鱼绿) |
 | 11 | [删了 values.yaml，Application 为什么不消失？一次 ApplicationSet 跨仓库排障](11-跨仓库删除排障.md) | [11](../11-ApplicationSet跨仓库删除排障.md) | 已排版(摸鱼绿) |
 | 12 | [同步成功了没人知道，变更想拦又拦不住？Argo CD 通知与同步窗口实战](12-通知同步窗口与生产巡检.md) | [14](../14-通知同步窗口与生产巡检.md) | 已排版(摸鱼绿) |
+| 13 | [Argo CD RBAC 配置全解：从 p/g 语法、资源粒度到本地用户管理](13-RBAC配置与本地用户.md) | [15](../15-RBAC配置与本地用户.md) | 已排版(摸鱼绿) |
 
 ## 二、约定
 

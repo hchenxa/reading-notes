@@ -4,7 +4,7 @@
 > 同一套集群里,`team-a` 和 `team-b` 的用户只能看到、操作自己的项目。
 >
 > **类型**:How-to(操作指南)
-> **状态**:部分实测(2026-10-31;本地用户 RBAC / 跨租户隔离已实测,SSO argo-viewer 登录未实测)
+> **状态**:部分实测(2026-12-26;本地用户 RBAC、跨租户隔离,以及基于 GLAUTH LDAP connector 的第二个 SSO 账号只读验证已实测;真实 GitHub 第二账号仍未测)
 > **版本基线**:Argo CD v3.5.6
 > **适用**:设计多团队共享 Argo CD 的隔离模型,或验证 RBAC 规则
 > **不覆盖**:SSO 本身的配置(见 07)、大规模租户的自动化(ApplicationSet / 自建平台)
@@ -82,7 +82,8 @@ v3 注意:
   - `team-a` / `team-b` 对应的团队或组织已在 `dex.config` 的 `orgs.teams` 中;
   - 用户重新登录,groups claim 才会刷新。
 
-本实验用**本地账号**验证 RBAC,因此不需要第二个 GitHub 账号。
+本实验用**本地账号**验证核心 RBAC;5.3 额外用本地 GLAUTH LDAP connector 提供一个
+`argo-viewer` 组的 SSO 账号,验证真实 SSO 登录和只读映射,因此不需要第二个 GitHub 账号。
 
 ---
 
@@ -233,10 +234,10 @@ do not match any of the allowed destinations in project 'team-a'
 
 即使给用户 `team-a` 的 sync 权限,AppProject 也不会允许它部署到 team-b。
 
-### 5.3 SSO group 的策略校验
+### 5.3 SSO group 校验:策略与真实登录
 
 `argo-viewer` 组已加入 Dex 的允许 team 列表,并映射到 `role:tenant-a-viewer`。
-因为没有第二个 GitHub 账号,只做了策略校验:
+先用 CLI 做策略校验:
 
 ```bash
 argocd admin settings rbac can hchenxa-org:argo-viewer get applications team-a/guestbook-dev --namespace argocd
@@ -245,7 +246,32 @@ argocd admin settings rbac can hchenxa-org:argo-viewer get applications team-b/g
 # No
 ```
 
-真实 SSO 登录未测;有第二个账号并加入 `argo-viewer` 后,重新登录即可验证。
+因为缺少第二个 GitHub 账号,2026-12-26 改用本地 GLAUTH LDAP connector 提供真实 SSO 用户
+`bob`(group `argo-viewer`),在 `argocd-rbac-cm` 追加 `g, argo-viewer, role:tenant-a-viewer`。
+`bob` 通过 Dex LDAP 登录后,`argocd account get-user-info` 显示:
+
+```text
+Logged In: true
+Username: bob@example.org
+Issuer: https://localhost:8080/api/dex
+Groups: argo-viewer
+```
+
+随后用该 token 调用 API,结果与本地 `tenant-a-viewer` 一致:
+
+- `argocd app list` 只返回 team-a 的 `guestbook-dev` 和 `guestbook-prod`;
+- `argocd app sync guestbook-dev --dry-run` 被拒绝:
+  `PermissionDenied desc = permission denied: applications, sync, team-a/guestbook-dev, sub: bob`;
+- `argocd app get guestbook-team-b-dev` 被拒绝:
+  `PermissionDenied desc = permission denied`;
+- `argocd account list` 不返回本地账号列表(非 admin)。
+
+同一套配置下 `alice`(group `argo-admin`)登录后能看到全部 4 个 Application 并调用
+`account list`,说明 admin/viewer 两个 SSO group 的映射都生效。
+
+这说明 SSO group → 全局 role 的真实登录链路已通;**真实 GitHub 第二账号**仍未验证,
+但走的是同一个 groups claim → RBAC 绑定机制。LDAP 实验清单见
+[07-SSO与Dex](07-SSO与Dex.md) 6.5 与 `labs/sso/ldap/`。
 
 ---
 
@@ -279,7 +305,7 @@ kubectl -n argocd patch appproject team-a --type json \
 
 ## 八、下一步
 
-- 给 `argo-viewer` 加第二个 GitHub 账号,验证真实 SSO group 登录;
+- 如需验证 GitHub 的第二个账号,把该账号加入 `hchenxa-org/argo-viewer` 后重新登录即可(本次用 LDAP `bob` 验证了同一 SSO group 链路);
 - 把 `team-a` / `team-b` 的 `namespaceResourceWhitelist` 收窄到实际需要的资源类型;
 - 用 ApplicationSet 批量生成"每租户一套 Application";
 - 用 [09-CLI验证手册](09-CLI验证手册.md) 把权限验证变成命令和脚本,不依赖 UI;

@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helmrepo-multisource
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: http://helm-chart-repo.helm-repo-lab.svc:8080
+      chart: myapp
+      targetRevision: 0.1.0
+      helm:
+        releaseName: myapp
+        valueFiles:
+          - $values/envs/prod/values.yaml
+    - repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+      targetRevision: main
+      ref: values
+  destination:
+    name: in-cluster
+    namespace: helmrepo-multisource-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

@@ -7,9 +7,9 @@
 >
 > - 版本基线:**Argo CD v3.5.6**(2026-10 当前 stable;v3.6 还在 RC,这周不跟)
 > - 环境基线:macOS + colima(4 vCPU / 6 GiB)+ kind
-> - 已实测:01 的安装与 `team-a` + ApplicationSet 验证、07 的 GitHub org/team SSO、08 的本地多租户 RBAC
-> - 部分实测:02 的同步实验、03 的 Helm / 多源、04 的多集群与 AppProject、05 的监控与导出、06 的 CMP、07 / 08 / 09、10 的仓库拆分演练、11、13 的 ApplicationSet 实验、14 的通知与同步窗口
-> - 未实测:00、12
+> - 已实测:01 的安装与 `team-a` + ApplicationSet 验证、07 的 GitHub org/team SSO、08 的本地多租户 RBAC 与 LDAP SSO viewer 验证
+> - 部分实测:02 的同步实验、03 的 Helm / 多源、04 的多集群与 AppProject、05 的监控与导出、06 的 CMP / OCI / Helm 仓库 / tofu-controller、07 / 08 / 09、10 的仓库拆分演练、11、12 的排障路径、13 的 ApplicationSet 实验、14 的通知与同步窗口
+> - 未实测:00
 
 ## 一、文件索引
 
@@ -21,13 +21,13 @@
 | [03-清单来源与ApplicationSet](03-清单来源与ApplicationSet.md) | Helm、Kustomize、多源、ApplicationSet | 部分实测(2026-12-26) |
 | [04-多集群与多租户](04-多集群与多租户.md) | Cluster Secret、AppProject、RBAC / SSO 摘要 | 部分实测(2026-12-26) |
 | [05-生产化](05-生产化.md) | HA、通知、监控、备份、升级、安全清单 | 部分实测(2026-12-26) |
-| [06-源类型全解与扩展](06-源类型全解与扩展.md) | Directory/Helm/Kustomize/OCI、CMP 扩展框架、Terraform/Pulumi/Ansible 的接入 | 部分实测(2026-12-26) |
-| [07-SSO与Dex](07-SSO与Dex.md) | Dex 原理、GitHub / LDAP 连接器、RBAC、本地 kind 实验 | 部分实测(GitHub org/team 已实测;LDAP 未实测) |
-| [08-多租户RBAC](08-多租户RBAC.md) | AppProject 硬隔离、全局 RBAC、project roles、租户权限实验 | 部分实测(本地用户已实测;SSO viewer 未实测) |
+| [06-源类型全解与扩展](06-源类型全解与扩展.md) | Directory/Helm/Kustomize/OCI、CMP 扩展框架、Terraform/Pulumi/Ansible 的接入 | 部分实测(2026-12-26;CMP/OCI/Helm 仓库/tofu-controller 已实测) |
+| [07-SSO与Dex](07-SSO与Dex.md) | Dex 原理、GitHub / LDAP 连接器、RBAC、本地 kind 实验 | 部分实测(GitHub org/team 与 LDAP 已实测) |
+| [08-多租户RBAC](08-多租户RBAC.md) | AppProject 硬隔离、全局 RBAC、project roles、租户权限实验 | 部分实测(本地用户与 LDAP SSO viewer 已实测;GitHub 第二账号未测) |
 | [09-CLI验证手册](09-CLI验证手册.md) | SSO / RBAC / project role / Application 的 CLI 验证命令 | 部分实测(核心命令已实测) |
 | [10-仓库组织与生产布局](10-仓库组织与生产布局.md) | 应用仓 / 配置仓拆分、chart 制品、values 布放与环境晋级 | 部分实测(2026-12-26) |
 | [11-ApplicationSet跨仓库删除排障](11-ApplicationSet跨仓库删除排障.md) | matrix 多仓库 generator 下,cluster 仓删/加 values.yaml 后 Application 不增删的排障记录 | 部分实测(2026-12-26) |
-| [12-排障手册](12-排障手册.md) | 排障顺序、故障速查表、验证清单(从 05 拆出) | 未实测 |
+| [12-排障手册](12-排障手册.md) | 排障顺序、故障速查表、验证清单(从 05 拆出) | 部分实测(2026-12-26;4 条路径已实测) |
 | [13-ApplicationSet生成器与渐进同步](13-ApplicationSet生成器与渐进同步.md) | Generator 参数速查、Git directories / Matrix、RollingSync 渐进同步 | 部分实测(2026-12-26) |
 | [14-通知同步窗口与生产巡检](14-通知同步窗口与生产巡检.md) | 通知 webhook、AppProject 同步窗口、生产巡检清单 | 部分实测(2026-12-26) |
 
@@ -189,6 +189,11 @@
   `renovate/cluster-a`,清单在 `labs/cross-repo/`),验证了 refresh annotation、选项 A 的 appset webhook
   refresh 链路与选项 B2 的 repo-server 30s revision cache;实验后已删除 ApplicationSet,并恢复
   `timeout.reconciliation` 与 repo-server args。
+- 2026-12-26 阶段 4 扩展实测:07/08 用 `ldap-lab` 里的 GLAUTH 验证 LDAP connector 与第二个 SSO 账号
+  (`bob`/`argo-viewer`)的只读映射(清单在 `labs/sso/ldap/`);06 验证了本地 Helm 仓库 + Git values
+  多源、ORAS 推送通用 OCI 制品、tofu-controller 最小 Terraform CR + Lua health check(清单在
+  `labs/source-types/`);12 验证了 4 条排障路径(清单在 `labs/troubleshoot/`)。实验后恢复 Argo CD
+  配置并清理临时 namespace、Application、Flux/tofu 组件与 OCI 仓库 Secret。
 
 ## 七、官方文档地图
 

@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: oci-lab
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oci-registry
+  namespace: oci-lab
+  labels:
+    app: oci-registry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: oci-registry
+  template:
+    metadata:
+      labels:
+        app: oci-registry
+    spec:
+      containers:
+        - name: registry
+          image: registry:2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5000
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/registry
+          readinessProbe:
+            httpGet:
+              path: /v2/
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oci-registry
+  namespace: oci-lab
+  labels:
+    app: oci-registry
+spec:
+  selector:
+    app: oci-registry
+  ports:
+    - name: http
+      port: 5000
+      targetPort: http

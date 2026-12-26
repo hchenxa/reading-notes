@@ -1,0 +1,10 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: iac-lab
+  namespace: flux-system
+spec:
+  interval: 30s
+  url: http://gitea.argo.svc:3000/renovate/iac-lab.git
+  ref:
+    branch: main

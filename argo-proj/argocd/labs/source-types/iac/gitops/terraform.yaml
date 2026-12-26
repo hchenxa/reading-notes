@@ -1,0 +1,14 @@
+apiVersion: infra.contrib.fluxcd.io/v1alpha2
+kind: Terraform
+metadata:
+  name: iac-lab
+  namespace: flux-system
+spec:
+  interval: 1m
+  approvePlan: auto
+  path: ./infra
+  sourceRef:
+    kind: GitRepository
+    name: iac-lab
+  writeOutputsToSecret:
+    name: iac-lab-outputs

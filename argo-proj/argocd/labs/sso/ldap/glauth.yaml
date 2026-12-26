@@ -1,0 +1,112 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ldap-lab
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: glauth-config
+  namespace: ldap-lab
+data:
+  config.cfg: |
+    debug = false
+    [ldap]
+      enabled = true
+      listen = "0.0.0.0:3893"
+    [ldaps]
+      enabled = false
+    [backend]
+      datastore = "config"
+      baseDN = "dc=example,dc=org"
+    [behaviors]
+      IgnoreCapabilities = true
+      LimitFailedBinds = false
+    [[users]]
+      name = "alice"
+      givenname = "Alice"
+      sn = "Admin"
+      mail = "alice@example.org"
+      uidnumber = 5001
+      primarygroup = 5501
+      passsha256 = "853069ea4f3fd9618dad3bf3bf7ce928e00288123e16d593d1e0536bcf3bb0da"
+    [[users]]
+      name = "bob"
+      givenname = "Bob"
+      sn = "Viewer"
+      mail = "bob@example.org"
+      uidnumber = 5002
+      primarygroup = 5502
+      passsha256 = "b73f8ef8ad80104ccc7f38eb75cff1658f8433655ab37ac043e0c5ef2b32b729"
+    [[users]]
+      name = "serviceuser"
+      mail = "serviceuser@example.org"
+      uidnumber = 5003
+      primarygroup = 5503
+      passsha256 = "17e6002e060cd4c6c4a3060dd644b55522ad98aadcac5155b826a42fcb8b27a4"
+        [[users.capabilities]]
+        action = "search"
+        object = "*"
+    [[groups]]
+      name = "svcaccts"
+      gidnumber = 5503
+    [[groups]]
+      name = "argo-admin"
+      gidnumber = 5501
+    [[groups]]
+      name = "argo-viewer"
+      gidnumber = 5502
+    [api]
+      enabled = false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: glauth
+  namespace: ldap-lab
+  labels:
+    app: glauth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: glauth
+  template:
+    metadata:
+      labels:
+        app: glauth
+    spec:
+      containers:
+        - name: glauth
+          image: glauth/glauth:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: ldap
+              containerPort: 3893
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+          readinessProbe:
+            tcpSocket:
+              port: ldap
+            initialDelaySeconds: 2
+            periodSeconds: 5
+      volumes:
+        - name: config
+          configMap:
+            name: glauth-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: glauth
+  namespace: ldap-lab
+  labels:
+    app: glauth
+spec:
+  selector:
+    app: glauth
+  ports:
+    - name: ldap
+      port: 3893
+      targetPort: ldap

@@ -66,14 +66,17 @@ argocd --config /tmp/argocd-a-viewer.yaml account get-user-info -o yaml
 
 ```yaml
 data:
-  accounts.tenant-a-viewer: "api, login"
+  accounts.tenant-a-viewer: "apiKey, login"
 ```
 
+能力名是 `apiKey` 和 `login`;写成 `api` 实测只有 `login` 能力,`account generate-token` 会失败。
 不是 `accounts.<name>.capabilities`。写错会报:
 
 ```text
 Account tenant-a-viewer does not have login capability
 ```
+
+本地账号的声明、改密、token 生命周期和完整 RBAC 语法见 [15-RBAC配置与本地用户](15-RBAC配置与本地用户.md)。
 
 ### 2.4 看当前用户
 

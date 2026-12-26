@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: notify-lab
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-sync-succeeded.local: "ops"
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+    targetRevision: main
+    path: guestbook
+  destination:
+    name: in-cluster
+    namespace: notify-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

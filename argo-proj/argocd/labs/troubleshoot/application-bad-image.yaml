@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: troubleshoot-bad-image
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.argo.svc:3000/renovate/iac-lab.git
+    targetRevision: main
+    path: troubleshoot/bad-pod
+  destination:
+    name: in-cluster
+    namespace: troubleshoot-bad-image
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

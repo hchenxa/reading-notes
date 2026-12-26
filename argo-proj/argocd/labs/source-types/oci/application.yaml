@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: oci-guestbook
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: oci://oci-registry.oci-lab.svc:5000/guestbook
+    targetRevision: v1
+    path: .
+  destination:
+    name: in-cluster
+    namespace: oci-guestbook-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

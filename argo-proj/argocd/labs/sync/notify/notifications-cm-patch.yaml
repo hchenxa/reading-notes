@@ -1,0 +1,15 @@
+data:
+  service.webhook.local: |
+    url: http://httpbin.argo.svc:9100/post
+    headers:
+    - name: Content-Type
+      value: application/json
+  template.app-sync-succeeded: |
+    webhook:
+      local:
+        method: POST
+        body: |
+          {"app":"{{.app.metadata.name}}","status":"{{.app.status.sync.status}}","phase":"{{.app.status.operationState.phase}}"}
+  trigger.on-sync-succeeded: |
+    - when: app.status.operationState.phase in ['Succeeded']
+      send: [app-sync-succeeded]

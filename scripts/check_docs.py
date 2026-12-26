@@ -26,6 +26,8 @@ SKIP_DIRS = {
     ".venv",
     "venv",
     "__pycache__",
+    "articles",
+    "公众号文章",
 }
 SKIP_FILES = {"_sidebar.md"}
 METADATA_EXEMPT = {"README.md", "CLAUDE.md"}
@@ -273,6 +275,8 @@ def iter_markdown(paths: list[Path]) -> list[Path]:
     files: list[Path] = []
     for base in paths:
         if base.is_file():
+            if any(part in SKIP_DIRS for part in base.parts):
+                continue
             if base.suffix.lower() == ".md" and base.name not in SKIP_FILES:
                 files.append(base)
             continue

@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: syncwindow-lab
+  namespace: argocd
+spec:
+  sourceRepos:
+    - '*'
+  destinations:
+    - name: in-cluster
+      namespace: '*'
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  syncWindows:
+    - kind: deny
+      schedule: "* * * * *"
+      duration: 1h
+      applications:
+        - '*'
+      manualSync: false

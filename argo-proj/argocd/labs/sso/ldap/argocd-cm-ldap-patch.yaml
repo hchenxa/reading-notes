@@ -1,0 +1,29 @@
+# 示例：把 LDAP connector 合并进 argocd-cm 的 dex.config。
+# 如果已有 GitHub connector，请把下面的 ldap 项追加到 connectors 列表，
+# 不要整段覆盖原有的 dex.config。
+data:
+  dex.config: |
+    connectors:
+      - type: ldap
+        id: ldap
+        name: LDAP
+        config:
+          host: glauth.ldap-lab.svc.cluster.local:3893
+          insecureNoSSL: true
+          bindDN: cn=serviceuser,ou=svcaccts,ou=users,dc=example,dc=org
+          bindPW: $dex.ldap.bindPW
+          usernamePrompt: Username
+          userSearch:
+            baseDN: ou=users,dc=example,dc=org
+            filter: "(objectClass=posixAccount)"
+            username: uid
+            idAttr: uid
+            emailAttr: mail
+            nameAttr: cn
+          groupSearch:
+            baseDN: ou=users,dc=example,dc=org
+            filter: "(objectClass=posixGroup)"
+            userMatchers:
+              - userAttr: uid
+                groupAttr: memberUid
+            nameAttr: cn

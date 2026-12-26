@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: helm-repo-lab
+spec: {}
+status: {}
+---
+apiVersion: v1
+binaryData:
+  myapp-0.1.0.tgz: H4sIFAAAAAAA/ykAK2FIUjBjSE02THk5NWIzVjBkUzVpWlM5Nk9WVjZNV2xqYW5keVRRbz1IZWxtAOxYUY/iNhDmOb9ixDvBDgSqvFWs1D70qlVPuve5ZAhWHdu1DTp05b9XJgvrZFdQqQvb1eV7iYjHM7aZ75uJmz0aM11t0Pp0j40c3QCMMbaYz49Pxlj/yTKej3g+47NFtuQ5HzGezTI+AnaLxfSxdR7tiP3nWP3NfRCgEV/IOqFVAbssQWPOP3nKUpZU5EorjD+++iSUaFDCryQbKEPSwFpb+NnWGlYP4PTWlgT0zZAVDSnvEoUNFXDMssTvDRWAxkhRYnCY7E6xWMpTlrz3YfyAaPm/Q7kldysBuMZ/ni8i/meB//liPvD/HrB0ZONKb5UvgCeiwZqKBMCS0U54bfcFqFqobwmAx7qAMU+z5QSlEYrGSanVWtRhQm2JvFDBYkNSalhb3cAmKEVFa9xKPx4I/r9Dy39PjZHoyU3b/7NB84ZicLX+s3mP/3mWsYH/90Cn/vPkT6GqAlbHJPiEJmnIY4UeA8HbUv79O6R/kCR0lP6ODcHhMGmTJjkZPitBMP7S1pbWJj2Nwd/w11b7MH1QhXdEn/8VGan3oXd7OwG4wn+eZf36n8/n2cD/eyDmPxrjpmcReDhnwr9TgQRA4leSLlhBcPa6mTNUPjUYofNwHZWI25HWpyNJpde29dqgLze/RWEuBAI4pfXT3GgXAbLj5qIjgNOqA0qtPApFNpo8uXgwJ7TdFYyjHR9fpc/dFhwOxYthjzUcDuPIk9HWR+HjJWy8N52BaMWP2voCfmLRuCWshCLnHq3+Sl2XwdUv5IueO4N+U8C0//bo+0V0oYQXKB9I4v4zlVpVroCsYxI+F3V1HsyHinA39PXfkd2Jkt70U/Ba/zeb8Uj/ZyPG50u+HPT/Hni1//vcJsFtdL8r6BdEN5K4V6TNdJXMo63JPz5L0Hsf7AdBfP8zMVZXN7gEusZ/tsx7/d8szxYD/++B7v1PdvU+J8qU4TpnwIABAz4w/gkAAP//qmetRgAeAAA=
+data:
+  index.yaml: |
+    apiVersion: v1
+    entries:
+      myapp:
+      - apiVersion: v2
+        appVersion: 1.0.0
+        created: "2026-12-26T12:26:26.275726+08:00"
+        description: Minimal Helm chart for Argo CD source experiments
+        digest: d65f5d111df2687d367143fea8327ae915763cd1c03717da65388876cb2a732c
+        name: myapp
+        type: application
+        urls:
+        - http://helm-chart-repo.helm-repo-lab.svc:8080/myapp-0.1.0.tgz
+        version: 0.1.0
+    generated: "2026-12-26T12:26:26.275312+08:00"
+kind: ConfigMap
+metadata:
+  name: helm-chart-repo
+  namespace: helm-repo-lab
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helm-chart-repo
+  namespace: helm-repo-lab
+  labels:
+    app: helm-chart-repo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helm-chart-repo
+  template:
+    metadata:
+      labels:
+        app: helm-chart-repo
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          volumeMounts:
+            - name: repo
+              mountPath: /usr/share/nginx/html
+          readinessProbe:
+            httpGet:
+              path: /index.yaml
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+      volumes:
+        - name: repo
+          configMap:
+            name: helm-chart-repo
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helm-chart-repo
+  namespace: helm-repo-lab
+  labels:
+    app: helm-chart-repo
+spec:
+  selector:
+    app: helm-chart-repo
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

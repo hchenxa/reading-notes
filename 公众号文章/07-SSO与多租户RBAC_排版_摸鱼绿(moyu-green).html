@@ -1,0 +1,611 @@
+<section style="max-width:677px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#374151;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
+
+  <!-- ============ 封面 ============ -->
+  <section style="margin:0 0 32px;background:#fff;border:1.5px solid rgba(5,150,105,0.15);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);width:100%;">
+    <section style="padding:32px 28px 28px;">
+      <section style="display:flex;align-items:center;gap:8px;margin-bottom:28px;">
+        <span style="width:6px;height:6px;background:#059669;border-radius:50%;"><span leaf=""><br></span></span>
+        <span style="font-size:11px;font-weight:700;letter-spacing:3px;color:#059669;"><span leaf="">ARGO CD 专题 · 07</span></span>
+        <section style="flex:1;height:1px;overflow:hidden;background:linear-gradient(to right,rgba(5,150,105,0.12),transparent);"><span leaf=""><br></span></section>
+        <span style="font-size:10px;color:#D1D5DB;font-weight:600;"><span leaf="">2026.12</span></span>
+      </section>
+      <section>
+        <p style="font-size:15px;color:#D1D5DB;margin:0 0 6px;text-decoration:line-through;letter-spacing:0.5px;">
+          <span leaf="">能登录就有权限？</span>
+        </p>
+        <p style="font-size:24px;font-weight:900;color:#111827;margin:0;line-height:1.05;letter-spacing:-2px;">
+          <span leaf="">从 GitHub 登录</span>
+          <span style="color:#059669;"><span leaf="">到项目级隔离</span></span>
+        </p>
+        <p style="font-size:24px;font-weight:900;color:#059669;margin:0 0 16px;line-height:1.05;letter-spacing:-2px;">
+          <span leaf="">SSO 与多租户 RBAC</span>
+        </p>
+        <section style="width:48px;height:3px;background:linear-gradient(to right,#059669,#34D399);border-radius:2px;margin-bottom:12px;">
+          <span leaf=""><br></span>
+        </section>
+        <p style="font-size:13px;color:#9CA3AF;margin:0;line-height:1.7;letter-spacing:0.5px;">
+          <span leaf="">Dex · OAuth · policy.csv · project role</span>
+        </p>
+      </section>
+    </section>
+    <section style="background:linear-gradient(135deg,#059669,#10B981);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;">
+      <p style="font-size:12px;color:rgba(255,255,255,0.9);margin:0;font-weight:600;letter-spacing:0.5px;">
+        <span leaf="">Argo CD 系列 · 07</span>
+      </p>
+      <section style="display:flex;gap:4px;">
+        <span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:3px;font-size:8px;color:#fff;font-weight:600;"><span leaf="">SSO</span></span>
+        <span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:3px;font-size:8px;color:#fff;font-weight:600;"><span leaf="">RBAC</span></span>
+      </section>
+    </section>
+  </section>
+
+  <!-- ============ 目录 ============ -->
+  <section style="margin:0 20px 32px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;text-transform:uppercase;letter-spacing:2px;font-weight:600;">
+        <span leaf="">📦 6 Parts + Conclusion</span>
+      </p>
+      <p style="font-size:10px;color:#9CA3AF;margin:0;">
+        <span leaf="">👉 滑动</span>
+      </p>
+    </section>
+    <section style="overflow-x:scroll;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:8px;">
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:linear-gradient(135deg,#059669,#10B981);border-radius:12px;padding:12px;margin-right:8px;">
+        <p style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART 02</span></p>
+        <p style="font-size:13px;font-weight:800;color:#fff;margin:0 0 3px;"><span leaf="">Dex 登录链路</span></p>
+        <p style="font-size:10px;color:rgba(255,255,255,0.7);margin:0;"><span leaf="">从 GitHub 到 groups</span></p>
+      </section>
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;margin-right:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+        <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART 05</span></p>
+        <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;"><span leaf="">多租户实验</span></p>
+        <p style="font-size:10px;color:#9CA3AF;margin:0;"><span leaf="">三个本地账号的权限矩阵</span></p>
+      </section>
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+        <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART ///</span></p>
+        <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;"><span leaf="">写在最后</span></p>
+        <p style="font-size:10px;color:#9CA3AF;margin:0;"><span leaf="">一句话带走</span></p>
+      </section>
+
+    </section>
+  </section>
+
+  <section style="margin:0 20px 24px;">
+    <p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">上一篇文章我们把多集群接进来了，也提到了 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf=""> 和 RBAC。但“能登录”和“能操作”之间，还有两层授权模型要打通：SSO 负责认人，RBAC 负责给权限，</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf=""> 负责划边界。这一篇把 Dex、GitHub 登录、全局角色、project role 和跨租户隔离串起来。</span></p>
+  </section>
+  <section style="margin:0 20px 24px;">
+    <section style="background:#FFF;border:1px dashed #BBF7D0;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
+      <p style="font-size:12px;color:#9CA3AF;margin:0 0 6px;line-height:1.5;"><span leaf="">本篇目标</span></p>
+      <p style="margin:0;line-height:1.6;">
+        <span style="font-size:15px;color:#059669;font-weight:bold;border-bottom:3px solid #FDE68A;padding-bottom:2px;"><span leaf="">把 Dex、GitHub 登录、全局角色、project role 和跨租户隔离串起来</span></span>
+      </p>
+    </section>
+  </section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">01</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">先看结论：认证、授权、边界是三件事</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">THE CONCLUSION · 三个层次</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">先把三个层次分清楚</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">SSO（认证）</span></strong><span leaf="">：用 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub / LDAP / 外部 OIDC 证明“你是谁”。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">RBAC（授权）</span></strong><span leaf="">：由 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-rbac-cm</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 的全局角色和 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">AppProject.spec.roles</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 的 project role</span></span><span leaf=""> 决定“你能看到什么、能操作什么”。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">AppProject（硬边界）</span></strong><span leaf="">：</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">sourceRepos</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">destinations</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">、资源白名单决定“这件事能不</span></span><span leaf="">能做”，与用户权限无关。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">一个容易踩的坑</span></span><span leaf="">：</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-rbac-cm</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 为空时</span></span><span leaf="">，SSO 用户</span><strong style="color:#059669;"><span leaf="">能登录，但没有任何权限</span></strong><span leaf="">。所以 SSO 配完只是第一步，RBAC 一定要跟上。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">policy.default</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 必须是 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:no-access</span></span><span leaf="">。如果保留成 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:readonly</span></span><span leaf="">，所有已登录用户都能看到所有项目，租户隔离就直接失效了。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">02</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">SSO 登录链路：Dex 是怎么工作的</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">DEX LOGIN · Dex 登录链路</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Dex 是 Argo CD </span></span><span leaf="">内置的 OIDC 代理，不是独立的认证系统。登录链路大概是：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">浏览器 → argocd-dex-server → 上游 IdP（GitHub / LDAP / OIDC）</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　 ← 拿到 code / token / groups</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">argocd-server 校验身份 → 结合 argocd-rbac-cm 决定权限</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">和 Dex 相关的配置有两个</span></span><span leaf="">关键点：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">url</span></span><span leaf=""> 必须是浏览器地址。</span></strong><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 它决定 OAuth 回调地址</span></span><span leaf="">，不能用集群内 Service 地址糊弄浏览器。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Secret 用引用方式。</span></strong><span leaf=""> </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">clientSecret</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 写成 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">$argocd-github-oauth:dex.github.clientSecret</span></span><span leaf="">，把真实值放在 Secret 里。注意 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">$secret-name:key</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 和内置 secret 的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">$dex.github.clientSecret</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 是两种不同写法</span></span><span leaf="">。</span></p>
+
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">GitHub 连接器</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">在 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub 上创建 OAuth App 时，回调地址写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">https://&lt;你的 url&gt;/api/dex/callback</span></span><span leaf="">。</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">dex.config</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 的关键字段</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">connectors:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　- type: github</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　id: github</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　name: GitHub</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　config:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　clientID: &lt;GitHub OAuth App Client ID&gt;</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　clientSecret: $argocd-github-oauth:dex.github.clientSecret</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　orgs:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- name: your-github-org</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　teams:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　- argo-admin</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　- argo-viewer</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　teamNameField: slug</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub connector 最容易配错的是 groups claim：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">配了 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">orgs</span></span><span leaf=""> 时，返回的 group 是 </span><strong style="color:#059669;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">org:team</span></span></strong><span leaf=""> 格式，例如 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">your-github-org:argo-admin</span></span><span leaf="">，</span><strong style="color:#059669;"><span leaf="">不会返回裸组织名</span></strong><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">写了 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teams</span></span><span leaf="">，用户必须至少属于其中一个 team；不写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teams</span></span><span leaf="">，组织内所有成员都能登录。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teamNameField</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 默认是 team 的显示名</span></span><span leaf="">，用 slug 的话要显式写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">slug</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">OAuth App 只用于用户登录，和仓库连接凭据（PAT / SSH key / </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub App）是两回事，不要混用。</span></p>
+
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">03</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">本地 kind 实测与几个真实的坑</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">KIND LAB · 本地实测与坑</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">本地实验用的是 port-f</span></span><span leaf="">orward 地址：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">bash</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kubectl -n argocd port-forward svc/argocd-server 8080:443</span></p>
+  </section>
+</section>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">url</span></span><span leaf=""> 写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">https://localhost:8080</span></span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub OAuth App 回调写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">https://localhost:8080/api/dex/callback</span></span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">浏览器提示自签证书</span></span><span leaf="">，继续访问即可</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">localhost</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">127.0.0.1</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 不要在浏览器、CLI、配置里</span></span><span leaf="">混用</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">实测配置</span></span><span leaf="">：</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">orgs: hchenxa-org</span></span><span leaf=""> + </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teams: argo-admin, argo-viewer</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teamNameField: slug</span></span><span leaf="">。登录成功后 Dex 日志出现：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">login successful</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">preferred_username=hchenxa</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">groups=["hchenxa-org:argo-admin"]</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-server</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 日志也能看到 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Web login successful</span></span><span leaf="">，issuer 是 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">https://localhost:8080/api/dex</span></span><span leaf="">。RBAC 里只保留 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">g, hchenxa-org:argo-admin, role:admin</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 和本地 admin</span></span><span leaf="">；admin-only 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ListAccounts</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 调用返回 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">OK</span></span><span leaf="">，证明 team 映射生效。</span></p>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">坑一：Dex Pod 不会自动继承节点代理</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kind-proxy.conf</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 只修了节点里的 contai</span></span><span leaf="">nerd / kubelet，Dex Pod 里访问 github.com 会超时。解决方式是给 dex-server 单独注入代理环境变量：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">bash</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">PROXY=http://host.docker.internal:7890</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">NO_PROXY='localhost,127.0.0.1,.svc,.svc.cluster.local,10.0.0.0/8,10.244.0.0/16,10.96.0.0/16,172.16.0.0/12,192.168.0.0/16'</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">&nbsp;</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kubectl -n argocd set env deployment/argocd-dex-server \</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　HTTP_PROXY="$PROXY" HTTPS_PROXY="$PROXY" http_proxy="$PROXY" https_proxy="$PROXY" \</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　NO_PROXY="$NO_PROXY" no_proxy="$NO_PROXY"</span></p>
+  </section>
+</section>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">坑二：新 GitHub 组织默认开启 OAuth App 访问限制</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">如果 Dex 报 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">user not in org or application not authorized to read org data</span></span><span leaf="">，通常是新组织默认开启了 OAuth App access restrictions。去组织 Settings → Third-party Access → OAuth app policy 批准 OAuth App，再重新授权登录即可。</span></p>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">本地实验版的差异</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">本地实验里为了让任何 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub 用户都能登录，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">dex.config</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 没有配 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">orgs</span></span><span leaf="">，RBAC 默认只读，只把自己的 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub login 映射成 admin。生产环境一定要加上 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">orgs</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teams</span></span><span leaf=""> 限制。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">LDAP 连接器也补上了实测</span></span><span leaf="">：用 GLAUTH 在集群里起了一个最小 LDAP 服务，配置 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">bindDN</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">userSearch</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">groupSearch</span></span><span leaf=""> 后，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">alice</span></span><span leaf="">（组 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argo-admin</span></span><span leaf="">）和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">bob</span></span><span leaf="">（组 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argo-viewer</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">）都能通过 Dex 登录</span></span><span leaf="">。密码错误时 Dex 日志会报 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">invalid password for user</span></span><span leaf="">，表单返回 401。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">这里有一个容易踩的细节</span></span><span leaf="">：GLAUTH 的用户和组都在 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ou=users</span></span><span leaf=""> 下，组使用 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">posixGroup</span></span><span leaf=""> + </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">memberUid</span></span><span leaf="">，不是标准 OpenLDAP 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">groupOfNames</span></span><span leaf=""> + </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">member</span></span><span leaf="">；写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">groupSearch</span></span><span leaf=""> 时 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">userAttr</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 要配 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">uid</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">groupAttr</span></span><span leaf=""> 配 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">memberUid</span></span><span leaf="">。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">04</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">两层授权模型：AppProject 与 RBAC</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">TWO LAYERS · 两层授权模型</span>
+      </p>
+    </section>
+  </section>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">AppProject：硬隔离</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf=""> 限制的是“能不能”：</span></p>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">字段</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">作用</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">sourceRepos</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">只能从哪些仓库拉清单</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">destinations</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">只能部署到哪些集群和 namespace</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">clusterResourceWhitelist</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">能创建哪些 cluster-scoped 资源</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">namespaceResourceWhitelist</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">能创建哪些 namespaced 资源</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">roles</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">项目内的 RBAC 角色</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">syncWindows</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">允许或禁止同步的时间窗</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">越界的 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 会直接 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">InvalidSpecError</span></span><span leaf="">，即使操作者是 admin 也一样——这层不依赖用户权限。</span></p>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">RBAC：可见性与操作</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">两种角色写法</span></span><span leaf="">：</span></p>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">写法</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">定义位置</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">绑定方式</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">全局 role</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-rbac-cm</span></span><span leaf=""> 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">policy.csv</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">g, &lt;user/group&gt;, role:&lt;name&gt;</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">project role</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">AppProject.spec.roles</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">g, &lt;user/group&gt;, proj:&lt;project&gt;:&lt;role&gt;</span></span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">project role 的</span></span><span leaf=""> policy 前缀是 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">proj:&lt;project&gt;:&lt;role&gt;</span></span><span leaf="">，例如：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">csv</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">p, proj:team-a:developer, applications, sync, team-a/*, allow</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">v3 注意两个行为变化</span></span><span leaf="">：</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">update</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">delete</span></span><span leaf=""> 权限不再自动继承到 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 管理的子资源，需要显式加 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">update/*</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">delete/*</span></span><span leaf="">；日志权限默认也归 RBAC 管，没有权限就看不了 Pod 日志。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">05</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">多租户实验：三个本地账号的权限矩阵</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">MULTI-TENANT · 多租户实验</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">实验里建了 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">team-a</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">team-b</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 两个项目</span></span><span leaf="">，以及三个本地账号。核心 RBAC 规则：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">csv</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">g, admin, role:admin</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">g, hchenxa-org:argo-admin, role:admin</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">&nbsp;</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">p, role:tenant-a-viewer, applications, get, team-a/*, allow</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">p, role:tenant-a-viewer, projects, get, team-a, allow</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">p, role:tenant-a-viewer, logs, get, team-a/*, allow</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">g, tenant-a-viewer, role:tenant-a-viewer</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">g, hchenxa-org:argo-viewer, role:tenant-a-viewer</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">&nbsp;</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">g, tenant-b-viewer, proj:team-b:viewer</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">g, tenant-a-developer, proj:team-a:developer</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">注意 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">policy.default: role:no-access</span></span><span leaf="">，否则 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:readonly</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 会让所有登录用户看到所有项目</span></span><span leaf="">。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">权限矩阵</span></span><span leaf="">：</span></p>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">身份</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">全局/项目角色</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">可见应用</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">可 sync</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">越权结果</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">tenant-a-viewer</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">全局 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:tenant-a-viewer</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">team-a</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">否</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">team-b </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">PermissionDenied</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">tenant-b-viewer</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">proj:team-b:viewer</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">team-b</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">否</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">team-a </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">PermissionDenied</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">tenant-a-developer</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">proj:team-a:developer</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">team-a</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">是</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">team-b 无权限</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">hchenxa</span></span><span leaf="">（argo-admin）</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:admin</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">全部</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">是</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">—</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">实际 CLI 结果也能对上</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">tenant-a-viewer</span></span><span leaf=""> 的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">app list</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 只显示 team-a 的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">guestbook-dev</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">guestbook-prod</span></span><span leaf="">；访问 team-b 应用报 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">PermissionDenied</span></span><span leaf="">；</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">app sync --dry-run</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 也被拒绝</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">tenant-b-viewer</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 只能看到 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">guestbook-team-b-dev</span></span><span leaf="">，访问 team-a 应用被拒绝。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">tenant-a-developer</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 对 team-a 应用执行 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">app sync --dry-run</span></span><span leaf=""> 成功，返回 dry-run diff：</span></p>
+
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">ConfigMap&nbsp;&nbsp; team-a-dev&nbsp;&nbsp;guestbook-config&nbsp;&nbsp;OutOfSync&nbsp;&nbsp;configured (dry run)</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">Service&nbsp;&nbsp;&nbsp;&nbsp; team-a-dev&nbsp;&nbsp;guestbook&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; OutOfSync&nbsp;&nbsp;configured (dry run)</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">Deployment&nbsp;&nbsp;team-a-dev&nbsp;&nbsp;guestbook&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; OutOfSync&nbsp;&nbsp;configured (dry run)</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">跨租户硬隔离测试</span></span><span leaf="">：用 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">team-a</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> project 创建指向 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">team-b-dev</span></span><span leaf=""> 的 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf="">，结果符合预期：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">InvalidSpecError: application destination server 'in-cluster' and namespace 'team-b-dev'</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">do not match any of the allowed destinations in project 'team-a'</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">SSO group 的映射因为缺少第二个 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub 账号，只做了策略校验：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">bash</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">argocd admin settings rbac can hchenxa-org:argo-viewer get applications team-a/guestbook-dev --namespace argocd</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf=""># Yes</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">argocd admin settings rbac can hchenxa-org:argo-viewer get applications team-b/guestbook-team-b-dev --namespace argocd</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf=""># No</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">第二个 SSO 账号后来用 </span></span><span leaf="">GLAUTH LDAP 补测了：</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">bob</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 属于 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argo-viewer</span></span><span leaf="">，映射到 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:tenant-a-viewer</span></span><span leaf="">。登录后 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd account get-user-info</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 显示 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Groups: argo-viewer</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">app list</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 只返回 team-a 的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">guestbook-dev</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">guestbook-prod</span></span><span leaf="">；执行 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">app sync guestbook-dev --dry-run</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 和访问 team-b 应用都</span></span><span leaf="">返回 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">PermissionDenied</span></span><span leaf="">。</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Hub 的第二个真实账号仍未测，但 SSO group → RBAC 的链路已经验证。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">06</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">排错与生产清单</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">TROUBLESHOOTING · 排错与清单</span>
+      </p>
+    </section>
+  </section>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">现象</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">原因</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">处理</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">user "xxx" not in required orgs or teams</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">org 名写错、用户不在组织/team、OAuth App 未获组织批准、SAML token 未授权</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">检查 org/team 配置；批准 OAuth App；重新授权</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">Dex 报 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">user not in org or application not authorized to read org data</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">新组织默认开启 OAuth App 访问限制</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">组织 Settings → Third-party Access 批准 OAuth App</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">能登录但 groups 为空</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">配了 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teams</span></span><span leaf=""> 但值不符合 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teamNameField</span></span><span leaf="">，或没配 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">orgs</span></span><span leaf=""> 且 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">loadAllGroups</span></span><span leaf=""> 为 false</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">统一 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">teamNameField</span></span><span leaf=""> 和 teams 值</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">登录超时</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">Dex Pod 出不了网</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">给 dex-server 注入代理环境变量</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">登录成功但看不到任何应用</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">policy.default</span></span><span leaf=""> 是 no-access 且用户没有匹配角色</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">检查 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">g</span></span><span leaf=""> 绑定和 group 名</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">viewer 能看到所有项目</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">policy.default</span></span><span leaf=""> 还是 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:readonly</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">改成 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:no-access</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">project role 不生效</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">绑定写成了 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">role:...</span></span><span leaf=""> 或角色名不存在</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">写成 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">proj:&lt;project&gt;:&lt;role&gt;</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Account ... does not have login capability</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">用了 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">accounts.&lt;name&gt;.capabilities</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">改成 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">accounts.&lt;name&gt;: "apiKey, login"</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">跨租户 Application 报 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">InvalidSpecError</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">project 的 destinations 不允许目标 namespace</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">预期结果，不要扩大 project destinations</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">生产清单</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">禁用本地 admin</span></span><span leaf="">，或至少改密码并限制访问。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">接入 SSO</span></span><span leaf="">，按组映射 RBAC，给 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argo-admin</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argo-viewer</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 这类组分配明确角色</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">policy.default: role:no-access</span></span><span leaf="">，按最小权限给全局角色。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">每个团队一个 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">AppProject</span></span><span leaf="">，限制 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">sourceRepos</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">destinations</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 和资源白名单</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">用 CLI 做回归验证</span></span><span leaf="">，而不是只靠 UI 点击。</span></p>
+
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">///</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">LAST</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">收个尾</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">WRAP UP · 收尾</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">SSO 和多租户 RBAC </span></span><span leaf="">的关键，可以压缩成一句话：</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><strong style="color:#059669;"><span leaf="">Dex 负责认人，RBAC 负责给权限，AppProject 负责划边界；三者各管一层，都配到位才叫隔离。</span></strong></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">下一篇，我们来看 Argo CD 的源类型与扩展：除了 Helm、Kustomize、Directory，还有 OCI、CMP 插件以及 Terraform 这类非 Kubernetes 工具，到底应该怎么接。</span></p>
+</section>
+
+  <!-- ============ 签名 + 三连 ============ -->
+  <section style="margin:0 20px 24px;">
+    <p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;">
+      <span leaf="">我是 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">{{作者名}}</span></span><span leaf="">，{{一句话简介}}。如果你觉得今天这篇有收获，欢迎</span><strong style="color:#059669;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span>
+    </p>
+  </section>
+  <section style="margin:0 20px 24px;">
+    <section style="background:radial-gradient(circle at center,#F9FAFB 0%,#FFFFFF 100%);border:1px solid #E5E7EB;border-radius:16px;padding:32px 20px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.03);margin:0 0 24px;">
+      <p style="font-size:13px;font-weight:bold;color:#111827;margin-bottom:20px;line-height:1.6;">
+        <span leaf="">既然看到这里了，如果觉得有用，随手点个赞、在看、转发三连吧。</span>
+      </p>
+      <section style="display:flex;justify-content:center;gap:24px;margin-bottom:16px;">
+        <section style="text-align:center;cursor:pointer;color:#4B5563;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">点赞</span></span>
+        </section>
+        <section style="text-align:center;cursor:pointer;color:#4B5563;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">在看</span></span>
+        </section>
+        <section style="text-align:center;cursor:pointer;color:#059669;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#ECFDF5;border-radius:12px;box-shadow:0 2px 4px rgba(5,150,105,0.15);border:1px solid #A7F3D0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-4a8 8 0 0 1 8-8h8"></path><polyline points="16 2 20 6 16 10"></polyline></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">转发</span></span>
+        </section>
+      </section>
+      <p style="font-size:10px;color:#9CA3AF;letter-spacing:1px;margin:0;">
+        <span leaf="">THANKS FOR READING</span>
+      </p>
+    </section>
+  </section>
+</section>

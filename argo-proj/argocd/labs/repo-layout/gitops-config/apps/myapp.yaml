@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: myapp
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: staging
+          - env: prod
+  template:
+    metadata:
+      name: 'myapp-{{.env}}'
+    spec:
+      project: gitops-demo
+      sources:
+        - repoURL: http://gitea.argo.svc:3000/renovate/myapp.git
+          targetRevision: v1.0.0
+          path: charts/myapp
+          helm:
+            releaseName: myapp
+            valueFiles:
+              - $values/envs/{{.env}}/myapp/values.yaml
+        - repoURL: http://gitea.argo.svc:3000/renovate/gitops-config.git
+          targetRevision: main
+          ref: values
+      destination:
+        name: in-cluster
+        namespace: 'myapp-{{.env}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

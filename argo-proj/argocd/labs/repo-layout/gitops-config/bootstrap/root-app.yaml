@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitops-root
+  namespace: argocd
+spec:
+  project: gitops-demo
+  source:
+    repoURL: http://gitea.argo.svc:3000/renovate/gitops-config.git
+    targetRevision: main
+    path: apps
+  destination:
+    name: in-cluster
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

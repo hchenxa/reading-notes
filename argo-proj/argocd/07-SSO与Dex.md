@@ -4,7 +4,7 @@
 > GitHub 和 LDAP,以及本地 kind 怎么实测。
 >
 > **类型**:How-to(操作指南)
-> **状态**:部分实测(2026-10-31;GitHub org/team 已实测,LDAP 未实测)
+> **状态**:部分实测(2026-12-26;GitHub org/team 与 LDAP connector 已实测;外部 OIDC 未测)
 > **版本基线**:Argo CD v3.5.6,内置 Dex v2.45.1
 > **适用**:给 Argo CD 配置 GitHub / LDAP SSO
 > **不覆盖**:外部 OIDC 的完整配置、生产 Ingress TLS、RBAC 精细授权模型
@@ -507,6 +507,15 @@ config:
 没有 `orgs`,任何 GitHub 用户都能登录;RBAC 默认只读,只把你自己的 login 映射成 admin。
 生产环境一定要加 `orgs` / `teams` 限制。
 
+LDAP 实验在 `labs/sso/ldap/`:
+
+| 文件 | 用途 |
+|------|------|
+| `glauth.yaml` | 在 `ldap-lab` namespace 启动 GLAUTH,内置 alice(`argo-admin`)、bob(`argo-viewer`)两个测试账号和 serviceuser |
+| `argocd-cm-ldap-patch.yaml` | 要合并进 `dex.config` 的 LDAP connector 示例 |
+| `rbac-ldap-bindings.csv` | 要追加到 `argocd-rbac-cm` `policy.csv` 的两行组映射 |
+| `README.md` | 部署、登录流程与清理步骤 |
+
 ### 6.3 Dex Pod 出网代理
 
 `kubernetes/kind/kind-proxy.conf` 只修了节点里的 containerd / kubelet,Pod 不会自动继承。
@@ -536,7 +545,86 @@ LDAP 不经过外网;如果 LDAP 在 Mac 宿主上,Dex Pod 里的 `127.0.0.1` �
 - **新组织默认开启 OAuth App access restrictions**。若 Dex 报
   `user not in org or application not authorized to read org data`,先在组织
   Settings → Third-party Access → OAuth app policy 里批准 OAuth App,再重新授权登录。
-- 负向测试(把允许 team 换成 `argo-viewer`)未做;LDAP 未测。
+- GitHub 负向测试(把允许 team 换成 `argo-viewer`)未做;LDAP 实测见 6.5。
+
+### 6.5 LDAP 实测(2026-12-26)
+
+本机在 `ldap-lab` namespace 运行 GLAUTH v2.5.5(`labs/sso/ldap/glauth.yaml`),
+用 `glauth.ldap-lab.svc.cluster.local:3893` 作为 Dex 的 LDAP connector。GLAUTH 的目录结构
+和标准 OpenLDAP 不完全一样,实测到两个关键差异:
+
+- 用户 DN 在 `cn=<user>,ou=<primarygroup>,ou=users,dc=example,dc=org`;
+- 组对象也在 `ou=users` 下,使用 `posixGroup` + `memberUid`,不是 `groupOfNames` + `member`。
+
+所以实际 `dex.config` 的 LDAP 部分写成:
+
+```yaml
+connectors:
+  - type: ldap
+    id: ldap
+    name: LDAP
+    config:
+      host: glauth.ldap-lab.svc.cluster.local:3893
+      insecureNoSSL: true
+      bindDN: cn=serviceuser,ou=svcaccts,ou=users,dc=example,dc=org
+      bindPW: $dex.ldap.bindPW
+      usernamePrompt: Username
+      userSearch:
+        baseDN: ou=users,dc=example,dc=org
+        filter: "(objectClass=posixAccount)"
+        username: uid
+        idAttr: uid
+        emailAttr: mail
+        nameAttr: cn
+      groupSearch:
+        baseDN: ou=users,dc=example,dc=org
+        filter: "(objectClass=posixGroup)"
+        userMatchers:
+          - userAttr: uid
+            groupAttr: memberUid
+        nameAttr: cn
+```
+
+`bindPW` 写在 `argocd-secret` 的 `dex.ldap.bindPW`;Dex 配置加载成功后日志出现两个 connector:
+`connector_id=github` 和 `connector_id=ldap`。用 curl 按 Dex 登录页的 LDAP 链接 + 表单提交
+(等价于浏览器选择的流程,不依赖 GUI)完成两次真实 SSO 登录:
+
+```text
+performing ldap search ... filter="(&(objectClass=posixAccount)(uid=alice))"
+username mapped to entry ... user_dn="cn=alice,ou=argo-admin,ou=users,dc=example,dc=org"
+performing ldap search ... filter="(&(objectClass=posixGroup)(memberUid=alice))"
+login successful connector_id=ldap username=alice email=alice@example.org groups=["argo-admin"]
+```
+
+```text
+performing ldap search ... filter="(&(objectClass=posixAccount)(uid=bob))"
+username mapped to entry ... user_dn="cn=bob,ou=argo-viewer,ou=users,dc=example,dc=org"
+performing ldap search ... filter="(&(objectClass=posixGroup)(memberUid=bob))"
+login successful connector_id=ldap username=bob email=bob@example.org groups=["argo-viewer"]
+```
+
+`argocd-server` 日志同时出现 `Web login successful`;拿回调设置的 `argocd.token` 调 API:
+
+```text
+$ argocd --auth-token <alice-token> account get-user-info
+Logged In: true
+Username: alice@example.org
+Issuer: https://localhost:8080/api/dex
+Groups: argo-admin
+
+$ argocd --auth-token <bob-token> account get-user-info
+Logged In: true
+Username: bob@example.org
+Issuer: https://localhost:8080/api/dex
+Groups: argo-viewer
+```
+
+- `alice` 映射 `role:admin`,可以执行 admin-only 的 `argocd account list` 并看到全部 4 个 Application。
+- `bob` 映射只读角色的验证见 [08-多租户RBAC](08-多租户RBAC.md) 5.3。
+- 密码错误时 Dex 返回 `invalid password for user` + `failed login attempt: Invalid credentials.`,
+  HTTP 状态 401;没有进入 Argo CD 回调,符合预期。
+- 本地实验用明文 LDAP(`insecureNoSSL: true`),生产应使用 LDAPS 或 StartTLS;
+  LDAPS / rootCA / AD 的递归组 `recursionGroupAttr` 未在本机实测。
 
 ---
 

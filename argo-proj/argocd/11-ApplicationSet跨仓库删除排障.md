@@ -1,10 +1,10 @@
 # 11-ApplicationSet 跨仓库删除排障:删 values.yaml 后 Application 不消失
 
 > **类型**:Case study(排障记录)
-> **状态**:部分实测(2026-11-11;现象、requeue 日志、refresh annotation 的效果已确认,修复选项 A/B 尚未在目标环境逐项验证)
-> **版本基线**:Argo CD v3.x(目标环境具体版本待补;机制依据 v3 stable 文档与 master 源码,笔记基线为 v3.5.6)
+> **状态**:部分实测(2026-12-26;缓存现象与 Case 2/3、选项 C refresh annotation、选项 A 的 appset webhook refresh 链路、选项 B2 的 repo-server 30s revision cache 已在本机 Gitea 复现验证;B1 与真实 GitHub org webhook 未测)
+> **版本基线**:Argo CD v3.5.6(本机复测;目标环境具体版本待补;机制依据 v3 stable 文档与 master 源码)
 > **适用**:ApplicationSet 用 matrix + 多仓库 generator(bootstrap 集群清单仓 + 每集群配置仓)生成 Application 的场景
-> **不覆盖**:ApplicationSet 基础语法(见 [03](03-清单来源与ApplicationSet.md))、仓库拆分设计(见 [10](10-仓库组织与生产布局.md))、Argo CD HA 与规模调优(见 [05](05-生产化与排障.md))
+> **不覆盖**:ApplicationSet 基础语法(见 [03](03-清单来源与ApplicationSet.md))、仓库拆分设计(见 [10](10-仓库组织与生产布局.md))、Argo CD HA 与规模调优(见 [05](05-生产化.md))
 
 ## 一、结论先行
 
@@ -64,6 +64,13 @@ matrix 里第二个 generator 会按第一个 generator 的每个元素分别求
 
 > **已确认**:删/加都只发生在 cluster 仓,bootstrap 仓没有新 commit;ApplicationSet controller 日志里能看到每 3 分钟一次的 requeue,但 Application 不变。清理 repo-server 的 refs cache 或给 appset 打 refresh annotation 后,删除和创建都恢复。
 
+> **本机复现(2026-12-26)**:用 Gitea 两个仓库 `renovate/bootstrap`(目录 `clusters/a`)与
+> `renovate/cluster-a`(文件 `clusters/app1/istio/values.yaml`)、ApplicationSet 清单
+> `labs/cross-repo/appset.yaml` 复现。把 `argocd-cm` 的 `timeout.reconciliation` 设为 `0` 并重启
+> repo-server / application-controller 后,Redis 里 `git-refs|...cluster-a.git` 的 TTL 约 86400s(24h);
+> 删 `values.yaml` 后触发普通 reconcile 仍是 `generated 1 applications`,`a-app1` 不删;加回
+> `values.yaml` 后普通 reconcile 为 `generated 0 applications`,Application 不创建。
+
 ### 2.3 影响面
 
 - 无法通过 cluster 仓的 PR 关闭或重新启用某个集群的应用,只能改 bootstrap 仓或手工删 Application。
@@ -80,7 +87,7 @@ matrix 里第二个 generator 会按第一个 generator 的每个元素分别求
 | T+3 | 重新加回 `values.yaml` 并合并 | 不创建 Application |
 | T+4 | 清理 refs cache 或打 refresh annotation | 删除和创建都按预期发生 |
 
-> **未实测**:T+4 的具体操作由用户侧完成,本文没有保留命令输出;它用于确认根因,不作为标准修复步骤。
+> **本机复测**:T+4 的 refresh annotation、选项 A 的 webhook 与选项 B2 已在 2026-12-26 用 Gitea 复现验证;具体命令和输出见 5.1、5.2、5.3。
 
 ## 四、根因
 
@@ -169,6 +176,9 @@ kubectl -n argocd exec deploy/argocd-repo-server -- argocd-repo-server --help | 
 
 > **注意**:`timeout.reconciliation` 是通过 `argocd-cm` → Deployment 的 `configMapKeyRef` 在 Pod 启动时注入的。改完 ConfigMap 必须重启 repo-server(以及 application-controller),否则运行中的进程仍然使用旧值。
 
+> **本机实测**:设置 `timeout.reconciliation: "0"` 并重启后,repo-server 环境变量 `ARGOCD_RECONCILIATION_TIMEOUT=0`;
+> Redis 中 `git-refs|...bootstrap.git` 与 `git-refs|...cluster-a.git` 的 TTL 约 86400s,证实 revision cache 回落到 24h。
+
 ### 4.5 证据
 
 - ApplicationSet controller 日志每 3 分钟出现一次 requeue,但期望的 Application 没有变化。
@@ -228,6 +238,21 @@ kubectl -n argocd logs deploy/argocd-applicationset-controller --tail=200 | grep
 
 GitHub 的 Recent Deliveries 应该指向 appset controller 的 Ingress,并返回 200。如果投递到的是 argocd-server,Case 1 能工作、Case 2/3 不工作就是预期结果。
 
+**本机验证(选项 A 的 refresh 链路)**:用 GitHub push 格式请求模拟 Gitea 仓库推送:
+
+```bash
+kubectl -n argocd port-forward svc/argocd-applicationset-controller 7000:7000
+curl -sS -i -X POST http://127.0.0.1:7000/api/webhook \
+  -H 'Content-Type: application/json' -H 'X-GitHub-Event: push' \
+  -d '{"ref":"refs/heads/main","repository":{"clone_url":"http://gitea.argo.svc:3000/renovate/cluster-a.git","html_url":"http://gitea.argo.svc:3000/renovate/cluster-a"}}'
+```
+
+实测返回 `HTTP/1.1 200 OK`;controller 日志出现
+`Received push event repo: http://gitea.argo.svc:3000/renovate/cluster-a, revision: main` 和
+`refresh ApplicationSet argocd/cross-repo-lab from webhook`,随后 `generated 1 applications` 并重新创建
+`a-app1`。日志里还有一条 bootstrap generator 不匹配该 payload 的 warning,属于正常现象(匹配的是动态拼出来的
+第二个 generator)。真实的 GitHub org-level webhook、Ingress 与 secret 校验本机未测。
+
 > **注意**:webhook 的 Push 事件需要和 generator 的 `revision: main` 匹配;推到非 main 分支不会触发这次 refresh。
 
 ### 5.2 选项 B:调小 revision cache TTL(轮询兜底)
@@ -261,6 +286,12 @@ repoServer:
 
 > **注意**:不要用调低 `--repo-cache-expiration` 来解决这个问题。它默认 24h,但 git files 缓存按 resolved SHA 键控,不是这次问题的瓶颈;调低只会增加 repo-server 的负载和重新渲染次数。
 
+**本机验证(选项 B2)**:保持 `timeout.reconciliation: "0"`,给 repo-server 的 Deployment `args` 增加
+`--revision-cache-expiration=30s` 并等 rollout 完成后清空 Redis 缓存;普通 reconcile 后 Redis
+`git-refs|...cluster-a.git` 的 TTL 约 28-30s。删除 `values.yaml` 并等待 40s(TTL 过期)后再触发一次普通
+reconcile(修改 ApplicationSet label,不用 refresh annotation),日志输出 `generated 0 applications`、
+`Deleted application`,`a-app1` 被删除。B1(`timeout.reconciliation` 设为非 0)未单独验证。
+
 ### 5.3 选项 C:手动或 CI 触发 refresh(临时)
 
 手动:
@@ -271,6 +302,10 @@ kubectl -n argocd annotate applicationset <appset-name> \
 ```
 
 annotation 会让本次 reconcile 走 `noRevisionCache=true`,绕过 refs cache。它适合验证"generator 和删除策略是否正常",也可以作为应急手段。
+
+**本机验证**:删 `values.yaml` 后先触发普通 reconcile(仍是 `generated 1 applications`,Application 保留),
+再执行上面的 annotate;下一次 reconcile 日志为 `generated 0 applications`、`Deleted application`,
+`a-app1` 被删除。
 
 CI 方式:在 cluster 仓的 push workflow 里调用 appset webhook,或者用有集群权限的凭据执行上面的 annotate。不要把它当成长期方案,长期方案还是 A 或 B。
 
@@ -294,13 +329,13 @@ CI 方式:在 cluster 仓的 push workflow 里调用 appset webhook,或者用有
 
 ## 六、验证清单
 
-- [ ] 删除 `values.yaml` 后打 refresh annotation,Application 被删除:证明 generator 和删除策略正常,问题只在触发器或缓存。
+- [x] 删除 `values.yaml` 后打 refresh annotation,Application 被删除:证明 generator 和删除策略正常,问题只在触发器或缓存。
 - [ ] `applicationsSync` 为 `sync`(默认)或 `create-delete`;`create-update` / `create-only` 会阻止删除。
 - [ ] Application 的 `ownerReferences` 指向该 ApplicationSet,且 `controller: true`。
-- [ ] Application 名称对每个 `values.yaml` 唯一。`cluster.path.basename` 永远是 `values.yaml`,不要直接用它命名;应使用 `cluster.path.segments.1`(应用目录名)或文件里的唯一字段。
-- [ ] Webhook 的 Recent Deliveries 指向 appset controller,返回 200;appset 日志出现 refresh / deleted。
-- [ ] refs cache TTL 不再是 24h:`timeout.reconciliation` 非 0,或 repo-server 的 `--revision-cache-expiration` 生效。
-- [ ] 加回 `values.yaml` 后 Application 被创建;如果期望自动部署,确认 template 里有 `syncPolicy.automated`。
+- [x] Application 名称对每个 `values.yaml` 唯一。`cluster.path.basename` 是 `values.yaml` 所在目录名(本机实测为 `istio`),不要直接用它命名;应使用 `{{ index .cluster.path.segments 1 }}`(应用目录名;本机实测直接写 `{{.cluster.path.segments.1}}` 会报 `unexpected ".1" in operand`)或文件里的唯一字段(如 `values.yaml` 里的 `app`)。
+- [ ] Webhook 的 Recent Deliveries 指向 appset controller,返回 200;appset 日志出现 refresh / deleted。(本机只验证了 appset webhook 的 refresh 链路,真实 GitHub 投递未测)
+- [x] refs cache TTL 不再是 24h:`timeout.reconciliation` 非 0,或 repo-server 的 `--revision-cache-expiration` 生效。
+- [x] 加回 `values.yaml` 后 Application 被创建(refresh annotation 和 appset webhook 均已验证);如果期望自动部署,确认 template 里有 `syncPolicy.automated`。
 
 ```bash
 kubectl -n argocd get applicationset <appset-name> -o jsonpath='{.spec.syncPolicy}{"\n"}'
@@ -324,7 +359,8 @@ kubectl -n argocd annotate applicationset <appset-name> \
 
 - [03-清单来源与ApplicationSet](03-清单来源与ApplicationSet.md):generator 语法、matrix、生成对象的生命周期。
 - [10-仓库组织与生产布局](10-仓库组织与生产布局.md):bootstrap 仓与 cluster 仓的职责划分。
-- [05-生产化与排障](05-生产化与排障.md):HA、监控与通用排障表。
+- [05-生产化](05-生产化.md):HA、监控与升级。
+- [12-排障手册](12-排障手册.md):通用排障顺序与故障速查表。
 
 ## 九、参考
 

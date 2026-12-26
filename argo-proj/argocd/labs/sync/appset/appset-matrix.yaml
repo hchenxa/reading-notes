@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: matrix-lab
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - matrix:
+        generators:
+          - git:
+              repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+              revision: main
+              directories:
+                - path: generators/git-dirs/apps/*
+          - list:
+              elements:
+                - env: dev
+                - env: prod
+  template:
+    metadata:
+      name: 'matrix-{{.path.basename}}-{{.env}}'
+    spec:
+      project: default
+      source:
+        repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        name: in-cluster
+        namespace: 'matrix-{{.path.basename}}-{{.env}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true

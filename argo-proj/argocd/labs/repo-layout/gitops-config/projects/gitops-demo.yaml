@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: gitops-demo
+  namespace: argocd
+spec:
+  sourceRepos:
+    - http://gitea.argo.svc:3000/renovate/myapp.git
+    - http://gitea.argo.svc:3000/renovate/gitops-config.git
+  destinations:
+    - name: in-cluster
+      namespace: argocd
+    - name: in-cluster
+      namespace: myapp-dev
+    - name: in-cluster
+      namespace: myapp-staging
+    - name: in-cluster
+      namespace: myapp-prod
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"

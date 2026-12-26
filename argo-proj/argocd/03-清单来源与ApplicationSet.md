@@ -1,12 +1,20 @@
 # 03-清单来源:Helm、Kustomize、多源与 ApplicationSet
 
-> 对应一周计划的 Day 4。前提是 01 已经跑通了 directory + Kustomize 的 `guestbook`。
-> 这一篇把"清单从哪里来"讲全:Helm、Kustomize、多源仓库,以及用 ApplicationSet 批量生成 Application。
->
-> 状态:路线 + 实验设计,Helm / 多源部分尚未逐条实测。
-> 所有源类型(含 OCI、CMP 插件、Terraform 等 IaC 的接法)见 [06-源类型全解与扩展](06-源类型全解与扩展.md)。
+> **类型**:How-to(操作指南)
+> **状态**:部分实测(2026-12-26;Helm 渲染与 values 优先级、多源、Kustomize 与 List generator 已实测;Helm 仓库源与渲染错误定位未逐条验证)
+> **版本基线**:Argo CD v3.5.6
+> **适用**:配置 Helm、Kustomize、多源仓库,以及用 ApplicationSet 批量生成 Application
+> **不覆盖**:全部源类型速查与 OCI / CMP / Terraform 等扩展(见 [06-源类型全解与扩展](06-源类型全解与扩展.md))、仓库布局(见 [10-仓库组织与生产布局](10-仓库组织与生产布局.md))
 
-## 一、要回答的问题
+前提:已完成 [01-环境搭建与首个应用](01-环境搭建与首个应用.md) 的 Kustomize `guestbook` 实验。
+
+## 一、目标与适用场景
+
+- **目标**:搞清 Argo CD 从哪里拿清单(Helm / Kustomize / 多源),以及如何用 ApplicationSet 批量生成 Application。
+- **适用**:已经用 Kustomize 部署过 01 的 guestbook,准备接入真实 Helm chart 或多环境。
+- **不适用**:需要 Directory / OCI / CMP / Terraform 等完整源类型选择,直接查 [06-源类型全解与扩展](06-源类型全解与扩展.md)。
+
+本篇要回答的问题:
 
 - Argo CD 到底怎么执行 Helm?为什么 `helm list` 看不到它部署的 release?
 - values 从哪来,优先级是什么?
@@ -55,6 +63,25 @@ values 的优先级从低到高:
 **不要同时用多种方式覆盖同一个字段**,否则排查会很痛苦。拿不准时看
 `argocd app manifests` 的渲染结果。
 
+**实测(2026-12-26)**:lab 仓库 `renovate/argocd-sync-lab` 的 `charts/myapp/` 是一个最小 chart,
+Argo CD 从 Git 路径识别到 `Chart.yaml` 后按 Helm 渲染(`status.sourceType: Helm`)。
+
+```bash
+kubectl apply -f argo-proj/argocd/labs/sync/application-helm.yaml
+argocd app manifests guestbook-helm-lab
+```
+
+`application-helm.yaml` 同时设置了 `helm.valueFiles: [values-prod.yaml]` 和
+`helm.parameters: replicaCount=3`。实测渲染结果的关键行:
+
+```text
+greeting: hello from values-prod
+replicas: 3
+```
+
+即 `parameters` 覆盖了 `values-prod.yaml` 里的 `replicaCount: 2`。同时执行 `helm list -A` 只有表头,
+集群里没有 `myapp` 的 Helm release(Argo CD 只执行 `helm template`)。
+
 ## 三、多源:chart 和 values 分开放
 
 chart 在 Helm 仓库、values 在自己的 Git 仓库,是常见做法:
@@ -75,6 +102,22 @@ spec:
 
 `ref: values` 给第二个源起了个名字,第一个源用 `$values/...` 引用它。多源 Application 的
 `status.sync.revisions` 会是一个数组,每个源一个 revision。
+
+**实测(2026-12-26)**:清单在 `labs/sync/application-multisource.yaml`,两个源都指向同一个
+Gitea 仓库,第二个源 `ref: values` 提供 `envs/prod/values.yaml`。
+
+```bash
+kubectl apply -f argo-proj/argocd/labs/sync/application-multisource.yaml
+argocd app manifests guestbook-multisource-lab
+kubectl -n argocd get application guestbook-multisource-lab -o jsonpath='{.status.sync.revisions}{"\n"}'
+```
+
+渲染结果里 `greeting: hello from envs/prod values`、`replicas: 2`;
+`status.sync.revisions` 返回两个 revision 的数组:
+
+```text
+["744458fcf3509f998e79c91b0d0aadca3ecb07e1","744458fcf3509f998e79c91b0d0aadca3ecb07e1"]
+```
 
 ## 四、Kustomize
 
@@ -155,7 +198,7 @@ spec:
 | 删除行为 | 取决于每个子 Application 的 finalizer | ownerReference + preserve 开关 |
 | 适合 | 少量、结构稳定 | 多环境、多集群、大量重复 |
 
-## 六、验收
+## 六、验证
 
 - [ ] 同一个 nginx 应用分别用 directory、Helm、Kustomize 三种方式部署。
 - [ ] 用 List generator 生成 dev / prod 两个 Application,改 generator 能增删。
@@ -163,8 +206,21 @@ spec:
 - [ ] 用 `argocd app manifests` 定位一次 Helm 渲染错误。
 - [ ] 能说出 app-of-apps 和 ApplicationSet 各自适合什么场景。
 
-## 七、下一步
+2026-12-26 实测覆盖:Helm 渲染与 values 优先级、多源、Kustomize(01)与 List generator(01);
+Helm 渲染错误的定位未单独演练。
+
+## 七、常见错误
+
+| 现象 | 原因 | 正确做法 |
+|------|------|---------|
+| 集群里看不到 Helm release,`helm list` 为空 | Argo CD 只执行 `helm template` 再 apply,不创建 Helm release | 回滚用 `argocd app history` 或 Git revert,不用 `helm rollback` |
+| values 覆盖结果不符合预期 | 同时用 `valueFiles` / `values` / `valuesObject` / `parameters` 覆盖同一字段 | 只用一种方式,以 `argocd app manifests` 的渲染结果为准 |
+| 在 Application 里写 `kustomize.buildOptions` 不生效 | 它不是 Application 字段 | 配在 `argocd-cm` 全局配置里,改完重启 repo-server |
+| 多源 Application 找不到 values 路径 | 第二个源没有 `ref`,第一个源没用 `$values/...` 引用 | 给 values 源加 `ref: values`,在 chart 源用 `$values/...` |
+
+## 八、下一步
 
 - [04-多集群与多租户](04-多集群与多租户.md)
 - [06-源类型全解与扩展](06-源类型全解与扩展.md) —— 全部源类型、OCI、CMP 扩展、Terraform 等 IaC 的接法
+- [13-ApplicationSet生成器与渐进同步](13-ApplicationSet生成器与渐进同步.md) —— 生成器参数速查与 RollingSync 实验
 - [00-概念与架构](00-概念与架构.md) 6.3 与第三节

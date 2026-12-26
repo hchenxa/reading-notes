@@ -1,0 +1,3 @@
+replicaCount: 2
+config:
+  greeting: "hello from values-prod"

@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: troubleshoot-invalid-spec
+  namespace: argocd
+spec:
+  project: team-a
+  source:
+    repoURL: https://github.com/hchenxa/reading-notes.git
+    targetRevision: main
+    path: argo-proj/argocd/labs/guestbook
+  destination:
+    name: in-cluster
+    namespace: team-b-dev

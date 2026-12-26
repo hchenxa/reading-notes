@@ -1,0 +1,635 @@
+<section style="max-width:677px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#374151;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
+
+  <!-- ============ 封面 ============ -->
+  <section style="margin:0 0 32px;background:#fff;border:1.5px solid rgba(5,150,105,0.15);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);width:100%;">
+    <section style="padding:32px 28px 28px;">
+      <section style="display:flex;align-items:center;gap:8px;margin-bottom:28px;">
+        <span style="width:6px;height:6px;background:#059669;border-radius:50%;"><span leaf=""><br></span></span>
+        <span style="font-size:11px;font-weight:700;letter-spacing:3px;color:#059669;"><span leaf="">ARGO CD 专题 · 08</span></span>
+        <section style="flex:1;height:1px;overflow:hidden;background:linear-gradient(to right,rgba(5,150,105,0.12),transparent);"><span leaf=""><br></span></section>
+        <span style="font-size:10px;color:#D1D5DB;font-weight:600;"><span leaf="">2026.12</span></span>
+      </section>
+      <section>
+        <p style="font-size:15px;color:#D1D5DB;margin:0 0 6px;text-decoration:line-through;letter-spacing:0.5px;">
+          <span leaf="">Argo CD 只能跑 Helm 和 Kustomize？</span>
+        </p>
+        <p style="font-size:24px;font-weight:900;color:#111827;margin:0;line-height:1.05;letter-spacing:-2px;">
+          <span leaf="">四类源</span>
+          <span style="color:#059669;"><span leaf="">一个 CMP 扩展</span></span>
+        </p>
+        <p style="font-size:24px;font-weight:900;color:#059669;margin:0 0 16px;line-height:1.05;letter-spacing:-2px;">
+          <span leaf="">把非 K8s 工具接进来</span>
+        </p>
+        <section style="width:48px;height:3px;background:linear-gradient(to right,#059669,#34D399);border-radius:2px;margin-bottom:12px;">
+          <span leaf=""><br></span>
+        </section>
+        <p style="font-size:13px;color:#9CA3AF;margin:0;line-height:1.7;letter-spacing:0.5px;">
+          <span leaf="">Directory · Helm · Kustomize · OCI · CMP</span>
+        </p>
+      </section>
+    </section>
+    <section style="background:linear-gradient(135deg,#059669,#10B981);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;">
+      <p style="font-size:12px;color:rgba(255,255,255,0.9);margin:0;font-weight:600;letter-spacing:0.5px;">
+        <span leaf="">Argo CD 系列 · 08</span>
+      </p>
+      <section style="display:flex;gap:4px;">
+        <span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:3px;font-size:8px;color:#fff;font-weight:600;"><span leaf="">SOURCES</span></span>
+        <span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:3px;font-size:8px;color:#fff;font-weight:600;"><span leaf="">CMP</span></span>
+      </section>
+    </section>
+  </section>
+
+  <!-- ============ 目录 ============ -->
+  <section style="margin:0 20px 32px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;text-transform:uppercase;letter-spacing:2px;font-weight:600;">
+        <span leaf="">📦 7 Parts + Conclusion</span>
+      </p>
+      <p style="font-size:10px;color:#9CA3AF;margin:0;">
+        <span leaf="">👉 滑动</span>
+      </p>
+    </section>
+    <section style="overflow-x:scroll;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:8px;">
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:linear-gradient(135deg,#059669,#10B981);border-radius:12px;padding:12px;margin-right:8px;">
+        <p style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART 05</span></p>
+        <p style="font-size:13px;font-weight:800;color:#fff;margin:0 0 3px;"><span leaf="">CMP 实验</span></p>
+        <p style="font-size:10px;color:rgba(255,255,255,0.7);margin:0;"><span leaf="">simple-subst 插件</span></p>
+      </section>
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;margin-right:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+        <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART 06</span></p>
+        <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;"><span leaf="">Terraform 怎么接</span></p>
+        <p style="font-size:10px;color:#9CA3AF;margin:0;"><span leaf="">CRD 控制器 vs 独立流水线</span></p>
+      </section>
+
+      <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+        <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;"><span leaf="">PART ///</span></p>
+        <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;"><span leaf="">写在最后</span></p>
+        <p style="font-size:10px;color:#9CA3AF;margin:0;"><span leaf="">四句话带走</span></p>
+      </section>
+
+    </section>
+  </section>
+
+  <section style="margin:0 20px 24px;">
+    <p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">Helm 和 Kustomize 只是最常见的一小部分。Argo CD 还能部署纯目录、OCI 制品，甚至通过 CMP 插件接入自己写的渲染器；而 Terraform、Pulumi、Ansible 到底算不算“源类型”？这一篇把所有能作为 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 源的东西一次列全，并亲手跑通一个 CMP 插件。</span></p>
+  </section>
+  <section style="margin:0 20px 24px;">
+    <section style="background:#FFF;border:1px dashed #BBF7D0;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
+      <p style="font-size:12px;color:#9CA3AF;margin:0 0 6px;line-height:1.5;"><span leaf="">本篇目标</span></p>
+      <p style="margin:0;line-height:1.6;">
+        <span style="font-size:15px;color:#059669;font-weight:bold;border-bottom:3px solid #FDE68A;padding-bottom:2px;"><span leaf="">搞清原生源类型、OCI、CMP 扩展与 Terraform 类工具的接法</span></span>
+      </p>
+    </section>
+  </section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">01</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">先看结论：Argo CD 只认 Kubernetes 清单</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">IRON RULE · 只认 K8s 清单</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">在讨论“支持什么源类型”之前</span></span><span leaf="">，先记住五条速查：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Argo CD 只会 apply Kubernetes 清单。</span></strong><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 任何源类型最终都必须产出 K</span></span><span leaf="">8s YAML/JSON。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">原生类型只有 4 个</span></strong><span leaf="">：Helm、Kustomize、Directory、Plugin；外加一个 OCI 制品源，它解包后仍按前四种之一渲染。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">扩展框架只有一个</span></strong><span leaf="">：CMP（Config Management Plugin），以 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> sidecar 形式安装，不需要改 Argo CD 代码。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Terraform / OpenTofu / Pulumi / Ansible 不是源类型。</span></strong><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 它们不产出 K8s 清单</span></span><span leaf="">，只能通过 CRD 控制器间接纳入，或者留在独立流水线里。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">ApplicationSet 不是源类型</span></strong><span leaf="">，它生成 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf="">；Source Hydrator 也不是源类型，它是“先渲染、再提交、后同步”的工作流。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">按接入方式可以分成四层</span></span><span leaf="">：</span></p>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">层级</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">机制</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">谁在做事</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">例子</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">L1 原生</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">repo-server 内置渲染器</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">Argo CD</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">Helm、Kustomize、Directory、Jsonnet、OCI 制品</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">L2 扩展</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">CMP sidecar（</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">init</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">generate</span></span><span leaf="">）</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">插件进程</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">Helmfile、Tanka、CUE、KCL、ytt、kpt、自研模板</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">L3 间接</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">部署 CRD，控制器负责集群外资源</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">另一个 operator</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">Crossplane、tofu-controller、Pulumi Operator、AWX Operator</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">L0 外部</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">Argo CD 完全不参与</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">CI / Terraform SaaS</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">Atlantis、Spacelift、TFC、普通 CI</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">所以判断一个工具能不能作为源</span></span><span leaf="">，只有一个问题：</span><strong style="color:#059669;"><span leaf="">它的输出能不能被稳定地渲染成 Kubernetes 清单？</span></strong></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">02</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">四类原生源：各管一段</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">NATIVE TYPES · 四类原生源</span>
+      </p>
+    </section>
+  </section>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Directory</span></strong><span leaf="">：目录里的 YAML / JSON / Jsonnet 直接当清单用，最简单也最容易被低估。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Helm</span></strong><span leaf="">：</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> 执行 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">helm template</span></span><span leaf="">，支持 Helm 仓库、</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> 里的 chart、OCI chart 三种取法。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Kustomize</span></strong><span leaf="">：根据 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kustomization.yaml</span></span><span leaf=""> 渲染，适合 overlay、多环境覆盖。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Plugin</span></strong><span leaf="">：执行 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">plugin.yaml</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 里的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">init</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">generate</span></span><span leaf=""> 命令，stdout 必须是 Kubernetes 清单——这就是 CMP。</span></p>
+
+<section style="background:#F9FAFB;border:1px dashed #D1D5DB;border-radius:8px;padding:12px 16px;margin-bottom:24px;text-align:justify;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.6;"><span leaf="">注意：目录里如果同时存在 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Chart.yaml</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kustomization.yaml</span></span><span leaf="">，容易出现类型判定冲突；只留一种，或者在 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 里显式指定类型。</span></p>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Helm 仓库源也做了本机实</span></span><span leaf="">测：用 nginx 托管一个公开 HTTP Helm 仓库，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">valuesObject</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">parameters</span></span><span leaf=""> 同时出现时后者覆盖前者；chart 在 Helm 仓库、values 在 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> 仓库的多源组合也能正常渲染，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">status.sync.revisions</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 的第一位是 chart 版本</span></span><span leaf=""> </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">0.1.0</span></span><span leaf="">，第二位是 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> commit。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">03</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">OCI 制品：把任何清单打成镜像</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">OCI ARTIFACT · OCI 制品</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">OCI 制品源从 Argo </span></span><span leaf="">CD 2.13 起支持，3.5 仍在。它不是一个独立的渲染类型：</span><strong style="color:#059669;"><span leaf="">解包后按普通目录规则探测</span></strong><span leaf="">（Kustomize / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Chart.yaml</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> / 纯清单 / CMP）</span></span><span leaf="">。</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　source:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　repoURL: oci://registry-1.docker.io/some-user/my-manifests</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　targetRevision: 1.16.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# tag 或 digest</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　path: .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; # 制品内相对路径，根用 "."</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">它的约束</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">registry 必须 OC</span></span><span leaf="">I 兼容。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">制品必须是</span></span><span leaf=""></span><strong style="color:#059669;"><span leaf="">单层</span></strong><span leaf="">，默认接受的 media type 包括 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">application/vnd.oci.image.layer.v1.tar+gzip</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 和 Helm chart 的</span></span><span leaf=""> </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">application/vnd.cncf.helm.chart.content.v1.tar+gzip</span></span><span leaf="">；其他类型需要在 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> 配 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ARGOCD_REPO_SERVER_OCI_LAYER_MEDIA_TYPES</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">打包工具推荐 ORAS</span></span><span leaf="">：</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">oras push registry.example.com/guestbook:v1 .</span></span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">私有仓库用 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd repo add oci://... --type oci --username u --password p</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 添加凭据</span></span><span leaf="">。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">这部分后来在本机跑通了</span></span><span leaf="">：用 ORAS 1.5.0 把 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">labs/guestbook</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 打成单层 tar.gz 制品</span></span><span leaf="">推到本地 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">registry:2</span></span><span leaf="">，</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 用 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">oci://oci-registry.oci-lab.svc:5000/guestbook</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">targetRevision: v1</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">path: .</span></span><span leaf="">，同步后创建了 ConfigMap、Service 和 Deployment，状态为 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Synced + Healthy</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">status.sync.revision</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 是 OCI manifest</span></span><span leaf=""> 的 digest。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">有一个和 HTTPS 有关的</span></span><span leaf="">坑值得单独记一下：Argo CD 默认用 HTTPS 访问 OCI registry，本地 HTTP registry 会直接报 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">http: server gave HTTP response to HTTPS client</span></span><span leaf="">。需要声明一个类型为 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">oci</span></span><span leaf=""> 的 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Repository Secret</span></span><span leaf="">，并打开 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">insecureOCIForceHttp</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">apiVersion: v1</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kind: Secret</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">metadata:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　name: oci-lab-repo</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　namespace: argocd</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　labels:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　argocd.argoproj.io/secret-type: repository</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">stringData:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　url: oci://oci-registry.oci-lab.svc:5000/guestbook</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　type: oci</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　insecureOCIForceHttp: "true"</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">这个开关只建议用于本地实验和</span></span><span leaf="">测试环境，生产还是用 HTTPS registry。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">OCI 制品适合 CI 产出</span></span><span leaf="">不可变制品、air-gapped 环境、多集群分发同一份清单等场景。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">04</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">CMP：唯一受支持的扩展框架</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">CMP · 扩展框架</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">CMP 是 Argo CD </span></span><span leaf="">官方的“自定义源类型”机制：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">一个 sidecar 容器跑</span></span><span leaf="">在 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-repo-server</span></span><span leaf=""> 里，入口固定为 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-cmp-server</span></span><span leaf="">；</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">配置写在 sidecar 内</span></span><span leaf="">的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">/home/argocd/cmp-server/config/plugin.yaml</span></span><span leaf="">；</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">它不是 CRD</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ConfigManagementPlugin</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 只是长得像 Kubernet</span></span><span leaf="">es 对象的配置文件；</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">plugin.yaml</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 里的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">init</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">generate</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 命令在源码目录执行</span></span><span leaf="">，stdout 必须是 K8s 清单；</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><span leaf="">老的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-cm</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 内联插件在 v2.8 已彻底</span></span><span leaf="">移除，</span><strong style="color:#059669;"><span leaf="">sidecar 是唯一受支持方式</span></strong><span leaf="">。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">一个 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">plugin.yaml</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 的关键字段</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">apiVersion: argoproj.io/v1alpha1</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kind: ConfigManagementPlugin</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">metadata:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　name: my-plugin</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　version: v1.0</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　init:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　command: [sh]</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　args: [-c, 'echo preparing']</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　generate:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　command: [sh, -c]</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　args: ['my-tool render .']</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　discover:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　fileName: "app.yaml"</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　parameters:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　static:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　- name: image</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　string: nginx:1.27</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">discover</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 有三种方式</span></span><span leaf="">，只取第一个匹配的：</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">fileName</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">find.glob</span></span><span leaf="">、</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">find.command</span></span><span leaf="">。省略 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">discover</span></span><span leaf=""> 的话，只能在 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 里显式写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">plugin.name</span></span><span leaf=""> 调用。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">05</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">CMP 最小实验：simple-subst</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">CMP LAB · simple-subst 实验</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">不用一上来就写复杂插件</span></span><span leaf="">，我做的实验只干一件事：把 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">app.yaml</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 里的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">__IMAGE__</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 替换成环境变量里的镜像名</span></span><span leaf="">。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">plugin.yaml</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">apiVersion: argoproj.io/v1alpha1</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kind: ConfigManagementPlugin</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">metadata:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　name: simple-subst</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　generate:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　command: [sh, -c, 'sed "s|__IMAGE__|${ARGOCD_ENV_IMAGE}|g" app.yaml']</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　discover:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　fileName: "app.yaml"</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">仓库里的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">app.yaml</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">apiVersion: apps/v1</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kind: Deployment</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">metadata:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　name: demo</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　replicas: 1</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　selector:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　matchLabels: { app: demo }</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　template:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　metadata:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　labels: { app: demo }</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　containers:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- name: demo</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　image: __IMAGE__</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 里引用插件并传入参数：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　source:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　repoURL: https://github.com/example/plugin-demo.git</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　targetRevision: main</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　path: apps/demo</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　plugin:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　name: simple-subst</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　env:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- name: IMAGE</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　value: nginx:1.27</span></p>
+  </section>
+</section>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">安装 sidecar</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">默认的 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-repo-server</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 已经由 initContai</span></span><span leaf="">ner 把 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-cmp-server</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 复制到了 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">/var/run/argocd/</span></span><span leaf="">，sidecar 直接复用即可。核心 patch 结构：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">yaml</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　template:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　spec:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　containers:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- name: my-plugin</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　image: alpine:3.20</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　command: ["/var/run/argocd/argocd-cmp-server"]</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　securityContext:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　runAsNonRoot: true</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　runAsUser: 999</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　volumeMounts:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　- { name: var-files, mountPath: /var/run/argocd }</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　- { name: plugins, mountPath: /home/argocd/cmp-server/plugins }</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　- { name: my-plugin-config, mountPath: /home/argocd/cmp-server/config/plugin.yaml, subPath: plugin.yaml }</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　　- { name: my-plugin-tmp, mountPath: /tmp }</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　volumes:</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- name: my-plugin-config</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　configMap: { name: my-plugin-config }</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　- name: my-plugin-tmp</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　　emptyDir: {}</span></p>
+  </section>
+</section>
+<section style="background:#F9FAFB;border:1px dashed #D1D5DB;border-radius:8px;padding:12px 16px;margin-bottom:24px;text-align:justify;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.6;"><span leaf="">注意：不要和 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf=""> 共用同一个 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">/tmp</span></span><span leaf="">，独立 emptyDir 可以缓解路径穿越风险。</span></p>
+</section>
+<p style="font-size:15px;font-weight:900;color:#111827;margin:24px 0 16px;"><span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">实测结果</span></span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">先把 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">alpine:3.20</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">nginx:1.27</span></span><span leaf=""> 镜像导入 kind 节点，然后创建 ConfigMap、patch </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">repo-server</span></span><span leaf="">、创建 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">bash</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kubectl apply -f simple-subst-configmap.yaml</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kubectl -n argocd patch deployment argocd-repo-server --patch-file repo-server-patch.yaml</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kubectl -n argocd rollout status deploy/argocd-repo-server</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">kubectl apply -f application.yaml</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">argocd app get demo-cmp --hard-refresh</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">argocd app manifests demo-cmp</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">sidecar 日志确认插件</span></span><span leaf="">注册成功：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">ArgoCD ConfigManagementPlugin Server is starting</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">argocd-cmp-server v3.5.6 serving on /home/argocd/cmp-server/plugins/simple-subst.sock</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd app manifests demo-cmp</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 输出里的镜像变成了 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">image: nginx:1.27</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">（占位符已替换）</span></span><span leaf="">；同步后 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">demo-cmp</span></span><span leaf=""> 为 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Synced + Healthy</span></span><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">cmp-lab</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 中的 Pod 以 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">nginx:1.27</span></span><span leaf=""> 运行。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">把 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">generate</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 换成 </span></span><span leaf=""></span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">helmfile template</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">tk show</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ytt -f .</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kcl run</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kpt fn render</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">timoni build</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">cdk8s synth</span></span><span leaf="">，就是对应工具的支持方式。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">06</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">Terraform / Pulumi / Ansible 怎么接</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">TERRAFORM & IAAC · 非 K8s 工具</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">先明确一个结论</span></span><span leaf="">：</span><strong style="color:#059669;"><span leaf="">它们不是 Argo CD 的源类型</span></strong><span leaf="">。Argo CD 不认 Terraform state，不认云 API，也不认 Ansible inventory。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">如果想把基础设施也纳入 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf="">Ops 视图，有两条路：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">路线 A：CRD 控制器（推荐）</span></strong><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">——在集群里装一个控制器（C</span></span><span leaf="">rossplane、tofu-controller、Pulumi Kubernetes Operator、AWX Operator 等），Argo CD 只负责部署对应的 CR。由控制器去执行 Terraform / Pulumi / Ansible，并把状态写回 CR。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">路线 B：独立流水线</span></strong><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">——Terraform 继续</span></span><span leaf="">走 Atlantis / Spacelift / TFC / 普通 CI，Argo CD 完全不参与云资源。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">还有一条“预渲染”路线：在 CI 里先把模板渲染成 Kubernetes 清单，提交到 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Git</span></span><span leaf=""> 再由 Argo CD 同步；Source Hydrator 则是 v3.5 beta 的“先渲染、再提交、后同步”工作流。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">选型时可以用这个判断顺序</span></span><span leaf="">：</span></p>
+<section style="margin:0 0 20px;border-radius:8px;overflow:hidden;background:#1E293B;box-shadow:0 4px 16px -8px rgba(15,23,42,0.4);">
+  <section style="display:flex;align-items:center;padding:9px 14px;background:#0F172A;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5F56;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFBD2E;margin-right:7px;font-size:0;line-height:0;overflow:hidden;">.</span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#27C93F;font-size:0;line-height:0;overflow:hidden;">.</span><span style="margin-left:12px;font-size:12px;color:#64748B;font-family:Consolas,Monaco,monospace;letter-spacing:1px;"><span leaf="">text</span></span>
+  </section>
+  <section style="padding:11px 14px;">
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">产物是 K8s 清单吗？</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">├─ 否 → 想纳入 GitOps 视图吗？</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ 是 → CRD 控制器（Crossplane / tofu-controller / ...）</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ 否 → 独立流水线（Atlantis / Spacelift / TFC / CI）</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">└─ 是 → 需要模板 / 参数化吗？</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　 ├─ 不需要 → Directory</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　 ├─ 用 Helm → Helm chart / 仓库 / OCI</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　 ├─ 用 Kustomize → Kustomize</span></p>
+    <p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:13px;line-height:1.6;color:#E2E8F0;"><span leaf="">　　　　 └─ 都不是 → 有现成 CMP 就用，没有就自己写 CMP sidecar</span></p>
+  </section>
+</section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">这条路线也做了最小验证</span></span><span leaf="">：在集群里装了 Flux </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">source-controller</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">tofu-controller</span></span><span leaf="">，由 Argo CD 同步 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">GitRepository</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Terraform</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 两个 CR</span></span><span leaf="">；tofu-controller 起 runner Pod 完成 plan/apply，用内置的 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">terraform_data</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 资源把 output 写入 </span></span><span leaf="">Secret </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">iac-lab-outputs</span></span><span leaf="">。加上第 06 节那段 Lua health check 后，Argo CD 里 Terraform 资源的 HEALTH 从空白变成 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Healthy</span></span><span leaf="">。注意 apply 过程中 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Ready</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> condition 可能短暂</span></span><span leaf="">是 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Unknown</span></span><span leaf="">，apply 完成后才变成 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">True</span></span><span leaf="">。</span></p>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">这次没有碰真实云 provi</span></span><span leaf="">der 和远程 state，也没有验证 Crossplane、Pulumi Operator 等其他控制器；真实云场景需要额外处理 state 后端、provider 凭据和 runner 网络。</span></p>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">07</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">PART</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">常见坑速查</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">PITFALLS · 常见坑</span>
+      </p>
+    </section>
+  </section>
+<section style="margin-bottom:24px;overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">现象</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">原因</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">正确做法</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">Helm 仓库源写了 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">valueFiles</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">纯 Helm 仓库源没有本地文件可读</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">改用 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">valuesObject</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">parameters</span></span><span leaf="">，或用多源</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">目录里同时有 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">Chart.yaml</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kustomization.yaml</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">类型判定冲突</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">只留一种，或显式写类型</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">CMP 的 discover 规则太宽，抢走普通目录</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">fileName</span></span><span leaf=""> / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">glob</span></span><span leaf=""> 范围过大</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">收紧规则，或显式写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">plugin.name</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">把 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">kustomize.buildOptions</span></span><span leaf=""> 写进 Application</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">它不是 Application 字段</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">配到 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">argocd-cm</span></span><span leaf=""> 全局配置，重启 repo-server</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">Helm 模板里用随机函数 / </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">lookup</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">每次渲染结果不同</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">固定参数，不依赖集群查询</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">多源里带 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">ref</span></span><span leaf=""> 的源还写了 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">path</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">该目录也会被渲染成资源</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">只要 values 就别写 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">path</span></span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">OCI 源用了多层或多架构制品</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">只接受单层和允许列表里的 media type</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">打成单层制品，必要时配置允许的 media type</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">CMP 日志打到 stdout</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">stdout 只能是清单</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">日志写 stderr</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">CMP sidecar 与 repo-server 共用 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">/tmp</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">安全风险</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">独立 emptyDir</span></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">在 CMP </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">generate</span></span><span leaf=""> 里跑 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">terraform apply</span></span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">generate 会被反复调用，且有副作用</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">用 CRD 控制器或独立流水线</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</section>
+<section style="margin-top:48px;margin-bottom:32px;padding:0 20px;">
+  <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+    <section style="text-align:center;flex-shrink:0;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
+        <span leaf="">///</span>
+      </p>
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
+        <span leaf="">LAST</span>
+      </p>
+    </section>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
+    <section>
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
+        <span leaf="">收个尾</span>
+      </p>
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
+        <span leaf="">WRAP UP · 收尾</span>
+      </p>
+    </section>
+  </section>
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">这一篇可以压缩成四句话</span></span><span leaf="">：</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Argo CD 只认 Kubernetes 清单</span></strong><span leaf="">，所有源类型最终都要产出 K8s YAML/JSON。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">原生四类源 + OCI 制品</span></strong><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">覆盖了绝大多数模板化场景</span></span><span leaf="">。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">自定义渲染器用 CMP sidecar</span></strong><span leaf="">，</span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">discover</span></span><span leaf=""> 和 </span><span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">generate</span></span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf=""> 是两个核心</span></span><span leaf="">；stdout 只放清单，日志写 stderr。</span></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:1.9;color:#374151;text-align:justify;"><span style="color:#059669;font-weight:900;margin-right:6px;"><span leaf="">•</span></span><strong style="color:#059669;"><span leaf="">Terraform / Pulumi / Ansible 不是源类型</span></strong><span leaf="">，要么用 CRD 控制器间接纳入，要么交给独立流水线。</span></p>
+
+<p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;"><span leaf="">下一篇，我们聊生产落地里最容易被低估的问题：仓库怎么组织、</span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">Application</span></span><span leaf=""> 和 values 放哪里、环境怎么晋级和回滚。</span></p>
+</section>
+
+  <!-- ============ 签名 + 三连 ============ -->
+  <section style="margin:0 20px 24px;">
+    <p style="margin-bottom:16px;font-size:14px;line-height:1.9;text-align:justify;">
+      <span leaf="">我是 </span><span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">{{作者名}}</span></span><span leaf="">，{{一句话简介}}。如果你觉得今天这篇有收获，欢迎</span><strong style="color:#059669;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span>
+    </p>
+  </section>
+  <section style="margin:0 20px 24px;">
+    <section style="background:radial-gradient(circle at center,#F9FAFB 0%,#FFFFFF 100%);border:1px solid #E5E7EB;border-radius:16px;padding:32px 20px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.03);margin:0 0 24px;">
+      <p style="font-size:13px;font-weight:bold;color:#111827;margin-bottom:20px;line-height:1.6;">
+        <span leaf="">既然看到这里了，如果觉得有用，随手点个赞、在看、转发三连吧。</span>
+      </p>
+      <section style="display:flex;justify-content:center;gap:24px;margin-bottom:16px;">
+        <section style="text-align:center;cursor:pointer;color:#4B5563;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">点赞</span></span>
+        </section>
+        <section style="text-align:center;cursor:pointer;color:#4B5563;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">在看</span></span>
+        </section>
+        <section style="text-align:center;cursor:pointer;color:#059669;">
+          <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#ECFDF5;border-radius:12px;box-shadow:0 2px 4px rgba(5,150,105,0.15);border:1px solid #A7F3D0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-4a8 8 0 0 1 8-8h8"></path><polyline points="16 2 20 6 16 10"></polyline></svg>
+          </section>
+          <span style="font-size:10px;font-weight:600;"><span leaf="">转发</span></span>
+        </section>
+      </section>
+      <p style="font-size:10px;color:#9CA3AF;letter-spacing:1px;margin:0;">
+        <span leaf="">THANKS FOR READING</span>
+      </p>
+    </section>
+  </section>
+</section>

@@ -1,0 +1,21 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: my-plugin
+          image: alpine:3.20
+          imagePullPolicy: IfNotPresent
+          command: ["/var/run/argocd/argocd-cmp-server"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+          volumeMounts:
+            - { name: var-files, mountPath: /var/run/argocd }
+            - { name: plugins, mountPath: /home/argocd/cmp-server/plugins }
+            - { name: simple-subst-config, mountPath: /home/argocd/cmp-server/config/plugin.yaml, subPath: plugin.yaml }
+            - { name: my-plugin-tmp, mountPath: /tmp }
+      volumes:
+        - name: simple-subst-config
+          configMap: { name: simple-subst-config }
+        - name: my-plugin-tmp
+          emptyDir: {}

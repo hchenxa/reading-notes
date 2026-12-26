@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-cmp
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.argo.svc:3000/renovate/argocd-sync-lab.git
+    targetRevision: main
+    path: cmp/apps/demo
+    plugin:
+      name: simple-subst
+      env:
+        - name: IMAGE
+          value: nginx:1.27
+  destination:
+    name: in-cluster
+    namespace: cmp-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

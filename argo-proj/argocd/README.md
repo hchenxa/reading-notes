@@ -237,7 +237,7 @@
 - [Argo Workflows 学习笔记](../argo-workflow/) —— 同一个 kind 集群上的工作流实验
 - [00-概念与架构](00-概念与架构.md)
 - [01-环境搭建与首个应用](01-环境搭建与首个应用.md)
-- [公众号文章系列草稿](articles/README.md) —— 从已实测笔记改编的公众号文章(第 01 篇草稿已建)
+- [公众号文章系列](articles/README.md) —— 从已实测笔记改编的 13 篇公众号文章;排版 HTML 位于 `公众号文章/argocd/`
 - [文档写作规范](../../docs/STYLE_GUIDE.md) —— 所有笔记的类型、元信息与章节格式
 - [kubernetes/kind](../../kubernetes/kind/) —— kind 集群配置与节点代理修复
 - [Knative](../../Knative/) —— 同样在本机 kind 上踩过资源 / 代理 / inotify 的坑

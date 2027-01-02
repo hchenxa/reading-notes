@@ -9,7 +9,7 @@
 > - 环境基线:macOS + colima(4 vCPU / 6 GiB)+ kind
 > - 已实测:01 的安装与 `team-a` + ApplicationSet 验证、07 的 GitHub org/team SSO、08 的本地多租户 RBAC 与 LDAP SSO viewer 验证
 > - 部分实测:02 的同步实验、03 的 Helm / 多源、04 的多集群与 AppProject、05 的监控与导出、06 的 CMP / OCI / Helm 仓库 / tofu-controller、07 / 08 / 09、10 的仓库拆分演练、11、12 的排障路径、13 的 ApplicationSet 实验、14 的通知与同步窗口、15 的 RBAC 规则与本地账号生命周期
-> - 未实测:00
+> - 未实测:00、16
 
 ## 一、文件索引
 
@@ -31,10 +31,11 @@
 | [13-ApplicationSet生成器与渐进同步](13-ApplicationSet生成器与渐进同步.md) | Generator 参数速查、Git directories / Matrix、RollingSync 渐进同步 | 部分实测(2026-12-26) |
 | [14-通知同步窗口与生产巡检](14-通知同步窗口与生产巡检.md) | 通知 webhook、AppProject 同步窗口、生产巡检清单 | 部分实测(2026-12-26) |
 | [15-RBAC配置与本地用户](15-RBAC配置与本地用户.md) | 全局 RBAC 语法、资源/动作矩阵、本地账号声明与 CLI/token 生命周期、权限测试结论 | 部分实测(2026-12-26) |
+| [16-GitOps-Secret管理](16-GitOps-Secret管理.md) | 应用 Secret 的 GitOps 方案:ESO、Sealed Secrets、SOPS、外部预创建与运行时注入 | 未实测(2027-01-02) |
 
-**推荐顺序:00 → 01 → 02 → 03 → 04 → 05;排障查 12;06-11、13-15 按需查阅。** 06 是源类型扩展篇,07 是 SSO 专题,
+**推荐顺序:00 → 01 → 02 → 03 → 04 → 05;排障查 12;06-11、13-16 按需查阅。** 06 是源类型扩展篇,07 是 SSO 专题,
 08 是多租户 RBAC 实验,09 是 CLI 验证手册,10 是生产仓库布局,11 是 ApplicationSet 跨仓库删除排障,
-13 是 ApplicationSet 生成器与渐进同步,14 是通知与同步窗口,15 是 RBAC 配置与本地用户,按需查阅。
+13 是 ApplicationSet 生成器与渐进同步,14 是通知与同步窗口,15 是 RBAC 配置与本地用户,16 是 GitOps Secret 管理,按需查阅。
 
 如果只有一天:先读 00 的第一至五节,再跑 01。概念没建立起来之前,不要急着做实验;
 否则 `Synced / OutOfSync`、`Healthy / Degraded`、`prune / selfHeal` 很容易混。
@@ -65,6 +66,7 @@
 | 13 | ApplicationSet 生成器与渐进同步 | [13](13-ApplicationSet生成器与渐进同步.md) | Reference | 部分实测 |
 | 14 | 通知、同步窗口与生产巡检 | [14](14-通知同步窗口与生产巡检.md) | How-to | 部分实测 |
 | 15 | RBAC 配置与本地用户 | [15](15-RBAC配置与本地用户.md) | Reference | 部分实测 |
+| 16 | GitOps Secret 管理 | [16](16-GitOps-Secret管理.md) | Reference | 未实测 |
 
 > **编号说明**:排障手册从 05 拆出后编号为 12;原计划的 ApplicationSet 生成器与通知专题顺延为 13、14,
 > 现 13、14 均已完成。推进顺序是"先笔记、后文章":先把笔记按规范补实并完成实测,再从已实测笔记改编公众号文章。
@@ -200,6 +202,8 @@
   `policy.<name>.csv`、资源/动作矩阵和本地账号 `apiKey`/`login`、改密、禁用、删除、Token 生命周期;
   实测发现 `u` 规则不合法、`api` 不是 `apiKey`、`argocd app get` 需要 `projects get` 等结论;
   实验后恢复 `argocd-cm`/`argocd-rbac-cm` 并清理临时账号 Secret key。
+- 2027-01-02 补充 16-GitOps-Secret管理:对比 ESO、Secrets Store CSI / Vault Agent、Sealed Secrets、
+  SOPS 与外部预创建 Secret 的 GitOps 边界和 Argo CD 注意事项;该篇内容基于官方文档整理,尚未实测。
 
 ## 七、官方文档地图
 
@@ -237,7 +241,7 @@
 - [Argo Workflows 学习笔记](../argo-workflow/) —— 同一个 kind 集群上的工作流实验
 - [00-概念与架构](00-概念与架构.md)
 - [01-环境搭建与首个应用](01-环境搭建与首个应用.md)
-- [公众号文章系列草稿](articles/README.md) —— 从已实测笔记改编的公众号文章(第 01 篇草稿已建)
+- [公众号文章系列](articles/README.md) —— 从已实测笔记改编的 13 篇公众号文章;排版 HTML 位于 `公众号文章/argocd/`
 - [文档写作规范](../../docs/STYLE_GUIDE.md) —— 所有笔记的类型、元信息与章节格式
 - [kubernetes/kind](../../kubernetes/kind/) —— kind 集群配置与节点代理修复
 - [Knative](../../Knative/) —— 同样在本机 kind 上踩过资源 / 代理 / inotify 的坑

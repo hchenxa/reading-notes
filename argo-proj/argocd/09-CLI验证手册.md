@@ -4,7 +4,7 @@
 > 目标:登录、查看身份、判断权限、检查 project role、验证跨租户隔离,都不需要打开浏览器。
 >
 > **类型**:Reference(参考)
-> **状态**:部分实测(2026-10-31;查询/授权命令已实测,部分写操作仅核对 help)
+> **状态**:部分实测(2026-12-26;查询/授权命令、本地账号生命周期与 Token 已实测,部分写操作仅核对 help)
 > **版本基线**:Argo CD v3.5.6
 > **适用**:用 CLI 验证 SSO/RBAC/多租户配置,或写自动化测试
 > **不覆盖**:Argo CD UI 的所有交互、ApplicationSet 的批量生成细节
@@ -316,27 +316,36 @@ All RBAC checks passed.
 
 ## 七、本地账号管理
 
-```bash
-# 列出
-argocd account list
+本地账号要先在 `argocd-cm` 声明 `accounts.<name>: "apiKey, login"`(能力名不是 `api`),
+再用下面的 CLI 管理;完整生命周期与没有 `account create` 的说明见
+[15-RBAC配置与本地用户](15-RBAC配置与本地用户.md)。
 
-# 查看某个账号
+```bash
+# 列出 / 查看
+argocd account list
 argocd account get --account tenant-a-viewer -o yaml
 
-# 生成 bcrypt hash(写入 argocd-secret)
+# 生成 bcrypt hash(写入 argocd-secret 时用)
 argocd account bcrypt --password '<password>'
 
-# 修改密码(管理员可以改其他账号)
+# 改自己的密码 / 管理员改其他账号
+argocd account update-password \
+  --current-password '<old-password>' --new-password '<new-password>'
 argocd account update-password \
   --account tenant-a-viewer \
-  --new-password '<new-password>'
+  --current-password '<admin-password>' --new-password '<new-password>'
 
-# 生成/删除 API token
-argocd account generate-token --account tenant-a-viewer --expires-in 24h
-argocd account delete-token --account tenant-a-viewer <token-id>
+# 生成/查看/删除 API token(账号需要 apiKey 能力)
+argocd account generate-token --account tenant-a-viewer --expires-in 24h --id ci
+argocd account get --account tenant-a-viewer -o yaml
+argocd account delete-token --account tenant-a-viewer ci
+
+# 当前会话 token
+argocd account session-token
 ```
 
-本地账号适合实验和自动化;生产优先用 SSO group。
+本地账号适合实验和自动化;生产优先用 SSO group。写成 `accounts.<name>: "api, login"` 时
+只能登录,`generate-token` 会报 `does not have apiKey capability`。
 
 ---
 
@@ -376,6 +385,9 @@ argocd account delete-token --account tenant-a-viewer <token-id>
 - `proj role add-policy` 的 `-o` 是 object(如 `team-a/*`),`-r` 是 resource
   (如 `applications`),别把两者写反。
 - `proj role create-token` 的 token 权限就是该 project role,适合 CI;不要把个人 SSO token 塞进 CI。
+- `argocd app get <app>` 除 applications get 外还需要所属 project 的 `projects get`;只授权 applications get 时可能报 `permission denied: projects, get, <project>`。
+- `admin settings rbac validate` 只校验语法,不校验动作/资源名是否合法;用 `admin settings rbac can` 或真实 `account can-i` 验证语义。
+- `admin settings rbac can` 的严格模式会对 `accounts get` 报 `'get' is not a valid action for accounts`;加 `--strict=false` 可验证,真实服务器支持 `accounts get`(见 15)。
 
 ---
 

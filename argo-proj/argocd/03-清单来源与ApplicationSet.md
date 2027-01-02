@@ -1,7 +1,7 @@
 # 03-清单来源:Helm、Kustomize、多源与 ApplicationSet
 
 > **类型**:How-to(操作指南)
-> **状态**:部分实测(2026-12-26;Helm 渲染与 values 优先级、多源、Kustomize 与 List generator 已实测;Helm 仓库源与渲染错误定位未逐条验证)
+> **状态**:部分实测(2026-12-26;Helm 渲染与 values 优先级、多源、Kustomize 与 List generator 已实测;Helm 仓库源 + Git values 多源见 06 的实测,渲染错误定位未逐条验证)
 > **版本基线**:Argo CD v3.5.6
 > **适用**:配置 Helm、Kustomize、多源仓库,以及用 ApplicationSet 批量生成 Application
 > **不覆盖**:全部源类型速查与 OCI / CMP / Terraform 等扩展(见 [06-源类型全解与扩展](06-源类型全解与扩展.md))、仓库布局(见 [10-仓库组织与生产布局](10-仓库组织与生产布局.md))
@@ -102,6 +102,9 @@ spec:
 
 `ref: values` 给第二个源起了个名字,第一个源用 `$values/...` 引用它。多源 Application 的
 `status.sync.revisions` 会是一个数组,每个源一个 revision。
+
+> **补充实测**:Helm 仓库作为 chart 源、Git 仓库提供 `values` 的多源组合见
+> [06-源类型全解与扩展](06-源类型全解与扩展.md) 第 5.1.1 与第八节(本地 Helm 仓库 `helmrepo-multisource`)。
 
 **实测(2026-12-26)**:清单在 `labs/sync/application-multisource.yaml`,两个源都指向同一个
 Gitea 仓库,第二个源 `ref: values` 提供 `envs/prod/values.yaml`。
@@ -207,7 +210,7 @@ spec:
 - [ ] 能说出 app-of-apps 和 ApplicationSet 各自适合什么场景。
 
 2026-12-26 实测覆盖:Helm 渲染与 values 优先级、多源、Kustomize(01)与 List generator(01);
-Helm 渲染错误的定位未单独演练。
+Helm 仓库源 + Git values 多源见 06 第 5.1.1 与第八节;Helm 渲染错误的定位未单独演练。
 
 ## 七、常见错误
 
